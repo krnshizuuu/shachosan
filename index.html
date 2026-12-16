@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>社長さん</title>
+<meta name="claude:search" content="自分が社長になって小さな会社を30日間経営する、スマホ向けの会社経営シミュレーションゲーム。社員を採用して仕事を割り振り、取引先と契約書にハンコを押して案件を受け、稟議書を読んで承認・却下のハンコを押します。怪しい請求書を見抜きながら納期を守り、決算で利益を競います。白い書類と朱色のハンコ、藍色の帯を使った明るい画面です。">
+<meta name="theme-color" content="#2b4a8b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="社長さん">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141716);--ink:light-dark(#1d2321,#eef0ee);--mute:light-dark(#6f7672,#9aa29e);--line:light-dark(#e6e3dc,#30353a);--paper:light-dark(#faf7f0,#1f2322);--red:light-dark(#d23b2a,#ff6b57);--reds:light-dark(#fbe7e3,#3a1f1b);--ind:light-dark(#2b4a8b,#8fa9e6);--inds:light-dark(#e6ecf7,#1e2639);--gold:light-dark(#8a6420,#d6b56f);--golds:light-dark(#f6eedd,#2f2818);--band:#2b4a8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:500;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.mute{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
+.btn{min-height:54px;border-radius:999px;padding:0 22px;font-weight:900;font-size:18px;background:var(--red);color:#fff;width:100%}
+.btn.sub{background:var(--bg);color:var(--ind);border:2px solid var(--ind)}
+.b2{min-height:44px;border-radius:999px;padding:0 14px;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--bg)}
+.seal{width:84px;height:84px;border:4px solid var(--red);border-radius:50%;color:var(--red);font-family:"Yuji Syuku",serif;display:grid;place-items:center;font-size:27px;writing-mode:vertical-rl;line-height:1;transform:rotate(-8deg);animation:press .45s cubic-bezier(.3,1.4,.5,1) both}
+.seal.rej{border-radius:10px;color:var(--ind);border-color:var(--ind)}
+@keyframes press{0%{transform:scale(2.3) rotate(-16deg);opacity:0}60%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:.92}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#title{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px 40px}
+#title h1{font-size:clamp(44px,13vw,64px);line-height:1.05;margin:4px 0 6px;font-weight:900;letter-spacing:.02em}
+#title .kick{color:var(--ind);font-weight:900}
+.art{width:100%;height:auto;display:block;margin:4px 0 10px}
+.how{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.how li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:10px 14px}
+.how b{color:var(--red);font-family:"Yuji Syuku",serif;font-size:20px;line-height:1.3;flex:none}
+.fld{display:block;margin:6px 0 14px}
+.fld span{font-size:14px;font-weight:700;color:var(--mute)}
+.fld input{width:100%;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);outline:none;margin-top:4px}
+.fld input:focus{border-color:var(--ind)}
+.acts{display:grid;gap:10px}
+.bestbox{margin-top:16px;text-align:center;font-size:14px;color:var(--mute)}
+.bestbox b{color:var(--gold);font-size:18px}
+</style>
+<section id="title">
+  <div class="kick">会社経営ゲーム</div>
+  <h1>社長さん</h1>
+  <svg class="art" viewBox="0 0 340 200" aria-hidden="true">
+    <rect x="0" y="150" width="340" height="50" rx="10" fill="#8a6420" opacity=".25"/>
+    <g transform="rotate(-5 140 100)">
+      <rect x="40" y="20" width="190" height="160" rx="6" fill="#fffdf6" stroke="#e0d9c8" stroke-width="2"/>
+      <text x="135" y="52" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2321" font-family="Zen Kaku Gothic New">契約書</text>
+      <g stroke="#d8d1c0" stroke-width="5" stroke-linecap="round"><path d="M62 74h146M62 92h146M62 110h110M62 128h90"/></g>
+      <circle cx="186" cy="142" r="26" fill="none" stroke="#d23b2a" stroke-width="4" opacity=".9"/>
+      <text x="186" y="150" text-anchor="middle" font-size="21" fill="#d23b2a" font-family="Yuji Syuku">社長</text>
+    </g>
+    <g transform="rotate(14 285 90)">
+      <rect x="262" y="22" width="46" height="112" rx="20" fill="#3b2a1d"/>
+      <ellipse cx="285" cy="26" rx="23" ry="8" fill="#5a412c"/>
+      <rect x="262" y="120" width="46" height="18" rx="6" fill="#d23b2a"/>
+      <rect x="270" y="40" width="6" height="70" rx="3" fill="#fff" opacity=".15"/>
+    </g>
+    <g transform="translate(250 150)">
+      <rect x="0" y="0" width="70" height="16" rx="8" fill="#c9a23e"/><rect x="4" y="-12" width="62" height="16" rx="8" fill="#e0bb52"/><rect x="0" y="-24" width="70" height="16" rx="8" fill="#c9a23e"/>
+    </g>
+  </svg>
+  <ul class="how">
+    <li><b>人</b><span>社員を採用して、案件に担当を割り振る</span></li>
+    <li><b>印</b><span>契約書と稟議書にハンコ。怪しい書類は却下</span></li>
+    <li><b>利</b><span>30日間で、どれだけ利益を出せるか</span></li>
+  </ul>
+  <label class="fld"><span>会社の名前</span><input id="coIn" maxlength="14" value="ハンコ商事" autocomplete="off"></label>
+  <div class="acts">
+    <button class="btn" data-a="start">創業する</button>
+    <button class="btn sub" data-a="cont" id="contBtn" hidden>つづきから</button>
+  </div>
+  <div class="bestbox" id="bestBox"></div>
+</section>
+
+<style>
+#game{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+.hd{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 0 14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.hd .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.co small{display:block;font-size:12px;opacity:.75;font-weight:700}
+.co b{font-size:24px;font-weight:900;line-height:1.2}
+.dy{text-align:right;white-space:nowrap;font-weight:700;font-size:14px}
+.dy b{font-size:34px;font-weight:900;margin:0 2px;line-height:1}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:12px}
+.stats div{background:rgba(255,255,255,.12);border-radius:14px;padding:6px 10px}
+.stats small{display:block;font-size:12px;opacity:.8;font-weight:700}
+.stats b{font-size:20px;font-weight:900;white-space:nowrap}
+.stats b.neg{color:#ffb3a8}
+.pips i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;margin-right:3px;vertical-align:-1px}
+.pips i.on{background:#ff8a78;border-color:#ff8a78}
+.tabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs button{min-height:52px;font-weight:700;color:var(--mute);position:relative;border-bottom:3px solid transparent;font-size:16px}
+.tabs button.on{color:var(--ink);border-color:var(--red)}
+.tabs em{font-style:normal;background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:0 6px;margin-left:3px;vertical-align:2px}
+h2{font-size:21px;font-weight:900;margin:24px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2 small{font-size:13px;color:var(--mute);font-weight:700;margin-left:auto}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;background:var(--paper);border-radius:18px}
+.tag{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.r-sales{background:var(--reds);color:var(--red)}.r-dev{background:var(--inds);color:var(--ind)}.r-office{background:var(--golds);color:var(--gold)}
+.av{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:900;font-size:16px;flex:none}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.ct .dl{margin-left:auto;font-weight:700;color:var(--ink)}
+.ct .dl.warn{color:var(--red)}
+.cn{font-size:19px;font-weight:900;margin:4px 0 8px;line-height:1.35}
+.prog{height:12px;border-radius:999px;background:var(--paper);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ind);border-radius:999px;transition:width .3s}
+.prog i.full{background:var(--red)}
+.cm{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:4px 0 8px}
+.cm b{color:var(--ink)}
+.who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:36px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.b2.p{background:var(--ind);border-color:var(--ind);color:#fff}
+.b2.r{background:var(--red);border-color:var(--red);color:#fff}
+.person{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.person:last-child{border-bottom:0}
+.person .inf{flex:1}
+.person .nm{font-weight:900;font-size:17px;line-height:1.3}
+.person .sub{font-size:13px;color:var(--mute)}
+.hp{height:6px;border-radius:999px;background:var(--paper);margin-top:4px;overflow:hidden;max-width:160px}
+.hp i{display:block;height:100%;background:var(--gold)}
+.hp i.low{background:var(--red)}
+.person .rt{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.person .rt b{display:block;font-size:16px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px;text-align:center}
+.facts div{background:var(--paper);border-radius:12px;padding:6px 2px;font-size:12px;color:var(--mute)}
+.facts b{display:block;font-size:17px;color:var(--ink)}
+.est{font-size:13px;margin:-2px 0 10px}
+.est.bad{color:var(--red);font-weight:700}
+</style>
+<section id="game" hidden>
+  <header class="hd">
+    <div class="wrap">
+      <div class="co"><small>代表取締役社長</small><b id="coName"></b></div>
+      <div class="dy">第<b id="dayN"></b>日<br><span style="opacity:.75">／30日</span></div>
+    </div>
+    <div class="wrap"><div class="stats" id="stats"></div></div>
+  </header>
+  <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+  <div class="wrap" id="panel"></div>
+</section>
+
+<style>
+.paper{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:20px 18px 18px;margin:14px 0;box-shadow:0 10px 24px -18px rgba(0,0,0,.5);transition:transform .35s,opacity .35s}
+.paper.gone{transform:translateX(115%) rotate(10deg);opacity:0}
+.paper .no{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.paper h3{font-size:24px;font-weight:900;margin:6px 0 10px;text-align:center;letter-spacing:.15em;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.paper dl{display:grid;grid-template-columns:5em 1fr;gap:4px 10px;margin:0 0 12px}
+.paper dt{color:var(--mute);font-size:14px}
+.paper dd{margin:0;font-weight:700}
+.paper p{margin:0 0 12px;line-height:1.75}
+.sealbox{display:flex;justify-content:flex-end;align-items:center;gap:10px;min-height:92px}
+.sealbox .slot{width:88px;height:88px;border:2px dashed var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.sealbox .lab{font-size:13px;color:var(--mute);text-align:right}
+.stampbtns{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.stampbtns button{min-height:60px;border-radius:18px;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;gap:8px}
+.stampbtns .no{border:2px solid var(--ind);color:var(--ind)}
+.stampbtns .ok{background:var(--red);color:#fff}
+.mini{display:inline-grid;place-items:center;width:30px;height:30px;border:2.5px solid currentColor;border-radius:50%;font-family:"Yuji Syuku",serif;font-size:14px}
+.stampbtns .no .mini{border-radius:6px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(transparent,var(--bg) 35%)}
+.bar .btn{max-width:684px;display:block;margin:0 auto;background:var(--ind);box-shadow:0 10px 24px -12px var(--ind)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,14,20,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh-in{background:var(--bg);width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh-in h3{font-size:22px;font-weight:900;margin:0 0 4px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:16px;margin-bottom:8px}
+.pick.on{border-color:var(--ind);background:var(--inds)}
+.pick .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.pick.on .ck{background:var(--ind);border-color:var(--ind)}
+.rep{list-style:none;padding:0;margin:12px 0}
+.rep li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1.5px dashed var(--line)}
+.rep li b{white-space:nowrap}
+.plus{color:var(--ind)}.minus{color:var(--red)}
+.big{text-align:center;margin:10px 0 4px}
+.big small{display:block;color:var(--mute);font-weight:700}
+.big b{font-size:clamp(40px,12vw,56px);font-weight:900;line-height:1.1}
+.rank{text-align:center;font-family:"Yuji Syuku",serif;font-size:28px;color:var(--red);margin:6px 0 14px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:16px;font-size:14px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:calc(100% - 36px);text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="bar" id="bar" hidden><button class="btn" data-a="end">今日の業務を終える</button></div>
+<div class="sheet" id="sheet" hidden><div class="sh-in" id="shin"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const DAYS=30,CAP=8,START=300,RENT=3,KEY='shacho-save-v1',BKEY='shacho-best-v1';
+const ROLE={sales:'営業',dev:'技術',office:'事務'};
+const RK=Object.keys(ROLE);
+const LAST=['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','松本','井上','木村','林','清水','山口','森','池田','橋本','石川','前田','藤田'];
+const FIRST=['陽菜','蓮','結衣','湊','さくら','大翔','美咲','悠真','葵','健太','真央','翔','彩','誠','七海','拓海','優子','聡','花','大輔'];
+const CP=['みどり','青空','大和','北斗','さくら','富士','銀河','朝日','若葉','東雲','ひかり','白鷺','つばめ','やまびこ'];
+const CS=['商事','物産','製作所','食品','電機','書房','建設','印刷','運輸','産業'];
+const JOBS={sales:['新商品の販路開拓','展示会への出展','大口顧客への提案','店頭キャンペーン','新規顧客の開拓'],dev:['社内システム開発','ウェブサイト制作','アプリの改修','売上データの分析','予約システム構築'],office:['経理書類の整理','請求書の発行代行','名簿のデータ入力','契約書類の作成','年末調整の代行']};
+const GOOD=[
+ {t:'備品購入申請',d:'疲れにくいオフィスチェアを全員分。社員の体力が回復します。',c:[8,12],eff:'hp20',from:'総務部'},
+ {t:'研修参加申請',d:'{n}さんが外部の研修に参加したいそうです。スキルアップが見込めます。',c:[6,9],eff:'lv',who:1},
+ {t:'広告出稿の稟議',d:'業界誌に小さな広告を出します。会社の評判が上がります。',c:[8,12],eff:'rep4',from:'営業部'},
+ {t:'経費精算',d:'{n}さんの出張交通費。領収書がきちんと添付されています。',c:[1,3],eff:'none',who:1,sad:1},
+ {t:'差し入れ購入',d:'がんばる社員に、おやつの差し入れ。ちょっと元気が出ます。',c:[1,2],eff:'hp8',from:'総務部'},
+ {t:'昇給の申請',d:'{n}さんから昇給のお願い。日給が1万円上がりますが、やる気満々になります。',c:[0,0],eff:'raise',who:1,sad:1}
+];
+const BAD=[
+ {t:'請求書',d:'「コンサルティング料」の請求。依頼した覚えがなく、住所も書かれていません。',c:[20,30],from:'差出人不明'},
+ {t:'経費精算',d:'{n}さんの接待費…のはずが、領収書がなく、金額が手書きで書き直されています。',c:[10,15],who:1},
+ {t:'業務提携の申込',d:'「絶対に儲かる」という投資話。先に保証金を振り込んでほしいとのこと。',c:[30,45],from:'謎の投資会社'},
+ {t:'備品購入申請',d:'高級マッサージチェア。見積もりが相場の3倍で、業者の名前がありません。',c:[25,35],from:'不明な業者'},
+ {t:'請求書',d:'先月支払い済みの印刷代と、まったく同じ内容・同じ金額の請求書です。',c:[12,18],from:'取引先'}
+];
+const RANKS=[[-1e9,'赤字続きの会社'],[0,'町の小さな会社'],[100,'堅実な中小企業'],[250,'地域の優良企業'],[450,'注目の成長企業'],[700,'上場企業'],[1000,'伝説の大企業']];
+let S=null,busy=false;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const loadSave=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const getBest=()=>{try{return JSON.parse(localStorage.getItem(BKEY))}catch(e){return null}};
+const man=v=>(v<0?'-':'')+Math.abs(v).toLocaleString()+'万円';
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2400)}
+function person(role,lv){const ln=pick(LAST);return{id:S.nid++,name:ln+' '+pick(FIRST),ln,role,lv,sal:lv+1,hp:100,exp:0,task:null}}
+function av(p){return `<span class="av r-${p.role}">${esc(p.ln[0])}</span>`}
+const out=(p,pj)=>Math.round(p.lv*10*(p.role===pj.role?1:.4)*(p.hp<30?.5:1));
+const staffOn=pj=>S.staff.filter(p=>p.task===pj.id);
+
+function genDeal(){
+  const role=pick(RK),work=R(6,12+Math.floor(S.rep/5))*10;
+  return{id:S.nid++,role,work,client:pick(CP)+pick(CS),title:pick(JOBS[role]),days:Math.ceil(work/25)+R(1,3),reward:Math.round(work*(.2+Math.random()*.1+S.rep*.002))};
+}
+function genCand(){
+  const max=2+(S.rep>=25)+(S.rep>=50)+(S.rep>=80);
+  const lv=Math.min(R(1,max),R(1,max)+1);
+  const p=person(pick(RK),lv);p.sal=lv+1+R(0,1);p.fee=5+lv*3;return p;
+}
+function genDoc(){
+  const bad=Math.random()<.4;
+  const pool=(bad?BAD:GOOD).filter(x=>!x.who||S.staff.length);
+  const t=pick(pool),w=t.who?pick(S.staff):null;
+  return{id:S.nid++,t:t.t,d:t.d.replace('{n}',w?w.name:''),cost:R(t.c[0],t.c[1]),bad,eff:t.eff,sad:!!t.sad,who:w?w.id:null,from:w?w.name:t.from};
+}
+function morning(){
+  S.energy=3;S.cash0=S.cash;
+  S.deals=Array.from({length:2+(S.rep>=30)+(S.rep>=60)},genDeal);
+  S.cands=Array.from({length:3},genCand);
+  const n=S.day===1?1:R(1,3);
+  for(let i=0;i<n;i++)S.docs.push(genDoc());
+  while(S.docs.length>8)S.docs.shift();
+}
+function newGame(name){
+  S={name,day:1,cash:START,rep:10,staff:[],cands:[],deals:[],projs:[],docs:[],energy:3,nid:1,done:0,fail:0,tab:'office'};
+  S.staff.push(person('sales',2),person('dev',1));
+  morning();save();render();
+}
+
+function render(){
+  const g=!!S;
+  $('#title').hidden=g;$('#game').hidden=!g;$('#bar').hidden=!g;
+  if(!g){
+    $('#contBtn').hidden=!loadSave();
+    const b=getBest();
+    $('#bestBox').innerHTML=b?`これまでの最高：<b>${esc(man(b.profit))}</b>（${esc(b.name)}・${esc(b.rank)}）`:'';
+    return;
+  }
+  $('#coName').textContent=S.name;$('#dayN').textContent=S.day;
+  $('#stats').innerHTML=`<div><small>資金</small><b class="${S.cash<30?'neg':''}">${man(S.cash)}</b></div><div><small>評判</small><b>${S.rep}</b></div><div><small>社長の元気</small><span class="pips">${[0,1,2].map(i=>`<i class="${i<S.energy?'on':''}"></i>`).join('')}</span></div>`;
+  const T=[['office','オフィス',0],['deals','案件',S.deals.length],['docs','書類',S.docs.length],['hr','人事',0]];
+  $('#tabs').innerHTML=T.map(([k,n,c])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-k="${k}">${n}${c?`<em>${c}</em>`:''}</button>`).join('');
+  $('#panel').innerHTML=({office:vOffice,deals:vDeals,docs:vDocs,hr:vHr})[S.tab]();
+}
+
+function vOffice(){
+  const pj=S.projs.map(p=>{
+    const on=staffOn(p),pct=Math.min(100,Math.round(p.done/p.work*100)),per=on.reduce((a,s)=>a+out(s,p),0),full=p.done>=p.work;
+    return `<div class="card"><div class="ct"><span class="tag r-${p.role}">${ROLE[p.role]}</span><span>${esc(p.client)}</span><span class="dl ${p.days<=1&&!full?'warn':''}">${full?'完成・本日納品':'あと'+p.days+'日'}</span></div>
+    <div class="cn">${esc(p.title)}</div><div class="prog"><i class="${full?'full':''}" style="width:${pct}%"></i></div>
+    <div class="cm"><span>進み具合 <b>${Math.min(p.done,p.work)}</b>／${p.work}${per?`（1日 +${per}）`:''}</span><span>報酬 <b>${p.reward}万</b></span></div>
+    <div class="who">${on.length?on.map(s=>av(s)+`<span>${esc(s.ln)}</span>`).join(''):'まだ担当がいません'}</div>
+    <div class="row"><button class="b2 p" data-a="assign" data-id="${p.id}">担当を決める</button><button class="b2" data-a="help" data-id="${p.id}" ${S.energy&&!full?'':'disabled'}>社長が手伝う +15</button></div></div>`;
+  }).join('');
+  return `<h2>進行中の仕事<small>${S.projs.length}件</small></h2>${pj||'<div class="empty">仕事がありません。<br>「案件」タブで契約を取りましょう。</div>'}
+  <h2>社員のようす<small>${S.staff.length}／${CAP}人</small></h2><div class="card">${S.staff.length?S.staff.map(pRow).join(''):'<div class="mute">社員がいません。「人事」で採用しましょう。</div>'}</div>
+  <p class="small">得意分野の仕事なら力を全部出せます。体力が30を切ると半分の力に。担当のない社員は休んで体力が回復します。</p>`;
+}
+function pRow(p){
+  const pj=S.projs.find(x=>x.id===p.task);
+  return `<div class="person">${av(p)}<div class="inf"><div class="nm">${esc(p.name)}</div><div class="sub">${ROLE[p.role]} Lv${p.lv}・${pj?esc(pj.title):'休憩中'}</div><div class="hp"><i class="${p.hp<30?'low':''}" style="width:${p.hp}%"></i></div></div><div class="rt">体力<b>${p.hp}</b></div></div>`;
+}
+
+function vDeals(){
+  if(!S.deals.length)return `<h2>今日の案件</h2><div class="empty">今日の案件はすべて対応済みです。<br>明日また新しい話が来ます。</div>`;
+  return `<h2>今日の案件<small>本日限り</small></h2>`+S.deals.map(d=>{
+    const cap=S.staff.filter(s=>s.role===d.role).reduce((a,s)=>a+s.lv*10,0);
+    const need=cap?Math.ceil(d.work/cap):0;
+    const est=!cap?`<p class="est bad">${ROLE[d.role]}の社員がいません。他の社員だと力が4割に。</p>`:`<p class="est ${need>d.days?'bad':'mute'}">${ROLE[d.role]}の社員全員で約${need}日${need>d.days?'（納期に間に合わないかも）':''}</p>`;
+    return `<div class="card"><div class="ct"><span class="tag r-${d.role}">${ROLE[d.role]}</span><span>${esc(d.client)}</span></div><div class="cn">${esc(d.title)}</div>
+    <div class="facts"><div>報酬<b>${d.reward}万</b></div><div>作業量<b>${d.work}</b></div><div>納期<b>${d.days}日</b></div></div>${est}
+    <div class="row"><button class="b2" data-a="pass" data-id="${d.id}">見送る</button><button class="b2 r" data-a="sign" data-id="${d.id}">契約書を見る</button></div></div>`;
+  }).join('')+`<p class="small">納期に遅れると違約金（報酬の3割）を払い、評判が下がります。</p>`;
+}
+
+function vDocs(){
+  const d=S.docs[0];
+  if(!d)return `<h2>稟議書</h2><div class="empty">机の上はきれいです。<br>新しい書類は毎朝届きます。</div>`;
+  return `<h2>稟議書<small>残り${S.docs.length}件</small></h2>
+  <div class="paper" id="doc"><div class="no"><span>No.${d.id}</span><span>第${S.day}日</span></div><h3>${esc(d.t)}</h3>
+  <dl><dt>申請元</dt><dd>${esc(d.from)}</dd><dt>金額</dt><dd>${d.eff==='raise'?'日給 +1万円':man(d.cost)}</dd></dl><p>${esc(d.d)}</p>
+  <div class="sealbox"><div class="lab">社長<br>決裁印</div><div class="slot" id="slot">印</div></div></div>
+  <div class="stampbtns"><button class="no" data-a="rej"><span class="mini">却</span>却下</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button></div>
+  <p class="hint">怪しい点がないか、よく読んでからハンコを。</p>`;
+}
+
+function vHr(){
+  const pay=S.staff.reduce((a,p)=>a+p.sal,0);
+  return `<h2>社員<small>日給の合計 ${pay}万円</small></h2><div class="card">${S.staff.length?S.staff.map(p=>`<div class="person">${av(p)}<div class="inf"><div class="nm">${esc(p.name)}</div><div class="sub">${ROLE[p.role]} Lv${p.lv}・経験 ${p.exp}／${p.lv*5}</div></div><div class="rt">日給<b>${p.sal}万</b><button class="small" style="min-height:32px;text-decoration:underline" data-a="fire" data-id="${p.id}">退職</button></div></div>`).join(''):'<div class="mute">まだ社員がいません。</div>'}</div>
+  <h2>応募者<small>採用は${S.staff.length}／${CAP}人まで</small></h2>
+  ${S.cands.length?S.cands.map(c=>`<div class="card"><div class="person" style="border:0;padding-top:0">${av(c)}<div class="inf"><div class="nm">${esc(c.name)}</div><div class="sub">${ROLE[c.role]} Lv${c.lv}</div></div><div class="rt">日給<b>${c.sal}万</b></div></div><button class="b2 p" style="width:100%" data-a="hire" data-id="${c.id}">採用する（採用費 ${c.fee}万円）</button></div>`).join(''):'<div class="empty">今日の応募者はもういません。</div>'}
+  <p class="small">評判が上がるほど、レベルの高い人が応募してきます。社員は働くほど経験を積んで成長します。家賃などの固定費は1日${RENT}万円です。</p>`;
+}
+
+function openSheet(h){$('#shin').innerHTML=h;$('#sheet').hidden=false;$('#shin').scrollTop=0}
+function closeSheet(){$('#sheet').hidden=true}
+
+function assignSheet(id){
+  const pj=S.projs.find(p=>p.id===id);if(!pj)return closeSheet();
+  openSheet(`<h3>担当を決める</h3><p class="small" style="margin:0 0 12px">${esc(pj.title)}（${ROLE[pj.role]}）</p>`+
+   (S.staff.length?S.staff.map(p=>{const on=p.task===id,o=S.projs.find(x=>x.id===p.task&&x.id!==id);
+    return `<button class="pick ${on?'on':''}" data-a="tog" data-id="${p.id}" data-p="${id}">${av(p)}<span><b>${esc(p.name)}</b><br><span class="small">${ROLE[p.role]} Lv${p.lv}・体力${p.hp}・1日 +${out(p,pj)}${o?'・'+esc(o.title)+'を担当中':''}</span></span><span class="ck">${on?'✓':''}</span></button>`}).join(''):'<p class="mute">社員がいません。</p>')+
+   `<button class="btn" style="margin-top:8px" data-a="close">決定</button>`);
+}
+
+function contract(id){
+  const d=S.deals.find(x=>x.id===id);if(!d)return;
+  openSheet(`<div class="paper" style="margin-top:0"><div class="no"><span>契約番号 ${d.id}</span><span>第${S.day}日</span></div><h3>業務委託契約書</h3>
+  <p>${esc(d.client)}（以下「甲」）と${esc(S.name)}（以下「乙」）は、次のとおり契約する。</p>
+  <dl><dt>業務</dt><dd>${esc(d.title)}</dd><dt>報酬</dt><dd>${man(d.reward)}</dd><dt>納期</dt><dd>本日より${d.days}日以内</dd><dt>違約金</dt><dd>納期遅れの場合 ${man(Math.ceil(d.reward*.3))}</dd></dl>
+  <div class="sealbox"><div class="lab">乙　${esc(S.name)}<br>代表取締役</div><div class="slot" id="cslot">印</div></div></div>
+  <div class="row"><button class="b2" data-a="close">やめておく</button><button class="b2 r" style="min-height:54px;font-size:17px" data-a="press" data-id="${d.id}">ハンコを押す</button></div>`);
+}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+
+function resolveDoc(ok){
+  const d=S.docs[0];if(!d||busy)return;busy=true;buzz();
+  $('#slot').outerHTML=ok?'<div class="seal">承認</div>':'<div class="seal rej">却下</div>';
+  setTimeout(()=>{const el=$('#doc');if(el)el.classList.add('gone')},550);
+  setTimeout(()=>{
+    S.docs.shift();const w=S.staff.find(p=>p.id===d.who);let m;
+    if(ok){
+      S.cash-=d.cost;
+      if(d.bad){S.rep=Math.max(0,S.rep-3);m=`だまされた…${d.cost}万円を失いました（評判-3）`}
+      else{
+        const e=d.eff;
+        if(e==='hp20'||e==='hp8'){const v=e==='hp20'?20:8;S.staff.forEach(p=>p.hp=Math.min(100,p.hp+v));m=`社員の体力が+${v}回復しました`}
+        else if(e==='lv'&&w){if(w.lv<5){w.lv++;w.exp=0}m=`${w.name}さんがLv${w.lv}になりました`}
+        else if(e==='rep4'){S.rep+=4;m='評判が4上がりました'}
+        else if(e==='raise'&&w){w.sal++;w.hp=100;m=`${w.name}さん、やる気満々！（体力全回復）`}
+        else m='承認しました';
+      }
+    }else{
+      if(d.bad){S.rep+=1;m='見事！怪しい書類を見抜きました（評判+1）'}
+      else if(d.sad&&w){w.hp=Math.max(0,w.hp-20);m=`${w.name}さんががっかりしています（体力-20）`}
+      else m='却下しました';
+    }
+    busy=false;save();render();toast(m);
+  },900);
+}
+
+function endDay(){
+  const L=[];
+  S.staff.forEach(p=>{
+    const pj=S.projs.find(x=>x.id===p.task);
+    if(pj&&pj.done<pj.work){pj.done+=out(p,pj);p.hp=Math.max(0,p.hp-18);p.exp++;
+      if(p.exp>=p.lv*5&&p.lv<5){p.lv++;p.exp=0;p.sal++;L.push({t:`${p.name}さんがLv${p.lv}に成長（日給+1万）`})}}
+    else{if(pj)p.task=null;p.hp=Math.min(100,p.hp+30)}
+  });
+  S.projs=S.projs.filter(pj=>{
+    const free=()=>S.staff.forEach(p=>{if(p.task===pj.id)p.task=null});
+    if(pj.done>=pj.work){S.cash+=pj.reward;S.rep+=2+Math.floor(pj.reward/25);S.done++;free();L.push({t:`納品：${pj.title}`,v:pj.reward});return false}
+    pj.days--;
+    if(pj.days<=0){const pen=Math.ceil(pj.reward*.3);S.cash-=pen;S.rep=Math.max(0,S.rep-5);S.fail++;free();L.push({t:`納期遅れ：${pj.title}（違約金・評判-5）`,v:-pen});return false}
+    L.push({t:`${pj.title}　${pj.done}／${pj.work}`});return true;
+  });
+  const pay=S.staff.reduce((a,p)=>a+p.sal,0);
+  if(pay){S.cash-=pay;L.push({t:`給料（${S.staff.length}人）`,v:-pay})}
+  S.cash-=RENT;L.push({t:'家賃・光熱費',v:-RENT});
+  if(Math.random()<.3){
+    const EV=[()=>{S.rep+=3;return '取引先から感謝状が届きました（評判+3）'},
+      ()=>{if(!S.staff.length)return null;const p=pick(S.staff);p.hp=Math.max(0,p.hp-40);return `${p.name}さんが風邪ぎみ（体力-40）`},
+      ()=>{S.cash-=5;return 'コピー機が故障。修理代 -5万円'},
+      ()=>{S.rep+=5;return '地元の新聞に会社が紹介されました（評判+5）'},
+      ()=>{S.staff.forEach(p=>p.hp=Math.min(100,p.hp+15));return '社員旅行の計画で盛り上がり、みんな元気に（体力+15）'}];
+    const m=pick(EV)();if(m)L.push({t:'できごと：'+m});
+  }
+  S.rep=Math.min(100,Math.max(0,S.rep));
+  const delta=S.cash-S.cash0,dayN=S.day;S.day++;S.stage=S.cash<0?'over':S.day>DAYS?'final':'next';save();
+  openSheet(`<h3>第${dayN}日 日報</h3><ul class="rep">${L.map(l=>`<li><span>${esc(l.t)}</span>${l.v!=null?`<b class="${l.v>=0?'plus':'minus'}">${l.v>=0?'+':''}${man(l.v)}</b>`:''}</li>`).join('')}</ul>
+  <div class="big"><small>今日の収支</small><b class="${delta>=0?'plus':'minus'}">${delta>=0?'+':''}${man(delta)}</b></div>
+  <p class="small" style="text-align:center">資金 ${man(S.cash)}・評判 ${S.rep}</p>
+  <button class="btn" data-a="next">${S.stage==='next'?'翌日へ':'決算を見る'}</button>`);
+}
+
+function finish(){
+  const over=S.stage==='over',profit=S.cash-START;
+  const rank=over?'倒産':RANKS.filter(r=>profit>=r[0]).pop()[1];
+  const b=getBest();
+  if(!over&&(!b||profit>b.profit)){try{localStorage.setItem(BKEY,JSON.stringify({profit,name:S.name,rank}))}catch(e){}}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  openSheet(`<h3>${over?'資金がショートしました…':'決算報告'}</h3><p class="small" style="margin:0">${esc(S.name)}・${over?`第${S.day-1}日で`:'30日間の'}経営結果</p>
+  <div class="big"><small>${over?'資金':'利益'}</small><b class="${(over?S.cash:profit)>=0?'plus':'minus'}">${man(over?S.cash:profit)}</b></div>
+  <div class="rank">${esc(rank)}</div>
+  <div class="facts"><div>納品<b>${S.done}件</b></div><div>納期遅れ<b>${S.fail}件</b></div><div>評判<b>${S.rep}</b></div></div>
+  ${!over&&(!b||profit>b.profit)?'<p style="text-align:center;font-weight:900;color:var(--red)">最高記録を更新しました！</p>':''}
+  <button class="btn" data-a="again">タイトルへ</button>`);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(!b){if(e.target.id==='sheet'&&!(S&&S.stage))closeSheet();return}
+  const a=b.dataset.a,id=+b.dataset.id;
+  if(a==='start'){newGame(($('#coIn').value.trim()||'ハンコ商事').slice(0,14));return}
+  if(a==='cont'){S=loadSave();if(S){S.stage=null;render()}return}
+  if(a==='again'){S=null;closeSheet();render();scrollTo(0,0);return}
+  if(!S)return;
+  if(a==='tab'){S.tab=b.dataset.k;save();render();scrollTo(0,0)}
+  else if(a==='close')closeSheet();
+  else if(a==='assign')assignSheet(id);
+  else if(a==='tog'){const p=S.staff.find(x=>x.id===id),pid=+b.dataset.p;if(p){p.task=p.task===pid?null:pid;save();render();assignSheet(pid)}}
+  else if(a==='help'){const pj=S.projs.find(x=>x.id===id);if(pj&&S.energy>0){S.energy--;pj.done=Math.min(pj.work,pj.done+15);save();render();toast(pj.done>=pj.work?'完成！今日の終業時に納品します':'社長みずから作業！ +15')}}
+  else if(a==='pass'){S.deals=S.deals.filter(x=>x.id!==id);save();render();toast('丁重にお断りしました')}
+  else if(a==='sign')contract(id);
+  else if(a==='press'){
+    const d=S.deals.find(x=>x.id===id);if(!d||busy)return;busy=true;buzz();
+    $('#cslot').outerHTML='<div class="seal">社長</div>';b.disabled=true;
+    setTimeout(()=>{S.deals=S.deals.filter(x=>x.id!==id);S.projs.push({id:d.id,role:d.role,client:d.client,title:d.title,work:d.work,done:0,days:d.days,reward:d.reward});
+      busy=false;S.tab='office';save();closeSheet();render();scrollTo(0,0);toast('契約成立！担当を決めましょう')},800);
+  }
+  else if(a==='appr')resolveDoc(true);
+  else if(a==='rej')resolveDoc(false);
+  else if(a==='hire'){const c=S.cands.find(x=>x.id===id);if(!c)return;
+    if(S.staff.length>=CAP)return toast('オフィスが満員です');
+    if(S.cash<c.fee)return toast('採用費が足りません');
+    S.cash-=c.fee;delete c.fee;S.staff.push(c);S.cands=S.cands.filter(x=>x.id!==id);save();render();toast(`${c.name}さんが入社しました！`)}
+  else if(a==='fire'){const p=S.staff.find(x=>x.id===id);if(!p)return;
+    openSheet(`<h3>${esc(p.name)}さんに退職してもらいますか？</h3><p class="mute">退職金として日給5日分（${man(p.sal*5)}）を払います。</p><div class="row"><button class="b2" data-a="close">やめる</button><button class="b2 r" data-a="fireok" data-id="${p.id}">退職してもらう</button></div>`)}
+  else if(a==='fireok'){const p=S.staff.find(x=>x.id===id);if(p){S.cash-=p.sal*5;S.staff=S.staff.filter(x=>x!==p);save();closeSheet();render();toast(`${p.name}さんが退職しました`)}}
+  else if(a==='end'){if(!busy){closeSheet();endDay()}}
+  else if(a==='next'){if(S.stage==='next'){S.stage=null;morning();save();closeSheet();render();scrollTo(0,0)}else finish()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&!S.stage)closeSheet()});
+const sv=loadSave();if(sv&&sv.stage){S=sv;render();if(S.stage==='next'){S.stage=null;morning();save();render()}else finish()}else render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
