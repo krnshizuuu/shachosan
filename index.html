@@ -85,7 +85,7 @@ button:disabled{opacity:.4;cursor:default}
 .clock .tm{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .clock .tm.late{color:var(--red)}
 .clock .dt{font-size:13px;color:var(--mute);font-weight:700;margin-top:4px}
-.sea{display:inline-block;border-radius:8px;padding:0 7px;font-size:12px;color:#fff;margin-right:3px}.s0{background:#e889a8}.s1{background:#2fa3d6}.s2{background:#d9822b}.s3{background:#5b7fc7}
+.sea{display:inline-block;border-radius:8px;padding:0 7px;font-size:12px;color:#fff;margin-right:3px}.s0{background:#b9788a}.s1{background:#4f86a8}.s2{background:#a9734a}.s3{background:#62759a}
 .stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:10px}
 .stats div{background:var(--bg);border-radius:14px;padding:5px 10px}
 .stats small{display:block;font-size:12px;color:var(--mute);font-weight:700}
@@ -303,6 +303,19 @@ button.slot{cursor:pointer;line-height:1.3;border-color:var(--red)!important;col
 .seal2{width:88px;height:88px;color:var(--red);transform:rotate(-6deg);animation:press .45s cubic-bezier(.3,1.4,.5,1) both}.seal2 svg{width:100%;height:100%}.seal2.faint{opacity:.45;filter:blur(.4px)}
 .qty{display:flex;align-items:center;gap:6px}.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-weight:700;font-size:18px;background:var(--card)}.qty b{min-width:1.5em;text-align:center}
 </style>
+<style>
+/* 落ち着いたトーン */
+:root{--red:light-dark(#b8452f,#e8826e);--ind:light-dark(#2f5f9e,#8fb1e0);--inds:light-dark(#e9eff6,#1c2838);--bg:light-dark(#f2f3f4,#121416)}
+:root[data-warm]{--ind:light-dark(#9a5636,#e0a283);--inds:light-dark(#f6ece5,#33241c);--bg:light-dark(#f6f2ee,#17130f)}
+.card,.empty,.kpi div,.choice,.pick,.qbtn,.apps button,.deskbtns button,.doclist button,.how li{border-radius:10px!important}
+.btn,.b2,.nav button,.filters button,.chip,.seg3,.inkpad{border-radius:8px!important}
+.btn{font-size:17px;min-height:50px;box-shadow:none!important}
+.tag,.rk,.cat,.sea{border-radius:4px!important}
+.scene{border-radius:12px!important;background:#2a2622!important}
+.sh-in{border-radius:16px 16px 0 0!important}
+.newsbox,.notice,.facts div,.stats div{border-radius:8px!important}
+.apps i{border-radius:10px!important;font-family:var(--f)!important;font-weight:700;font-size:20px!important}
+</style>
 <div class="bar" id="bar" hidden><button class="btn" data-a="end">今日の業務を終える</button></div>
 <div class="sheet" id="sheet" hidden><div class="sh-in" id="shin"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -432,7 +445,7 @@ function uniqName(ag){for(let i=0;i<30;i++){const s=pick(SN),g=pick(ag===1?GN[Ma
 function person(role,ag,rk,trait){
   const A=AGES[ag],K=RNK[rk],[sn,g]=uniqName(ag);trait=trait||pick(TK);
   const skill=Math.round(R(A.sk[0],A.sk[1])*K.m),growth=cl(R(A.gr[0],A.gr[1])+(rk>=2?1:0)+(trait==='yashin'?1:0),1,5);
-  const look={s:R(0,2),h:ag===3&&Math.random()<.35?2:pick([0,1,3,4,5,0]),c:ag===3&&Math.random()<.6?3:pick([0,0,1,1,2,4]),g:Math.random()<(ag>=2?.4:.2)};
+  const look={s:R(0,2),h:ag===3&&Math.random()<.12?2:pick([0,1,3,4,5,0]),c:ag===3&&Math.random()<.6?3:pick([0,0,1,1,2,4]),g:Math.random()<(ag>=2?.4:.2)};
   const att=cl(wsel([1,2,4,2,1])+1+(rk>=2&&Math.random()<.5?1:0)-(trait==='ochoshi'&&Math.random()<.4?1:0),1,5);
   const p={id:S.nid++,name:sn[0]+' '+g,ln:sn[0],kana:sn[1]+' '+g,role,age:R(A.a[0],A.a[1]),ag,rk,trait,att,skill,growth,sal:0,pos:0,hp:100,mood:46+att*6,task:null,pto:5,offDays:[],off:false,busy:false,ot:0,look,days:0,mDays:0};
   p.sal=fair(p);return p;
@@ -707,30 +720,60 @@ const crumb=(v,l)=>`<div class="crumb"><button data-a="go" data-v="${v}">‹ ${l
 function payEst(){const dl=PAYDAY-dd(S.t);if(dl<0)return null;return{dl,amt:Math.round(S.staff.reduce((a,p)=>a+p.sal*(p.mDays+dl+1)/30,0)*1.15)}}
 function payNotice(){const e=payEst();if(!e)return '';const danger=e.amt>S.cash+AR();return `<div class="notice ${danger?'red':''}">給料日（${SEA[se(S.t)]}25日）まであと${e.dl}日。支払い見込み 約${e.amt}万円${danger?'。このままだと資金が足りません！':''}</div>`}
 function deskSVG(){
-  const sky=['#ffe4ef','#bfe6ff','#ffe0c2','#e3ebf7'][se(S.t)],deco=[
-    '<g fill="#f6a5c0"><circle cx="40" cy="70" r="9"/><circle cx="55" cy="62" r="11"/><circle cx="72" cy="72" r="8"/></g><rect x="53" y="70" width="4" height="26" fill="#8a6a48"/>',
-    '<circle cx="120" cy="36" r="10" fill="#ffd34d"/><g fill="#5fae5a"><circle cx="48" cy="66" r="14"/><circle cx="64" cy="60" r="12"/></g><rect x="54" y="72" width="4" height="24" fill="#8a6a48"/>',
-    '<g fill="#e8843a"><circle cx="46" cy="66" r="12"/><circle cx="62" cy="60" r="11"/><circle cx="74" cy="70" r="8" fill="#d8a23a"/></g><rect x="56" y="72" width="4" height="24" fill="#8a6a48"/>',
-    '<g fill="#fff"><circle cx="30" cy="40" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="95" cy="45" r="2"/><circle cx="120" cy="28" r="2"/><circle cx="80" cy="60" r="2"/><circle cx="45" cy="75" r="2"/></g><path d="M20 96q40-14 128 0z" fill="#fff"/>'][se(S.t)];
-  const ang=(S.min%720)/720*360,mang=(S.min%60)/60*360;
-  const pres=face(presP(S.pres.g)).replace('<svg viewBox="0 0 64 64" aria-hidden="true">','').replace('</svg>','');
-  const n=S.docs.length,stack=Array.from({length:Math.min(n,6)},(_,i)=>`<rect x="${238+i%2}" y="${158-i*4}" width="84" height="8" rx="1" fill="${i%2?'#fffdf6':'#f3efe4'}" stroke="#d8d0bd"/>`).join('');
-  const pc=S.apps.filter(c=>c.st==='doc'||(c.st==='iv'&&c.ivT===S.t)).length;
-  return `<svg viewBox="0 0 360 240" role="img" aria-label="社長室">
-  <rect width="360" height="240" fill="#f2f5f8"/><rect x="0" y="0" width="360" height="132" fill="${S.pres.g==='f'?'#f7e9dc':'#e9eff5'}"/>
-  <rect x="16" y="14" width="136" height="90" rx="4" fill="${sky}" stroke="#fff" stroke-width="6"/>${deco}<path d="M84 14v90" stroke="#fff" stroke-width="4"/>
-  <g transform="translate(184 30)"><circle r="15" fill="#fff" stroke="#cfd8e1" stroke-width="2"/><path d="M0 0L${(8*Math.sin(ang*Math.PI/180)).toFixed(1)} ${(-8*Math.cos(ang*Math.PI/180)).toFixed(1)}" stroke="#22272b" stroke-width="2.4" stroke-linecap="round"/><path d="M0 0L${(12*Math.sin(mang*Math.PI/180)).toFixed(1)} ${(-12*Math.cos(mang*Math.PI/180)).toFixed(1)}" stroke="#22272b" stroke-width="1.4" stroke-linecap="round"/></g>
-  <rect x="262" y="12" width="84" height="104" fill="#a37b55"/><g fill="#7fb0ff"><rect x="268" y="18" width="10" height="28"/><rect x="292" y="22" width="8" height="24" fill="#e04a35"/><rect x="312" y="18" width="12" height="28" fill="#2f8f93"/><rect x="270" y="54" width="14" height="26" fill="#d4a21c"/><rect x="300" y="56" width="10" height="24"/><rect x="318" y="52" width="9" height="28" fill="#9aa3ab"/></g><path d="M262 48h84M262 84h84" stroke="#8a6644" stroke-width="3"/>
-  <rect x="140" y="62" width="80" height="82" rx="16" fill="#3b3f46"/>
-  <svg x="130" y="52" width="100" height="100" viewBox="0 0 64 64">${pres}</svg>
-  <rect x="0" y="140" width="360" height="100" fill="#b9875a"/><rect x="0" y="136" width="360" height="12" fill="#c99a6b"/>
-  <g data-a="go" data-v="pc"><rect x="18" y="80" width="104" height="66" rx="5" fill="#2b3138"/><rect x="23" y="85" width="94" height="52" rx="2" fill="#cfe3ff"/><g fill="#fff"><rect x="30" y="92" width="16" height="14" rx="3"/><rect x="52" y="92" width="16" height="14" rx="3"/><rect x="74" y="92" width="16" height="14" rx="3"/><rect x="30" y="112" width="16" height="14" rx="3"/><rect x="52" y="112" width="16" height="14" rx="3"/></g><rect x="62" y="146" width="16" height="8" fill="#2b3138"/><rect x="30" y="160" width="84" height="12" rx="3" fill="#eef1f4"/>${pc?`<circle cx="118" cy="82" r="10" fill="#e04a35"/><text x="118" y="86" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${pc}</text>`:''}</g>
-  <g data-a="go" data-v="phone"><rect x="160" y="160" width="56" height="30" rx="6" fill="#3a3f45"/><rect x="164" y="150" width="48" height="12" rx="6" fill="#4a5058"/><g fill="#9aa3ab"><rect x="170" y="168" width="8" height="5" rx="1"/><rect x="184" y="168" width="8" height="5" rx="1"/><rect x="198" y="168" width="8" height="5" rx="1"/><rect x="170" y="177" width="8" height="5" rx="1"/><rect x="184" y="177" width="8" height="5" rx="1"/><rect x="198" y="177" width="8" height="5" rx="1"/></g>${S.reports.length?`<circle cx="212" cy="152" r="10" fill="#e04a35"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="212" y="156" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${S.reports.length}</text>`:''}</g>
-  <g data-a="go" data-v="tray"><rect x="232" y="164" width="96" height="16" rx="3" fill="#7b5a3c"/>${stack}${n?`<circle cx="328" cy="140" r="11" fill="#e04a35"/><text x="328" y="144" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${n}</text>`:''}</g>
-  <g data-a="go" data-v="out"><rect x="292" y="190" width="58" height="34" rx="3" fill="#6b4f39"/><rect x="298" y="184" width="46" height="26" fill="#f6ecd8" stroke="#d8c7a5"/><path d="M298 184l23 14 23-14" fill="none" stroke="#c9b48f" stroke-width="1.5"/>${S.out.length?`<circle cx="348" cy="186" r="9" fill="#e04a35"/><text x="348" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${S.out.length}</text>`:''}</g>
-  <rect x="120" y="212" width="120" height="22" rx="3" fill="#2b2420"/><text x="180" y="228" text-anchor="middle" font-size="12" fill="#e8d7b0" font-family="Meiryo,sans-serif">代表取締役 ${esc(S.pres.name)}</text>
-  <circle cx="256" cy="220" r="8" fill="#e04a35"/><rect x="268" y="208" width="10" height="22" rx="4" fill="#4a3526"/>
-  <g font-size="11" fill="#fff" font-weight="700" text-anchor="middle" font-family="Meiryo,sans-serif"><text x="70" y="186">パソコン</text><text x="188" y="204">電話</text><text x="280" y="160" fill="#7b5a3c">書類トレー</text><text x="321" y="236">発送</text></g>
+  const W=S.pres.g==='f',s=se(S.t),sky=['#e9eef2','#dfe9f1','#ece5dc','#e6e9ee'][s],out=['#cfd9c4','#b9cdb3','#d8c3a6','#e9ecef'][s];
+  const n=S.docs.length,o=S.out.length,r=S.reports.length,pc=S.apps.filter(c=>c.st==='doc'||(c.st==='iv'&&c.ivT===S.t)).length;
+  const wall=W?['#e9e1d8','#d9cfc4']:['#dde1e5','#cbd1d7'],wood=W?['#8a6448','#6b4a33']:['#7a5c45','#5a4231'];
+  const papers=Array.from({length:Math.min(n,7)},(_,i)=>`<path d="M${266+i*.6} ${170-i*3.2}l58-4 6 30-58 5z" fill="${i%2?'#fbfaf6':'#f2f0ea'}" stroke="#cfcac0" stroke-width=".6"/>`).join('');
+  const envs=Array.from({length:Math.min(o,5)},(_,i)=>`<path d="M${300+i} ${214-i*3}l44-3 3 20-44 3z" fill="#d9c29a" stroke="#b9a07a" stroke-width=".6"/>`).join('');
+  const badge=(x,y,v)=>v?`<circle cx="${x}" cy="${y}" r="8.5" fill="#b3362a"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${v}</text>`:'';
+  const lab=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" fill="#f3efe9" opacity=".9" font-family="Meiryo,sans-serif">${t}</text>`;
+  return `<svg viewBox="0 0 360 240" role="img" aria-label="社長のデスク">
+  <defs>
+   <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wall[0]}"/><stop offset="1" stop-color="${wall[1]}"/></linearGradient>
+   <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wood[0]}"/><stop offset="1" stop-color="${wood[1]}"/></linearGradient>
+   <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3a4c"/><stop offset="1" stop-color="#1b2430"/></linearGradient>
+   <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e6e8"/><stop offset="1" stop-color="#c9ccd0"/></linearGradient>
+   <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="360" height="240" fill="url(#gw)"/>
+  <rect x="18" y="10" width="120" height="74" fill="${sky}"/><rect x="18" y="58" width="120" height="26" fill="${out}" opacity=".8"/>
+  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2">${Array.from({length:12},(_,i)=>`<path d="M18 ${14+i*6}h120"/>`).join('')}</g>
+  <rect x="18" y="10" width="120" height="74" fill="none" stroke="#f4f4f2" stroke-width="4"/>
+  <g transform="translate(300 20)"><rect x="-2" y="0" width="44" height="66" fill="#5e4636"/><rect x="2" y="4" width="36" height="58" fill="#4a372a"/><g fill="#8b7b6b"><rect x="5" y="8" width="5" height="22"/><rect x="11" y="10" width="4" height="20" fill="#6e7f8f"/><rect x="16" y="8" width="6" height="22" fill="#9c8f7f"/><rect x="24" y="12" width="10" height="18" fill="#7f6a5a"/><rect x="5" y="36" width="8" height="22" fill="#6e7f8f"/><rect x="14" y="38" width="5" height="20"/><rect x="21" y="36" width="12" height="22" fill="#a69886"/></g></g>
+  <g transform="translate(276 62)"><path d="M-8 38h16l-3 14h-10z" fill="#8a8580"/><g fill="#5f7a5a"><ellipse cx="-6" cy="22" rx="7" ry="16" transform="rotate(-20)"/><ellipse cx="6" cy="20" rx="6" ry="17" transform="rotate(18)"/><ellipse cx="0" cy="16" rx="5" ry="20" fill="#6d8a66"/></g></g>
+  <path d="M-10 240L22 120H338L370 240Z" fill="url(#gd)"/>
+  <g stroke="#000" stroke-opacity=".08" stroke-width="1" fill="none"><path d="M10 150Q180 146 350 152"/><path d="M4 178Q180 172 356 182"/><path d="M-2 210Q180 204 362 214"/></g>
+  <path d="M22 120H338" stroke="#a07a5c" stroke-width="2"/>
+  <g data-a="go" data-v="pc">
+   <path d="M168 132h24l6 14h-36z" fill="#2a2d31" filter="url(#sh)"/><rect x="176" y="112" width="8" height="22" fill="#33373c"/>
+   <rect x="102" y="28" width="156" height="92" rx="4" fill="#15181b" filter="url(#sh)"/>
+   <rect x="107" y="33" width="146" height="80" fill="url(#gs)"/>
+   <rect x="107" y="33" width="146" height="9" fill="#3b4a5c"/><g fill="#d6dde4" opacity=".85"><rect x="112" y="48" width="58" height="40" rx="1"/><rect x="176" y="48" width="72" height="18" rx="1" opacity=".6"/><rect x="176" y="70" width="72" height="18" rx="1" opacity=".6"/></g>
+   <g fill="#9fb0c0"><rect x="116" y="53" width="40" height="3"/><rect x="116" y="60" width="48" height="3"/><rect x="116" y="67" width="34" height="3"/></g>
+   <rect x="107" y="104" width="146" height="9" fill="#232c36"/>
+   ${badge(250,38,pc)}
+   <path d="M124 160h112l10 26H114z" fill="url(#gk)" filter="url(#sh)"/><g stroke="#aeb2b7" stroke-width=".8">${[166,172,178].map(y=>`<path d="M${122+(y-160)*-.38} ${y}h${116+(y-160)*.77}"/>`).join('')}</g>
+   <ellipse cx="252" cy="182" rx="7" ry="10" fill="#d1d4d8" filter="url(#sh)"/>
+   ${lab(180,236,'パソコン')}
+  </g>
+  <g data-a="go" data-v="phone" transform="translate(56 176) rotate(-24)">
+   <rect x="-40" y="-26" width="80" height="54" rx="7" fill="#2b2e32" filter="url(#sh)"/>
+   <rect x="-36" y="-34" width="72" height="16" rx="8" fill="#383c41"/>
+   <rect x="-30" y="-14" width="28" height="12" rx="1.5" fill="#9db3a2" opacity=".85"/>
+   <g fill="#5a5f66">${[0,1,2,3].map(rw=>[0,1,2].map(c=>`<rect x="${4+c*11}" y="${-14+rw*9}" width="8" height="6" rx="1"/>`).join('')).join('')}</g>
+   ${r?`<circle cx="-26" cy="16" r="3.5" fill="#ff4b3a"><animate attributeName="opacity" values="1;.2;1" dur="1.1s" repeatCount="indefinite"/></circle>`:'<circle cx="-26" cy="16" r="3" fill="#4a4e53"/>'}
+  </g>
+  ${badge(92,146,r)}${lab(52,222,'電話')}
+  <g data-a="go" data-v="tray">
+   <path d="M258 176l78-6 8 40-78 7z" fill="#24272b" filter="url(#sh)"/>
+   ${papers}
+   <path d="M264 211l78-7 2 6-78 7z" fill="#34383d"/>
+   ${badge(338,148,n)}${lab(296,148,'書類')}
+  </g>
+  <g data-a="go" data-v="out">${envs||'<path d="M300 214l44-3 3 20-44 3z" fill="#d9c29a" opacity=".35"/>'}${badge(352,204,o)}${lab(324,238,'発送')}</g>
+  <g transform="translate(240 214) rotate(-8)"><rect x="-12" y="-6" width="24" height="12" rx="2" fill="#3a2a22" filter="url(#sh)"/><ellipse cx="0" cy="-1" rx="8" ry="3.5" fill="#9e2a1f"/></g>
+  <g transform="translate(214 222) rotate(70)"><rect x="-3" y="-14" width="6" height="26" rx="3" fill="#2a1f1a"/><rect x="-3" y="10" width="6" height="4" fill="#9e2a1f"/></g>
+  <g transform="translate(96 208)"><ellipse cx="0" cy="12" rx="13" ry="4" fill="#000" opacity=".2"/><path d="M-11 -6h22v16a4 4 0 0 1-4 4h-14a4 4 0 0 1-4-4z" fill="#eceae6"/><ellipse cx="0" cy="-6" rx="11" ry="3.5" fill="#4a2f22"/><path d="M11 -1q8 1 6 7t-7 4" fill="none" stroke="#eceae6" stroke-width="2.5"/></g>
   </svg>`;
 }
 function vDesk(){
