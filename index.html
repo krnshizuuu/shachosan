@@ -345,9 +345,9 @@ const DAYEND=99*60;
 const ROLE={sales:'営業',dev:'技術',office:'事務',plan:'企画',ga:'総務'};
 const RK=Object.keys(ROLE),WORKR=['sales','dev','office','plan'],DEPTS=['ga','office','sales','plan','dev'];
 const SN=('佐藤さとう 鈴木すずき 高橋たかはし 田中たなか 伊藤いとう 渡辺わたなべ 山本やまもと 中村なかむら 小林こばやし 加藤かとう 吉田よしだ 山田やまだ 佐々木ささき 山口やまぐち 松本まつもと 井上いのうえ 木村きむら 林はやし 斎藤さいとう 清水しみず 山崎やまざき 森もり 池田いけだ 橋本はしもと 阿部あべ 石川いしかわ 山下やました 中島なかじま 石井いしい 小川おがわ 前田まえだ 岡田おかだ 長谷川はせがわ 藤田ふじた 後藤ごとう 近藤こんどう 村上むらかみ 遠藤えんどう 青木あおき 坂本さかもと 福田ふくだ 太田おおた 西村にしむら 藤井ふじい 金子かねこ 岡本おかもと 藤原ふじわら 中野なかの 三浦みうら 原田はらだ 中川なかがわ 松田まつだ 竹内たけうち 小野おの 田村たむら 中山なかやま 和田わだ 石田いしだ 森田もりた 上田うえだ 原はら 内田うちだ 柴田しばた 酒井さかい 宮崎みやざき 横山よこやま 高木たかぎ 安藤あんどう 宮本みやもと 大野おおの 小島こじま 谷口たにぐち 今井いまい 工藤くどう 高田たかだ 増田ますだ 丸山まるやま 杉山すぎやま 村田むらた 大塚おおつか 新井あらい 小山こやま 平野ひらの 藤本ふじもと 河野こうの 上野うえの 野口のぐち 武田たけだ 松井まつい 千葉ちば 岩崎いわさき 菅原すがわら 木下きのした 久保くぼ 佐野さの 野村のむら 松尾まつお 市川いちかわ 菊地きくち 杉本すぎもと 古川ふるかわ 大西おおにし 島田しまだ 水野みずの 桜井さくらい 高野たかの 吉川よしかわ 山内やまうち 西田にしだ 飯田いいだ 西川にしかわ 小松こまつ 北村きたむら 安田やすだ 五十嵐いがらし 川口かわぐち 平田ひらた 関せき 中田なかた 久保田くぼた 服部はっとり 東ひがし 岩田いわた 土屋つちや 川崎かわさき 福島ふくしま 本田ほんだ 辻つじ 樋口ひぐち 秋山あきやま 田口たぐち 永井ながい 山中やまなか 中西なかにし 吉村よしむら 川上かわかみ 石原いしはら 大橋おおはし 松岡まつおか 馬場ばば 浅野あさの 荒木あらき 大久保おおくぼ 野田のだ 小沢おざわ 田辺たなべ 川村かわむら 星野ほしの 黒田くろだ 堀ほり 尾崎おざき 望月もちづき 永田ながた 熊谷くまがい 内藤ないとう 松浦まつうら 大島おおしま 平井ひらい 早川はやかわ 荒井あらい 菅野かんの 北川きたがわ 大石おおいし 宮田みやた 西山にしやま 吉岡よしおか 栗原くりはら 小池こいけ 浜田はまだ 小田おだ 片山かたやま 高山たかやま 西にし 吉野よしの 森本もりもと 中尾なかお 岡崎おかざき 篠原しのはら 坂口さかぐち 横田よこた 宮下みやした 青山あおやま 前川まえかわ 大川おおかわ 根本ねもと 坂田さかた 南みなみ 松下まつした 上原うえはら 須藤すどう 杉浦すぎうら 河合かわい 田島たじま 小西こにし 松村まつむら 岡おか 本間ほんま 稲垣いながき 大谷おおたに 新田にった 白石しらいし 八木やぎ 矢野やの 富田とみた 大村おおむら 今村いまむら 岩本いわもと 堤つつみ 若林わかばやし 小倉おぐら 細川ほそかわ 沢田さわだ 森下もりした 中原なかはら 桑原くわばら 大森おおもり 松原まつばら 戸田とだ 飯島いいじま 奥村おくむら 平山ひらやま 関口せきぐち 片岡かたおか 三宅みやけ 奥田おくだ 宮川みやかわ 福井ふくい 森川もりかわ 大山おおやま').split(' ').map(x=>{const m=x.match(/^([^ぁ-ゖ]+)([ぁ-ゖ]+)$/);return[m[1],m[2]]});
-const GN=['はると そうた ゆうと れん みなと ひなた いつき そら かいと ゆうま りく だいき けんと こうき しょう たいち あおい ゆい さくら めい りこ ゆな ひまり はな こはる つむぎ りん あかり ことね しおり まお みお ほのか なな かのん もも'.split(' '),
- 'だいすけ しょうた たくや けんた ゆうき ともや ひろき かずき まさと なおき りょうた ゆうすけ こうへい たかひろ あやか まい さき みさき なつみ えり ちひろ ゆか あい ともみ かおり めぐみ あすか りえ さやか のぞみ'.split(' '),
- 'ひろし たかし まさお かずお しげる ひでき あきら おさむ としお ゆきお のぶお まこと てつや けんじ みちこ ようこ けいこ かずこ ひろみ くみこ まさこ よしこ まゆみ なおみ ゆみこ じゅんこ'.split(' ')];
+const GNM=['はると そうた ゆうと れん みなと ひなた いつき そら かいと ゆうま りく だいき けんと こうき しょう たいち'.split(' '),'だいすけ しょうた たくや けんた ゆうき ともや ひろき かずき まさと なおき りょうた ゆうすけ こうへい たかひろ'.split(' '),'ひろし たかし まさお かずお しげる ひでき あきら おさむ としお ゆきお のぶお まこと てつや けんじ'.split(' ')];
+const GNF=['あおい ゆい さくら めい りこ ゆな ひまり はな こはる つむぎ りん あかり ことね しおり まお みお ほのか なな かのん もも'.split(' '),'あやか まい さき みさき なつみ えり ちひろ ゆか あい ともみ かおり めぐみ あすか りえ さやか のぞみ'.split(' '),'みちこ ようこ けいこ かずこ ひろみ くみこ まさこ よしこ まゆみ なおみ ゆみこ じゅんこ'.split(' ')];
+const GN=[[...GNM[0],...GNF[0]],[...GNM[1],...GNF[1]],[...GNM[2],...GNF[2]]];
 const CP=['みどり','青空','大和','北斗','さくら','富士','銀河','朝日','若葉','東雲','ひかり','白鷺','つばめ','やまびこ','あおば','みなと'];
 const CS=['商事','物産','製作所','食品','電機','書房','建設','印刷','運輸','産業','システム','企画'];
 const JOBS={sales:['新商品の販路開拓','展示会への出展','大口顧客への提案','店頭キャンペーン','新規顧客の開拓'],dev:['社内システム開発','ウェブサイト制作','アプリの改修','売上データの分析','予約システム構築'],office:['経理書類の整理','請求書の発行代行','名簿のデータ入力','契約書類の作成','年末調整の代行'],plan:['新商品の企画','販促キャンペーンの企画','イベントの企画運営','市場調査レポート','ブランド戦略の立案']};
@@ -401,8 +401,29 @@ const FAC={sales:['経済学部','経営学部','商学部','文学部'],dev:['�
 const QUAL={sales:['普通自動車第一種運転免許','営業士 初級','販売士 2級','TOEIC 600点'],dev:['基本情報技術者','応用情報技術者','普通自動車第一種運転免許','TOEIC 650点'],office:['日商簿記検定 3級','日商簿記検定 2級','秘書技能検定 2級','MOS（Excel）'],plan:['販売士 2級','色彩検定 2級','普通自動車第一種運転免許','TOEIC 700点'],ga:['衛生管理者','普通自動車第一種運転免許','日商簿記検定 3級','秘書技能検定 2級']};
 const ADDR=['東京都 世田谷区','東京都 練馬区','東京都 江東区','東京都 八王子市','神奈川県 横浜市','神奈川県 川崎市','埼玉県 さいたま市','千葉県 船橋市'];
 const LEAVE=['私用のため','家族の用事','役所の手続き','通院のため','友人の結婚式','旅行のため','子どもの学校行事'];
-const SKIN=['#f6d7bd','#eec3a0','#d9a47c'],HAIR=['#2b2420','#4a3426','#7a5536','#a3a8ad','#c98d4a'],CLOTH={sales:'#34405a',dev:'#7a8794',office:'#c9b48f',plan:'#2f8f93',ga:'#8a7360',pres:'#1f2a44'},RCOL=['#9aa3ab','#2f6fd0','#e04a35','#d4a21c'];
-const HP=['<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/>','<path d="M18 31C16.5 12 47.5 12 46 31V42C44.5 43 43 42 43 40V27C40 21.5 24 21.5 21 27V40C21 42 19.5 43 18 42Z"/>','<path d="M18.8 31C18.5 25 21 23.5 22.5 25L22 32ZM45.2 31C45.5 25 43 23.5 41.5 25L42 32Z"/>','<path d="M18.5 28L19.5 17L24.5 20.5L27.5 12.5L32 18L36.5 12.5L39.5 20.5L44.5 17L45.5 28C42 21 22 21 18.5 28Z"/>','<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/><circle cx="32" cy="13.5" r="5"/>','<path d="M18.6 30C16.5 14 46.5 12.5 45.4 27C40 23.5 33 19.5 25.5 21C22 22 20 25 18.6 30Z"/>'];
+const SKIN=['#f8dcc4','#efc6a4','#d8a27c'],SKIND=['#d9a988','#cf9c7a','#b27a58'],HAIR=['#231c19','#4a3426','#7a5536','#9a9ea3','#b07a46'],CLOTH={sales:'#34405a',dev:'#7a8794',office:'#c9b48f',plan:'#2f8f93',ga:'#8a7360',pres:'#1f2a44'},RCOL=['#9aa3ab','#2f6fd0','#e04a35','#d4a21c'];
+const HS={
+ m_short:{n:'ショート',s:'m',f:'<path d="M18.8 30.5C17.2 18 22 12.2 32 12.2S46.8 18 45.2 30.5C44.6 26.5 43.4 23.6 41.2 22.2C38.6 23.2 35 23.6 32 23.4C28.4 23.6 25 23 22.6 22C20.4 23.6 19.3 26.6 18.8 30.5Z"/>'},
+ m_two:{n:'ツーブロック',s:'m',f:'<path d="M19.6 27C18.6 16 23.5 11 32 11S45.4 16 44.4 27C43.6 24.4 42 22.4 39.6 21.6C36 22.8 28 22.8 24.4 21.6C22 22.4 20.4 24.4 19.6 27Z"/><path opacity=".5" d="M19.5 26.5c-.6 2.4-.4 4.4.2 5.6l1.4-.3c-.3-1.8-.2-3.6.4-5.4zM44.5 26.5c.6 2.4.4 4.4-.2 5.6l-1.4-.3c.3-1.8.2-3.6-.4-5.4z"/>'},
+ m_center:{n:'センターパート',s:'m',f:'<path d="M18.6 31C17 17 22 11.6 32 11.6S47 17 45.4 31C45 27 43.6 23.6 41 21.6C38 22 34.6 23.6 32.6 26.4L32 24.4L31.4 26.4C29.4 23.6 26 22 23 21.6C20.4 23.6 19 27 18.6 31Z"/>'},
+ m_side:{n:'七三分け',s:'m',f:'<path d="M18.6 30.5C17 17 22.4 11.6 32.4 11.6C41.4 11.6 47 17 45.4 30.5C44.6 26 42.8 22.8 40 21.2C35.6 20.6 30 21.4 25.8 23.4C23 24.6 20.4 26.8 18.6 30.5Z"/>'},
+ m_mash:{n:'マッシュ',s:'m',f:'<path d="M17.8 32C16.4 16.6 22 11 32 11S47.6 16.6 46.2 32C45.6 29.6 44.6 27.4 43.4 26C39.6 24.9 24.4 24.9 20.6 26C19.4 27.4 18.4 29.6 17.8 32Z"/>'},
+ m_up:{n:'アップバング',s:'m',f:'<path d="M19.2 28C18.4 19 21 14 25 12.6L27 14.2L29.4 10.4L32.6 13L35.6 10.2L37.8 13.4L41.2 12.2C44.6 15 45.8 20 44.8 28C44 24.6 42.6 22.4 40.6 21.4C37 22.4 27 22.4 23.4 21.4C21.4 22.4 20 24.6 19.2 28Z"/>'},
+ m_very:{n:'ベリーショート',s:'m',f:'<path d="M19.4 29C18.8 18.4 23.6 14 32 14S45.2 18.4 44.6 29C43.8 24.8 41.6 21.8 38.6 20.8C35 21.4 29 21.4 25.4 20.8C22.4 21.8 20.2 24.8 19.4 29Z"/>'},
+ m_perm:{n:'パーマ',s:'m',f:'<path d="M18.6 30.5C17.2 18.5 22 13.4 32 13.4S46.8 18.5 45.4 30.5C44.6 26.4 43 23.4 40.6 22.4C37.6 23.4 26.4 23.4 23.4 22.4C21 23.4 19.4 26.4 18.6 30.5Z"/><circle cx="20.6" cy="21" r="3.4"/><circle cx="24" cy="16.4" r="3.6"/><circle cx="29" cy="13.6" r="3.8"/><circle cx="35" cy="13.6" r="3.8"/><circle cx="40" cy="16.4" r="3.6"/><circle cx="43.4" cy="21" r="3.4"/><circle cx="26" cy="21.6" r="2.6"/><circle cx="32" cy="21" r="2.6"/><circle cx="38" cy="21.6" r="2.6"/>'},
+ m_back:{n:'オールバック',s:'m',f:'<path d="M18.8 29C17.6 17 22.6 12.8 32 12.8S46.4 17 45.2 29C44.6 25.4 43.2 22.6 41 21.2C38 20.2 26 20.2 23 21.2C20.8 22.6 19.4 25.4 18.8 29Z"/><path d="M24 20.2Q28 15 32 14.4M28 20.6Q31 16 36 14.8M34 20.4Q37 17 41 16.6" stroke="#000" stroke-opacity=".18" stroke-width=".8" fill="none"/>'},
+ f_bob:{n:'ボブ',s:'f',b:'<path d="M16.6 33C15 15.5 21.6 10.8 32 10.8S49 15.5 47.4 33L47.6 41.4C45.6 42.6 43.4 42.4 42 41.2L42 31H22L22 41.2C20.6 42.4 18.4 42.6 16.4 41.4Z"/>',f:'<path d="M19 27.6C18.6 18 24 13.4 32 13.4S45.4 18 45 27.6C43.8 25.4 41.6 24.6 39 24.8C36.4 24.2 34.2 25 32 24.6C29.8 25 27.6 24.2 25 24.8C22.4 24.6 20.2 25.4 19 27.6Z"/>'},
+ f_sbob:{n:'ショートボブ',s:'f',b:'<path d="M17 32C15.6 15.5 22 11 32 11S48.4 15.5 47 32L46.8 37.4C45.2 38.4 43.6 38.2 42.4 37.2V30H21.6V37.2C20.4 38.2 18.8 38.4 17.2 37.4Z"/>',f:'<path d="M19 28C18.6 17.6 24 13.2 32 13.2S45.4 17.6 45 28C43 24.6 40 22.6 36 22.6C31 22.8 25 24.6 19 28Z"/>'},
+ f_short:{n:'ショートカット',s:'f',b:'<path d="M18.6 30c-.8 3.6-.4 6.4.8 8l2.4-1.2c-.6-2-.6-4 0-6zM45.4 30c.8 3.6.4 6.4-.8 8l-2.4-1.2c.6-2 .6-4 0-6z"/>',f:'<path d="M18.6 31C16.8 16.4 22.4 11 32.4 11C42 11 47.4 16.4 45.6 30C44.4 26.4 42 24 38.4 22.6C34 23.6 27.6 25.8 22.6 26.4C20.8 27.4 19.4 29 18.6 31Z"/>'},
+ f_semi:{n:'ミディアム外ハネ',s:'f',b:'<path d="M16.8 32C15 15 21.6 10.6 32 10.6S49 15 47.2 32L48 46C50 47 50.4 49 49 50.4C46.4 50 44.2 48.6 42.2 46.6L42.4 30H21.6L21.8 46.6C19.8 48.6 17.6 50 15 50.4C13.6 49 14 47 16 46Z"/>',f:'<path d="M19 28.6C18.6 17.6 24 13 32 13S45.4 17.6 45 28.6C43.6 25.6 41 23.4 37.4 22.8C32.4 23.2 26 25 19 28.6Z"/>'},
+ f_long:{n:'ロング',s:'f',b:'<path d="M16.8 32C15 15 21.6 10.6 32 10.6S49 15 47.2 32L49 58H40.6L42.4 30H21.6L23.4 58H15Z"/>',f:'<path d="M19.4 31C18 17.4 23.4 12.6 32 12.6S46 17.4 44.6 31C44 26 42 22.6 38.6 21.6C36 22.6 33.8 24.2 32.4 26.6L32 25L31.6 26.6C30.2 24.2 28 22.6 25.4 21.6C22 22.6 20 26 19.4 31Z"/>'},
+ f_hime:{n:'ぱっつんロング',s:'f',b:'<path d="M16.8 32C15 15 21.6 10.6 32 10.6S49 15 47.2 32L48.4 56H40.6L42.4 30H21.6L23.4 56H15.6Z"/>',f:'<path d="M18.4 31C17 16 22.6 11.4 32 11.4S47 16 45.6 31C45.4 28.6 45 26.6 44.2 25.2H19.8C19 26.6 18.6 28.6 18.4 31Z"/>'},
+ f_pony:{n:'ポニーテール',s:'f',b:'<path d="M41.4 15.4C49.6 13.8 54.4 21 53 31.4C52.2 37.6 49.4 42.4 46.4 44.8C47.8 38.4 47.4 31.4 45.4 25.6Z"/>',f:'<path d="M19.2 29C18.6 18 24 13 32 13S45.4 18 44.8 29C43.6 25 41 22.6 37 22.4C33 22.6 28 23 24.8 23.6C22.2 24.6 20.4 26.6 19.2 29Z"/><circle cx="43.4" cy="16.4" r="1.8" fill="#c0392b"/>'},
+ f_bun:{n:'お団子',s:'f',b:'<circle cx="32" cy="10.4" r="6.4"/>',f:'<path d="M19.2 29C18.6 18 24 13 32 13S45.4 18 44.8 29C43.6 25 41 22.6 37 22.4C33 22.6 28 23 24.8 23.6C22.2 24.6 20.4 26.6 19.2 29Z"/>'},
+ f_tie:{n:'ひとつ結び',s:'f',b:'<path d="M41.6 36.6C46.4 38 49 43 48.4 50.6C46.4 49 44.4 45.6 43 41.6Z"/>',f:'<path d="M19.2 30C18.4 18 24 12.8 32 12.8S45.6 18 44.8 30C44 26.4 42.2 23.6 39.4 22.2C35.6 21.8 30 22.4 26 24.2C23 25.4 20.6 27.4 19.2 30Z"/>'},
+ f_wave:{n:'ゆるふわロング',s:'f',b:'<path d="M16.6 32C14.8 15 21.6 10.6 32 10.6S49.2 15 47.4 32C49.4 36 47.4 39 49.6 43C51.4 46.6 48.6 50 49.6 54.4H41.4C42.8 50 40.4 46 42.4 42V30H21.6V42C23.6 46 21.2 50 22.6 54.4H14.4C15.4 50 12.6 46.6 14.4 43C16.6 39 14.6 36 16.6 32Z"/>',f:'<path d="M19.4 30.4C18 17.4 23.4 12.6 32 12.6S46 17.4 44.6 30.4C43.6 26.2 41.4 23.2 38 22.2C34.4 22.2 30 23.4 27 25C24.2 26.4 21.2 27.8 19.4 30.4Z"/>'}
+};
+const HK_M=Object.keys(HS).filter(k=>HS[k].s==='m'),HK_F=Object.keys(HS).filter(k=>HS[k].s==='f');
 const PLK={car:'車両費',salary:'給料手当',bonus:'賞与',ot:'残業手当',legal:'法定福利費',rent:'地代家賃',hire:'求人広告費',welfare:'福利厚生・研修費',ad:'広告宣伝費',repair:'修繕費',other:'消耗品・雑費',interest:'支払利息',penalty:'違約金',fraud:'詐欺・不正による損失',retire:'退職金・解雇予告手当',tax:'追徴課税',move:'移転費用'};
 const SGA=['car','salary','bonus','ot','legal','rent','hire','welfare','ad','repair','other'],NOE=['interest'],EXT=['penalty','fraud','retire','tax','move'];
 const TITLES=[[-1e9,'赤字の会社'],[0,'町の小さな会社'],[150,'堅実な中小企業'],[400,'地域の優良企業'],[800,'注目の成長企業'],[1500,'上場企業'],[3000,'伝説の大企業']];
@@ -441,28 +462,36 @@ const stars=()=>{const r=S.reviews.slice(-10);return r.length?r.reduce((a,x)=>a+
 const starStr=v=>{const f=Math.round(v);return '★'.repeat(f)+'☆'.repeat(5-f)};
 
 /* ===== 人 ===== */
-function uniqName(ag){for(let i=0;i<30;i++){const s=pick(SN),g=pick(ag===1?GN[Math.random()<.6?0:1]:GN[AGES[ag].g]);const n=s[0]+' '+g;if(!S.staff.some(p=>p.name===n)&&!S.apps.some(p=>p.name===n))return[s,g]}return[pick(SN),pick(GN[0])]}
+function uniqName(ag,sex){const G=sex==='f'?GNF:GNM;for(let i=0;i<30;i++){const s=pick(SN),g=pick(ag===1?G[Math.random()<.6?0:1]:G[AGES[ag].g]);const n=s[0]+' '+g;if(!S.staff.some(p=>p.name===n)&&!S.apps.some(p=>p.name===n))return[s,g]}return[pick(SN),pick(G[0])]}
+function mkLook(ag,sex){const old=ag>=2,K=sex==='f'?(old?['f_sbob','f_bob','f_short','f_tie','f_bun','f_semi']:HK_F):(old?['m_side','m_back','m_short','m_very','m_two','m_perm']:['m_short','m_two','m_center','m_mash','m_up','m_very','m_perm','m_side']);
+  return{s:R(0,2),hs:pick(K),c:ag===3&&Math.random()<.45?3:ag===2&&Math.random()<.12?3:pick([0,0,0,1,1,2,4]),g:Math.random()<(old?.4:.18)}}
 function person(role,ag,rk,trait){
-  const A=AGES[ag],K=RNK[rk],[sn,g]=uniqName(ag);trait=trait||pick(TK);
+  const A=AGES[ag],K=RNK[rk],sex=Math.random()<.5?'f':'m',[sn,g]=uniqName(ag,sex);trait=trait||pick(TK);
   const skill=Math.round(R(A.sk[0],A.sk[1])*K.m),growth=cl(R(A.gr[0],A.gr[1])+(rk>=2?1:0)+(trait==='yashin'?1:0),1,5);
-  const look={s:R(0,2),h:ag===3&&Math.random()<.12?2:pick([0,1,3,4,5,0]),c:ag===3&&Math.random()<.6?3:pick([0,0,1,1,2,4]),g:Math.random()<(ag>=2?.4:.2)};
+  const look=mkLook(ag,sex);
   const att=cl(wsel([1,2,4,2,1])+1+(rk>=2&&Math.random()<.5?1:0)-(trait==='ochoshi'&&Math.random()<.4?1:0),1,5);
-  const p={id:S.nid++,name:sn[0]+' '+g,ln:sn[0],kana:sn[1]+' '+g,role,age:R(A.a[0],A.a[1]),ag,rk,trait,att,skill,growth,sal:0,pos:0,hp:100,mood:46+att*6,task:null,pto:5,offDays:[],off:false,busy:false,ot:0,look,days:0,mDays:0};
+  const p={id:S.nid++,sex,name:sn[0]+' '+g,ln:sn[0],kana:sn[1]+' '+g,role,age:R(A.a[0],A.a[1]),ag,rk,trait,att,skill,growth,sal:0,pos:0,hp:100,mood:46+att*6,task:null,pto:5,offDays:[],off:false,busy:false,ot:0,look,days:0,mDays:0};
   p.sal=fair(p);return p;
 }
 const fair=p=>Math.round((AGES[p.ag].base+p.skill*.5)*RNK[p.rk].p)+ALLOW[p.pos||0];
 const under=p=>fair(p)>p.sal+(p.trait==='yashin'?0:2);
 function face(p,known=true){
-  const L=p.look,sk=SKIN[L.s],ex=p.hp<25?'t':p.mood>=70?'h':p.mood>=35?'n':'s',st='stroke="#2b2420" stroke-width="1.7" fill="none" stroke-linecap="round"';
-  const eyes={h:`<path d="M25.5 30q2-2.4 4 0M34.5 30q2-2.4 4 0" ${st}/>`,n:'<circle cx="27.5" cy="29.5" r="1.7" fill="#2b2420"/><circle cx="36.5" cy="29.5" r="1.7" fill="#2b2420"/>',s:`<circle cx="27.5" cy="30" r="1.6" fill="#2b2420"/><circle cx="36.5" cy="30" r="1.6" fill="#2b2420"/><path d="M25 25.5l4.2 1.4M39 25.5l-4.2 1.4" ${st}/>`,t:`<path d="M25.5 30h4M34.5 30h4" ${st}/>`}[ex];
-  const mouth={h:'M28.5 34.5q3.5 3.2 7 0',n:'M29.5 35.2h5',s:'M28.5 36.8q3.5-2.6 7 0',t:'M29.5 35.5q2.5 1.2 5 0'}[ex];
-  const shirt=p.role==='dev'?'<path d="M24 44.5q8 7 16 0" stroke="#5c6875" stroke-width="2" fill="none"/>':'<path d="M26 44.5L32 53L38 44.5Z" fill="#fff"/>';
-  let tie=p.role==='sales'||p.role==='office'||p.role==='ga'?`<path d="M30.6 47h2.8l.9 9-2.3 2.5-2.3-2.5Z" fill="${known?RCOL[p.rk]:'#9aa3ab'}"/>`:'';
-  if(p.role==='pres')tie=p.gf?'<circle cx="29" cy="50" r="1.1" fill="#f3efe6"/><circle cx="32" cy="51.5" r="1.1" fill="#f3efe6"/><circle cx="35" cy="50" r="1.1" fill="#f3efe6"/>':'<path d="M30.6 47h2.8l.9 9-2.3 2.5-2.3-2.5Z" fill="#c0392b"/>';
+  const L=p.look||{},sk=SKIN[L.s||0],skd=SKIND[L.s||0],hc=HAIR[L.c||0],hs=HS[L.hs]||HS.m_short,fem=hs.s==='f';
+  const ex=p.hp<25?'t':p.mood>=70?'h':p.mood>=35?'n':'s',st=w=>`stroke="#2b2420" stroke-width="${w}" fill="none" stroke-linecap="round"`;
+  const brow=ex==='s'?`<path d="M24.8 25.2l5 1.4M39.2 25.2l-5 1.4" stroke="${hc}" stroke-width="${fem?1.3:1.9}" stroke-linecap="round" fill="none"/>`:`<path d="M24.6 26q2.9-1.8 5.8-.2M33.6 25.8q2.9-1.6 5.8.2" stroke="${hc}" stroke-width="${fem?1.3:1.9}" stroke-linecap="round" fill="none"/>`;
+  const eyes={h:`<path d="M25.8 30.6q1.9-2.4 3.8 0M34.4 30.6q1.9-2.4 3.8 0" ${st(1.7)}/>`,n:'<ellipse cx="27.7" cy="30" rx="1.6" ry="1.95" fill="#2b2420"/><ellipse cx="36.3" cy="30" rx="1.6" ry="1.95" fill="#2b2420"/><circle cx="28.2" cy="29.3" r=".5" fill="#fff"/><circle cx="36.8" cy="29.3" r=".5" fill="#fff"/>',s:'<ellipse cx="27.7" cy="30.4" rx="1.5" ry="1.7" fill="#2b2420"/><ellipse cx="36.3" cy="30.4" rx="1.5" ry="1.7" fill="#2b2420"/>',t:`<path d="M25.9 30.2q1.8 1 3.6 0M34.5 30.2q1.8 1 3.6 0" ${st(1.5)}/><path d="M26 31.6h3.4M34.6 31.6h3.4" stroke="#2b2420" stroke-opacity=".25" stroke-width=".8"/>`}[ex];
+  const lash=fem&&ex!=='h'&&ex!=='t'?`<path d="M25.6 28.9l-.9-.7M38.4 28.9l.9-.7" ${st(.9)}/>`:'';
+  const nose=`<path d="M32.5 31q.9 2.3-.9 3.1" stroke="${skd}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  const mouth=ex==='h'?`<path d="M28.2 35.2q3.8 4.4 7.6 0q-3.8 1.2-7.6 0Z" fill="#b5524a"/>`:ex==='n'?`<path d="M28.8 35.6q3.2 2.6 6.4 0" stroke="${fem?'#b5524a':'#7a3e34'}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`:`<path d="M29.8 36q2.2 1.3 4.4 0" stroke="${fem?'#b5524a':'#7a3e34'}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  const blush=ex==='h'||fem?`<circle cx="24.6" cy="34" r="2" fill="#f08a8a" opacity="${ex==='h'?.35:.2}"/><circle cx="39.4" cy="34" r="2" fill="#f08a8a" opacity="${ex==='h'?.35:.2}"/>`:'';
+  const role=p.role,shirt=role==='dev'?'<path d="M24 45q8 7 16 0" stroke="#5c6875" stroke-width="2" fill="none"/>':'<path d="M26 44.6L32 53L38 44.6Z" fill="#fff"/>';
+  let tie='';if(!fem&&['sales','office','ga','pres'].includes(role))tie=`<path d="M30.6 47h2.8l.9 9-2.3 2.5-2.3-2.5Z" fill="${role==='pres'?'#9e2a2a':known?RCOL[p.rk]:'#9aa3ab'}"/>`;
+  if(fem&&role!=='dev')tie='<circle cx="29.4" cy="50" r=".9" fill="#efe9de"/><circle cx="32" cy="51.2" r=".9" fill="#efe9de"/><circle cx="34.6" cy="50" r=".9" fill="#efe9de"/>';
   const badge=known&&p.rk>0?`<circle cx="45" cy="55" r="4" fill="${RCOL[p.rk]}" stroke="#fff" stroke-width="1.5"/>`:'';
-  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 66C9 50 20 44 32 44S55 50 56 66Z" fill="${CLOTH[p.role]}"/><rect x="28" y="37" width="8" height="9" fill="${sk}"/>${shirt}${tie}${badge}<circle cx="19.2" cy="30" r="2.6" fill="${sk}"/><circle cx="44.8" cy="30" r="2.6" fill="${sk}"/><circle cx="32" cy="28" r="13" fill="${sk}"/><g fill="${HAIR[L.c]}">${HP[L.h]}</g>${eyes}<path d="${mouth}" ${st}/>${L.g?'<g fill="none" stroke="#333" stroke-width="1.2"><circle cx="27.5" cy="29.6" r="3.7"/><circle cx="36.5" cy="29.6" r="3.7"/><path d="M31.2 29.6h1.6"/></g>':''}</svg>`;
+  const glass=L.g?'<g fill="none" stroke="#3a3a3a" stroke-width="1"><rect x="24.3" y="27.4" width="6.8" height="5.2" rx="2"/><rect x="32.9" y="27.4" width="6.8" height="5.2" rx="2"/><path d="M31.1 29.6h1.8"/></g>':'';
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="${hc}">${hs.b||''}</g><path d="M8 66C9 50 20 44.4 32 44.4S55 50 56 66Z" fill="${CLOTH[role]||CLOTH.sales}"/><rect x="28.4" y="38" width="7.2" height="8" fill="${skd}"/>${shirt}${tie}${badge}<circle cx="19.6" cy="30.6" r="2.4" fill="${sk}"/><circle cx="44.4" cy="30.6" r="2.4" fill="${sk}"/><path d="M19.5 29C19.5 21 25 16 32 16S44.5 21 44.5 29C44.5 37.4 39.6 42.6 32 42.6S19.5 37.4 19.5 29Z" fill="${sk}"/>${blush}${brow}${eyes}${lash}${nose}${mouth}<g fill="${hc}">${hs.f}</g>${glass}</svg>`;
 }
-const presP=g=>({look:{s:0,h:g==='f'?1:0,c:g==='f'?1:0,g:g!=='f'},role:'pres',gf:g==='f',rk:0,mood:80,hp:100});
+const presP=g=>({look:{s:0,hs:g==='f'?'f_semi':'m_side',c:g==='f'?1:0,g:false},role:'pres',rk:0,mood:80,hp:100});
 const av=(p,big,known=true)=>`<span class="av r-${p.role}${p.off?' off':''}${big?' big':''}">${face(p,known)}</span>`;
 const rkTag=p=>(p.pos?`<span class="rk pos">${POS[p.pos]}</span> `:'')+(p.rk?`<span class="rk rk${p.rk}">${RNK[p.rk].n}</span>`:'');
 const grow=n=>'★'.repeat(n)+'☆'.repeat(5-n);
@@ -1282,7 +1311,8 @@ document.addEventListener('click',e=>{
   else if(a==='setpos'){const x=S.promo.find(q=>q[0]===id);if(x)x[1]=+b.dataset.n;else S.promo.push([id,+b.dataset.n]);promoSheet()}
   else if(a==='promoOk')newYear();
 });
-function resume(){if(S.stage==='next'){S.stage=null;morning();afterMorning()}else if(S.stage==='kessan')kessan();else if(S.stage==='promo')promoSheet();else if(S.stage==='over')over()}
+function migrate(){const fix=p=>{if(p.look&&!p.look.hs){const sex=p.sex||(GNF.some(a=>a.includes((p.name||'').split(' ')[1]))?'f':'m');p.sex=sex;p.look=mkLook(p.ag||1,sex)}};S.staff.forEach(fix);S.apps.forEach(fix)}
+function resume(){migrate();if(S.stage==='next'){S.stage=null;morning();afterMorning()}else if(S.stage==='kessan')kessan();else if(S.stage==='promo')promoSheet();else if(S.stage==='over')over()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!locked())closeSheet()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
