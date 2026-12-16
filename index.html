@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>私は社長</title>
-<meta name="claude:search" content="自分が社長になって小さな会社を30日間経営する、スマホ向けの会社経営シミュレーションゲーム。職種と求人サイトを選んで求人を出し、応募者を面接して採用し、仕事を割り振ります。社員は年齢・ランク・性格・成長力がさまざまで、似顔絵つき。契約書や稟議書・請求書にハンコを押し、有給やトラブル、解雇と自主退職の違いにも向き合います。損益計算書と貸借対照表で経営を確認できる、明るいオフィス風の画面です。">
+<meta name="claude:search" content="社長になって小さな会社を経営する、スマホ向けの会社経営シミュレーションゲーム。春夏秋冬の各30日で1年が進み、冬の30日に決算、新年に昇進を決めます。求人を出して履歴書で書類選考し、カレンダーに面接を入れて採用、月給制で給料日を管理。費用内訳つきの稟議書や有給届・残業申請にハンコを押し、差し戻しや問い詰めも。取引先から星5つで評価され、損益計算書と貸借対照表で経営を確認できます。">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="私は社長">
@@ -79,7 +79,7 @@ button:disabled{opacity:.4;cursor:default}
     <li><b>人</b><span>求人を出して面接し、社員を採用して仕事を割り振る</span></li>
     <li><b>印</b><span>契約書・稟議書・請求書にハンコ。怪しい書類は却下</span></li>
     <li><b>決</b><span>有給の申請やトラブルに、社長として判断する</span></li>
-    <li><b>利</b><span>損益計算書と貸借対照表を見ながら、30日間で利益を出す</span></li>
+    <li><b>季</b><span>春夏秋冬は各30日。冬の30日が決算日で、新しい年には昇進を決める</span></li><li><b>利</b><span>損益計算書と貸借対照表を見ながら、利益を出していく</span></li>
   </ul>
   <label class="fld"><span>会社の名前</span><input id="coIn" maxlength="14" placeholder="例：ハンコ商事" autocomplete="off"></label>
   <div class="acts">
@@ -97,16 +97,19 @@ button:disabled{opacity:.4;cursor:default}
 .co small{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .co b{font-size:22px;font-weight:700;line-height:1.25}
 .dy{text-align:right;white-space:nowrap;font-weight:700;font-size:14px;color:var(--mute)}
-.dy b{font-size:32px;color:var(--ink);margin:0 2px;line-height:1}
+.dy b{font-size:30px;color:var(--ink);margin:0 2px;line-height:1}
+.sea{display:inline-block;border-radius:8px;padding:0 8px;font-size:15px;color:#fff;margin-right:4px;vertical-align:4px}.s0{background:#e889a8}.s1{background:#2fa3d6}.s2{background:#d9822b}.s3{background:#5b7fc7}
+#yearN{font-size:12px}
+.star{color:#e0a10b;letter-spacing:-1px}
 .stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:12px}
 .stats div{background:var(--bg);border-radius:14px;padding:6px 10px}
 .stats small{display:block;font-size:12px;color:var(--mute);font-weight:700}
-.stats b{font-size:19px;white-space:nowrap}
+.stats b{font-size:19px;white-space:nowrap}.stats b.star{font-size:16px}.stats .small{margin-left:4px}
 .stats b.neg{color:var(--red)}
 .pips i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--red);margin-right:3px;vertical-align:-1px}
 .pips i.on{background:var(--red)}
 .tabs{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1.5px solid var(--line)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 6px}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
 .tabs button{min-height:50px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;font-size:15px;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-color:var(--red)}
 .tabs em{font-style:normal;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:0 5px;margin-left:2px;vertical-align:2px}
@@ -158,7 +161,7 @@ h2 small{font-size:13px;color:var(--mute);font-weight:400;margin-left:auto}
   <header class="hd">
     <div class="wrap">
       <div class="co"><small>代表取締役社長</small><b id="coName"></b></div>
-      <div class="dy">第<b id="dayN"></b>日<br><span>／30日</span></div>
+      <div class="dy"><div id="dayN"></div><span id="yearN"></span></div>
     </div>
     <div class="wrap"><div class="stats" id="stats"></div></div>
   </header>
@@ -234,6 +237,48 @@ h2 small{font-size:13px;color:var(--mute);font-weight:400;margin-left:auto}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:16px;font-size:14px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:calc(100% - 36px);text-align:center}
 .toast.on{opacity:1}
 </style>
+<style>
+.newsbox{background:var(--inds);border-radius:16px;padding:10px 14px;margin-top:14px;font-size:14px}
+.newsbox b{color:var(--ind)}.newsbox ul{margin:4px 0 0;padding-left:1.2em}.newsbox li{margin:2px 0}
+.route{display:flex;justify-content:flex-end;gap:0;margin:0 0 12px}
+.rb{border:1px solid var(--line);width:58px;text-align:center;margin-left:-1px;background:var(--card)}
+.rb small{display:block;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line)}
+.rs{height:46px;display:grid;place-items:center}
+.rs i{font-style:normal;width:36px;height:36px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-family:"Yuji Syuku",serif;font-size:13px;display:grid;place-items:center;transform:rotate(-6deg)}
+.itbl{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}
+.itbl th{background:var(--bg);font-weight:700;font-size:12px;color:var(--mute);text-align:left;padding:5px 6px;border:1px solid var(--line)}
+.itbl td{padding:6px;border:1px solid var(--line);vertical-align:top}
+.itbl td:nth-child(2),.itbl td:nth-child(3),.itbl th:nth-child(2),.itbl th:nth-child(3){text-align:right;white-space:nowrap}
+.itbl .tot td{font-weight:700}
+.dnote{background:var(--golds);color:var(--gold);border-radius:8px;padding:6px 10px;font-size:14px}
+.cvp{background:#fff;color:#22272b;border:1.5px solid #cfd6dc;border-radius:6px;padding:14px 12px;font-size:13px}
+.cvh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.cvh b{font-size:20px;letter-spacing:.3em}
+.cvtop{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;align-items:start}
+.cvph{border:1px solid #cfd6dc;aspect-ratio:3/4;background:#eef4fb;overflow:hidden;display:grid;place-items:end center}.cvph svg{width:100%}
+.cvt{width:100%;border-collapse:collapse;margin-bottom:8px}
+.cvt th,.cvt td{border:1px solid #cfd6dc;padding:5px 6px;text-align:left;vertical-align:top}
+.cvt th{background:#f4f6f8;font-weight:700;width:5.6em;font-size:12px}
+.cvl td:first-child{width:6.4em;white-space:nowrap;font-size:12px}
+.cvt .c{text-align:center;letter-spacing:.4em}.cvt .r{text-align:right}
+.cvname{font-size:20px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;background:var(--card);min-height:44px}
+.chip small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.chip.on{border-color:var(--ind);background:var(--inds);color:var(--ind)}
+.seg3{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg3 button{padding:0 10px;min-height:36px;font-size:13px;font-weight:700;color:var(--mute)}
+.seg3 button.on{background:var(--ind);color:#fff}
+.rk.pos{background:#22272b}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}.calhead b{font-size:20px}.calhead .b2{min-width:52px}
+.calgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:54px;padding:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font-weight:700}
+.day.past{opacity:.5}.day.today{border-color:var(--red)}.day.today span:first-child{color:var(--red)}.day.sel{background:var(--inds);border-color:var(--ind)}
+.dots{display:flex;gap:2px;flex-wrap:wrap}
+.dots i,.legend i,.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.ev-iv{background:#2f6fd0}.ev-due{background:#e04a35}.ev-money{background:#0f7f86}.ev-pay{background:#d4a21c}.ev-off{background:#9aa3ab}.ev-join{background:#e889a8}.ev-kessan{background:#22272b}.ev-post{background:#c9b48f}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:8px 0}
+.evt{font-weight:700;font-size:13px;color:var(--ind);width:3.4em;flex:none}
+</style>
 <div class="bar" id="bar" hidden><button class="btn" data-a="end">今日の業務を終える</button></div>
 <div class="sheet" id="sheet" hidden><div class="sh-in" id="shin"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -245,89 +290,96 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const DAYS=30,CAP=30,START=300,PAYDAY=25,KEY='watashi-shacho-v2',BKEY='watashi-shacho-best-v1';
+const r1=v=>Math.round(v*10)/10;
+const wsel=w=>{let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return 0};
+const CAP=30,START=300,PAYDAY=25,KEY='watashi-shacho-v3',BKEY='watashi-shacho-best-v3',BASEYEAR=2026;
+
+/* ===== 時間 ===== */
+const SEA=['春','夏','秋','冬'];
+const yr=t=>Math.floor((t-1)/120)+1,se=t=>Math.floor(((t-1)%120)/30),dd=t=>(t-1)%30+1;
+const dstr=t=>`${SEA[se(t)]} ${dd(t)}日`;
+const toKessan=t=>yr(t)*120-t;
+
+/* ===== データ ===== */
 const ROLE={sales:'営業',dev:'技術',office:'事務',plan:'企画'};
 const RK=Object.keys(ROLE);
-const LAST=['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','松本','井上','木村','林','清水','山口','森','池田','橋本','石川','前田','藤田'];
-const FIRST=['定時','残業太郎','有給子','稟議丸','会議郎','付箋子','直帰','朝礼','根回し','ホチキス','コピ美','名刺太','押印','締切子','経費丸','昼休','速達','出社','在宅','査定','連休','決裁','月末','議事録','報連相','印鑑','見積','納期','花金','福利','厚生','ノルマ','忘年','新年会'];
-const CP=['みどり','青空','大和','北斗','さくら','富士','銀河','朝日','若葉','東雲','ひかり','白鷺','つばめ','やまびこ'];
-const CS=['商事','物産','製作所','食品','電機','書房','建設','印刷','運輸','産業'];
+const SN=('佐藤さとう 鈴木すずき 高橋たかはし 田中たなか 伊藤いとう 渡辺わたなべ 山本やまもと 中村なかむら 小林こばやし 加藤かとう 吉田よしだ 山田やまだ 佐々木ささき 山口やまぐち 松本まつもと 井上いのうえ 木村きむら 林はやし 斎藤さいとう 清水しみず 山崎やまざき 森もり 池田いけだ 橋本はしもと 阿部あべ 石川いしかわ 山下やました 中島なかじま 石井いしい 小川おがわ 前田まえだ 岡田おかだ 長谷川はせがわ 藤田ふじた 後藤ごとう 近藤こんどう 村上むらかみ 遠藤えんどう 青木あおき 坂本さかもと 福田ふくだ 太田おおた 西村にしむら 藤井ふじい 金子かねこ 岡本おかもと 藤原ふじわら 中野なかの 三浦みうら 原田はらだ 中川なかがわ 松田まつだ 竹内たけうち 小野おの 田村たむら 中山なかやま 和田わだ 石田いしだ 森田もりた 上田うえだ 原はら 内田うちだ 柴田しばた 酒井さかい 宮崎みやざき 横山よこやま 高木たかぎ 安藤あんどう 宮本みやもと 大野おおの 小島こじま 谷口たにぐち 今井いまい 工藤くどう 高田たかだ 増田ますだ 丸山まるやま 杉山すぎやま 村田むらた 大塚おおつか 新井あらい 小山こやま 平野ひらの 藤本ふじもと 河野こうの 上野うえの 野口のぐち 武田たけだ 松井まつい 千葉ちば 岩崎いわさき 菅原すがわら 木下きのした 久保くぼ 佐野さの 野村のむら 松尾まつお 市川いちかわ 菊地きくち 杉本すぎもと 古川ふるかわ 大西おおにし 島田しまだ 水野みずの 桜井さくらい 高野たかの 吉川よしかわ 山内やまうち 西田にしだ 飯田いいだ 西川にしかわ 小松こまつ 北村きたむら 安田やすだ 五十嵐いがらし 川口かわぐち 平田ひらた 関せき 中田なかた 久保田くぼた 服部はっとり 東ひがし 岩田いわた 土屋つちや 川崎かわさき 福島ふくしま 本田ほんだ 辻つじ 樋口ひぐち 秋山あきやま 田口たぐち 永井ながい 山中やまなか 中西なかにし 吉村よしむら 川上かわかみ 石原いしはら 大橋おおはし 松岡まつおか 馬場ばば 浅野あさの 荒木あらき 大久保おおくぼ 野田のだ 小沢おざわ 田辺たなべ 川村かわむら 星野ほしの 黒田くろだ 堀ほり 尾崎おざき 望月もちづき 永田ながた 熊谷くまがい 内藤ないとう 松浦まつうら 大島おおしま 平井ひらい 早川はやかわ 荒井あらい 菅野かんの 北川きたがわ 大石おおいし 宮田みやた 西山にしやま 吉岡よしおか 栗原くりはら 小池こいけ 浜田はまだ 小田おだ 片山かたやま 高山たかやま 西にし 吉野よしの 森本もりもと 中尾なかお 岡崎おかざき 篠原しのはら 坂口さかぐち 横田よこた 宮下みやした 青山あおやま 前川まえかわ 大川おおかわ 根本ねもと 坂田さかた 南みなみ 松下まつした 上原うえはら 須藤すどう 杉浦すぎうら 河合かわい 田島たじま 小西こにし 松村まつむら 岡おか 本間ほんま 稲垣いながき 大谷おおたに 新田にった 白石しらいし 八木やぎ 矢野やの 富田とみた 大村おおむら 今村いまむら 岩本いわもと 堤つつみ 若林わかばやし 小倉おぐら 細川ほそかわ 沢田さわだ 森下もりした 中原なかはら 桑原くわばら 大森おおもり 松原まつばら 戸田とだ 飯島いいじま 奥村おくむら 平山ひらやま 関口せきぐち 片岡かたおか 三宅みやけ 奥田おくだ 宮川みやかわ 福井ふくい 森川もりかわ 大山おおやま').split(' ').map(x=>{const m=x.match(/^([^ぁ-ゖ]+)([ぁ-ゖ]+)$/);return[m[1],m[2]]});
+const GN=[
+ 'はると そうた ゆうと れん みなと ひなた いつき そら かいと ゆうま りく だいき けんと こうき しょう たいち あおい ゆい さくら めい りこ ゆな ひまり はな こはる つむぎ りん あかり ことね しおり まお みお ほのか なな かのん もも'.split(' '),
+ 'だいすけ しょうた たくや けんた ゆうき ともや ひろき かずき まさと なおき りょうた ゆうすけ こうへい たかひろ あやか まい さき みさき なつみ えり ちひろ ゆか あい ともみ かおり めぐみ あすか りえ さやか のぞみ'.split(' '),
+ 'ひろし たかし まさお かずお しげる ひでき あきら おさむ としお ゆきお のぶお まこと てつや けんじ みちこ ようこ けいこ かずこ ひろみ くみこ まさこ よしこ まゆみ なおみ ゆみこ じゅんこ'.split(' ')];
+const CP=['みどり','青空','大和','北斗','さくら','富士','銀河','朝日','若葉','東雲','ひかり','白鷺','つばめ','やまびこ','あおば','みなと'];
+const CS=['商事','物産','製作所','食品','電機','書房','建設','印刷','運輸','産業','システム','企画'];
 const JOBS={sales:['新商品の販路開拓','展示会への出展','大口顧客への提案','店頭キャンペーン','新規顧客の開拓'],dev:['社内システム開発','ウェブサイト制作','アプリの改修','売上データの分析','予約システム構築'],office:['経理書類の整理','請求書の発行代行','名簿のデータ入力','契約書類の作成','年末調整の代行'],plan:['新商品の企画','販促キャンペーンの企画','イベントの企画運営','市場調査レポート','ブランド戦略の立案']};
-const AGES=[{n:'新卒',a:[22,25],sk:[6,11],gr:[4,5],dr:.9},{n:'若手',a:[26,34],sk:[10,18],gr:[3,4],dr:1},{n:'中堅',a:[35,49],sk:[17,27],gr:[2,3],dr:1.05},{n:'ベテラン',a:[50,64],sk:[23,33],gr:[1,2],dr:1.3}];
+const AGES=[{n:'新卒',a:[22,25],sk:[6,11],gr:[4,5],dr:.9,base:20,g:0},{n:'若手',a:[26,34],sk:[10,18],gr:[3,4],dr:1,base:23,g:0},{n:'中堅',a:[35,49],sk:[17,27],gr:[2,3],dr:1.05,base:27,g:1},{n:'ベテラン',a:[50,64],sk:[23,33],gr:[1,2],dr:1.3,base:30,g:2}];
 const RNK=[{n:'ふつう',m:1,p:1,acc:.95},{n:'優秀',m:1.3,p:1.1,acc:.85},{n:'エース',m:1.7,p:1.25,acc:.7},{n:'伝説',m:2.3,p:1.5,acc:.5}];
+const POS=['','課長','部長'],ALLOW=[0,5,10];
 const SITES=[
- {k:'hw',n:'ハローワーク',cost:0,days:14,rate:[0,1],rank:[.9,.1,0,0],age:[.1,.25,.35,.3],d:'無料。応募は少なめで、ベテランが多め'},
- {k:'navi',n:'はたらくナビ',cost:10,days:7,rate:[1,2],rank:[.65,.27,.08,0],age:[.15,.45,.3,.1],d:'定番の求人サイト。応募がたくさん来る'},
- {k:'new',n:'新卒ナビ',cost:12,days:7,rate:[1,3],rank:[.7,.25,.05,0],age:[1,0,0,0],d:'新卒だけが応募。給料は安く、伸びしろ大'},
- {k:'exe',n:'エグゼ転職',cost:30,days:7,rate:[0,1],rank:[0,.5,.38,.12],age:[0,.3,.5,.2],d:'高級サイト。優秀な人が来るが、条件も厳しい'}];
-const SKIN=['#f6d7bd','#eec3a0','#d9a47c'],HAIR=['#2b2420','#4a3426','#7a5536','#a3a8ad','#c98d4a'],CLOTH={sales:'#34405a',dev:'#7a8794',office:'#c9b48f',plan:'#2f8f93'},RCOL=['#9aa3ab','#2f6fd0','#e04a35','#d4a21c'];
-const HP=['<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/>','<path d="M18 31C16.5 12 47.5 12 46 31V42C44.5 43 43 42 43 40V27C40 21.5 24 21.5 21 27V40C21 42 19.5 43 18 42Z"/>','<path d="M18.8 31C18.5 25 21 23.5 22.5 25L22 32ZM45.2 31C45.5 25 43 23.5 41.5 25L42 32Z"/>','<path d="M18.5 28L19.5 17L24.5 20.5L27.5 12.5L32 18L36.5 12.5L39.5 20.5L44.5 17L45.5 28C42 21 22 21 18.5 28Z"/>','<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/><circle cx="32" cy="13.5" r="5"/>','<path d="M18.6 30C16.5 14 46.5 12.5 45.4 27C40 23.5 33 19.5 25.5 21C22 22 20 25 18.6 30Z"/>'];
+ {k:'hw',n:'ハローワーク',cost:0,days:30,rate:.3,rank:[.9,.1,0,0],age:[.1,.25,.35,.3],d:'無料・30日間。応募は少なめで、ベテランが多め'},
+ {k:'navi',n:'はたらくナビ',cost:20,days:14,rate:.75,rank:[.65,.27,.08,0],age:[.15,.45,.3,.1],d:'定番の求人サイト。応募がたくさん来る'},
+ {k:'new',n:'新卒ナビ',cost:25,days:14,rate:.8,rank:[.7,.25,.05,0],age:[1,0,0,0],d:'新卒だけが応募。給料は安く、伸びしろ大'},
+ {k:'exe',n:'エグゼ転職',cost:50,days:14,rate:.35,rank:[0,.5,.38,.12],age:[0,.3,.5,.2],d:'高級サイト。優秀な人が来るが、内定を断られやすい'}];
 const TR={
- majime:{n:'まじめ',d:'コツコツ働く。疲れにくい',drain:.7,s:'長所はまじめなところ。短所は冗談が通じないところです。',h:'資格の勉強をしています。'},
- tairyoku:{n:'体力おばけ',d:'いくら働いても平気そう',drain:.5,s:'三日三晩寝なくても平気です。短所は声が大きいことです。',h:'フルマラソンを走って、そのまま登山します。'},
- ochoshi:{n:'お調子者',d:'自己アピールは上手。実力は…',s:'長所は何でもできるところ！短所は…特にないです！',h:'カラオケで100点を出しました！（本当は82点）'},
- teiji:{n:'定時ダッシュ',d:'時間内はきっちり。定時に消える',out:.85,drain:.6,s:'仕事は時間内にきっちり終わらせます。終わらなくても帰ります。',h:'定時で帰って、毎日ジムと料理教室です。'},
- yukyu:{n:'有給マスター',d:'休むのが上手',leave:.22,s:'オンとオフの切り替えが得意です。オフ多めです。',h:'旅行の計画を立てています。来月は3回行きます。'},
- shokunin:{n:'職人気質',d:'得意な仕事なら抜群。ほかは苦手',match:1.25,miss:.2,s:'得意分野なら誰にも負けません。それ以外は聞かないでください。',h:'自宅で黙々と腕を磨いています。'},
- moodmk:{n:'ムードメーカー',d:'職場が明るくなる',team:2,s:'職場を明るくするのが得意です。仕事より宴会の幹事が得意です。',h:'友だちと集まって、ずっとしゃべっています。'},
- futsu:{n:'ふつう',d:'特に目立った点はない',s:'長所も短所も、ふつうだと思います。',h:'家でゴロゴロしています。'},
- ippiki:{n:'一匹狼',d:'ひとりで担当すると速い。チームだと遅い',s:'ひとりで黙々とやるのが得意です。会議は苦手です。',h:'ソロキャンプです。誰にも会いません。'},
- sewa:{n:'世話好き',d:'同じ仕事の仲間が1割速くなる',s:'人の面倒を見るのが好きです。たまにおせっかいと言われます。',h:'後輩を集めてバーベキューをしています。'},
- occho:{n:'おっちょこちょい',d:'仕事は速いが、たまにミスをする',out:1.2,s:'スピードには自信があります！…確認は、たまに忘れます。',h:'鍵をなくして、家の前で過ごすことが多いです。'},
- yashin:{n:'野心家',d:'成長が速いが、給料への不満もたまりやすい',s:'上昇志向が強いところです。短所は、つい社長の椅子を見てしまうことです。',h:'経営の本を読みあさっています。'}
+ majime:{n:'まじめ',d:'コツコツ働く。疲れにくい',drain:.7,s:'長所はまじめなところ。短所は冗談が通じないところです。',h:'資格の勉強',q:'会社が倒産してしまって…。',x:'できる限りがんばります。'},
+ tairyoku:{n:'体力おばけ',d:'いくら働いても平気そう',drain:.5,s:'三日三晩寝なくても平気です。短所は声が大きいことです。',h:'フルマラソン、登山',q:'体力を持てあましていました。',x:'何日でも平気です！'},
+ ochoshi:{n:'お調子者',d:'自己アピールは上手。実力は…',s:'長所は何でもできるところ！短所は…特にないです！',h:'カラオケ（100点を出したことがあります）',q:'僕の才能が評価されなかったので！',x:'もちろんです！たぶん！'},
+ teiji:{n:'定時ダッシュ',d:'時間内はきっちり。残業は嫌い',out:.85,drain:.6,s:'仕事は時間内にきっちり終わらせます。',h:'ジム、料理教室',q:'残業が多すぎました。',x:'定時で帰りたいです。',noOT:1},
+ yukyu:{n:'有給マスター',d:'休むのが上手',leave:.08,s:'オンとオフの切り替えが得意です。オフ多めです。',h:'旅行（年に10回以上）',q:'有給が取れない会社だったので。',x:'休みはしっかり取りたいです。'},
+ shokunin:{n:'職人気質',d:'職種どおりの仕事なら抜群。ほかは苦手',match:1.25,miss:.2,s:'得意分野なら誰にも負けません。それ以外は聞かないでください。',h:'自宅で黙々と腕を磨くこと',q:'やりたい仕事をさせてもらえなかったので。',x:'仕事しだいです。'},
+ moodmk:{n:'ムードメーカー',d:'職場が明るくなる',s:'職場を明るくするのが得意です。宴会の幹事も得意です。',h:'友人と集まること',q:'職場が静かすぎて、さびしくて。',x:'みんなでがんばれば平気です！'},
+ futsu:{n:'ふつう',d:'特に目立った点はない',s:'長所も短所も、ふつうだと思います。',h:'読書、散歩',q:'家庭の事情です。',x:'はい、大丈夫です。'},
+ ippiki:{n:'一匹狼',d:'ひとりで担当すると速い。チームだと遅い',s:'ひとりで黙々とやるのが得意です。会議は苦手です。',h:'ソロキャンプ',q:'会議と飲み会が多すぎました。',x:'ひとりでやらせてもらえるなら。'},
+ sewa:{n:'世話好き',d:'同じ仕事の仲間が1割速くなる',s:'人の面倒を見るのが好きです。たまにおせっかいと言われます。',h:'後輩とのバーベキュー',q:'後輩がみんな辞めてしまって…。',x:'みんなのためなら大丈夫です。'},
+ occho:{n:'おっちょこちょい',d:'仕事は速いが、たまにミスをする',out:1.2,s:'スピードには自信があります！確認は、たまに忘れます。',h:'…よく覚えていません',q:'…ちょっと、いろいろありまして。',x:'大丈夫です！（たぶん）'},
+ yashin:{n:'野心家',d:'成長が速いが、給料への不満もたまりやすい',s:'上昇志向が強いところです。短所は、つい社長の椅子を見てしまうことです。',h:'経営書を読むこと',q:'もっと上を目指したかったからです。',x:'成長できるなら喜んで。'}
 };
 const TK=Object.keys(TR);
-const CAREER=['アルバイトで少しだけ経験があります…','前の会社で3年ほどやっていました。','チームのまとめ役をしていました。','大きな案件を何本も任されていました。','業界では、ちょっと名の知れた存在です。'];
-const WHY=['御社のハンコの押し方に感動しました。','家から近いからです。…いえ、理念に共感しました。','社長の顔が優しそうだったので。','前の会社の社長がハンコを押してくれなかったので。','求人票の「アットホーム」という言葉にひかれました。','とにかく働きたいんです！'];
-const QS=[['career','前の職場では、何をしていましたか？'],['strength','あなたの長所と短所は？'],['future','5年後、どうなっていたいですか？'],['holiday','休日は何をしていますか？'],['why','志望動機を教えてください。']];
+const PR=['まだ経験は浅いですが、やる気は誰にも負けません。','前職で一通りの業務を経験しました。','チームのまとめ役を任されていました。','大きな案件を何本も成功させてきました。','業界では、ちょっと名の知れた存在です。'];
+const WHY=['御社の誠実な仕事ぶりに共感しました。','家から近く、長く働けると思いました。','社長のお人柄にひかれました。','前職の経験を、もっと大きく活かしたいと思いました。','求人票の「アットホーム」という言葉にひかれました。','これまでの経験を活かし、新しい分野にも挑戦したいと考えました。'];
+const QS=[['strength','あなたの長所と短所は？'],['future','5年後、どうなっていたいですか？'],['quit','前の会社を辞めた理由は？'],['stress','忙しい時期や残業は大丈夫ですか？']];
 const FUTURE=['正直、新しいことを覚えるのは苦手です…','今のやり方を大事にしていきたいです。','着実に力をつけていきたいです。','5年後には、チームを引っぱる存在になりたいです。','毎日新しいことを覚えるのが楽しくて仕方ありません！'];
-const LEAVE=['私用のため','推しのライブ','実家の猫の誕生日','役所の手続き','歯医者の予約','なんとなく（権利なので）','親戚の結婚式'];
-const GOOD=[
- {t:'備品購入申請',d:'疲れにくいオフィスチェアを全員分。社員の体力が回復します。',c:[8,12],eff:'hp20',from:'総務部',k:'welfare'},
- {t:'研修参加申請',d:'{n}さんが外部の研修に参加したいそうです。スキルアップが見込めます。',c:[6,9],eff:'lv',who:1,k:'welfare'},
- {t:'広告出稿の稟議',d:'業界誌に小さな広告を出します。会社の評判が上がります。',c:[8,12],eff:'rep4',from:'営業部',k:'ad'},
- {t:'経費精算',d:'{n}さんの出張交通費。領収書がきちんと添付されています。',c:[1,3],eff:'none',who:1,sad:1,k:'other'},
- {t:'差し入れ購入',d:'がんばる社員に、おやつの差し入れ。ちょっとやる気が出ます。',c:[1,2],eff:'mood8',from:'総務部',k:'welfare'},
- {t:'昇給の申請',d:'{n}さんから昇給のお願い。日給が1万円上がりますが、やる気満々になります。',c:[0,0],eff:'raise',who:1,sad:1,k:'other'}
-];
-const BAD=[
- {t:'請求書',d:'「コンサルティング料」の請求。依頼した覚えがなく、住所も書かれていません。',c:[20,30],from:'差出人不明'},
- {t:'経費精算',d:'{n}さんの接待費…のはずが、領収書がなく、金額が手書きで書き直されています。',c:[10,15],who:1},
- {t:'業務提携の申込',d:'「絶対に儲かる」という投資話。先に保証金を振り込んでほしいとのこと。',c:[30,45],from:'謎の投資会社'},
- {t:'備品購入申請',d:'高級マッサージチェア。見積もりが相場の3倍で、業者の名前がありません。',c:[25,35],from:'不明な業者'},
- {t:'請求書',d:'先月支払い済みの印刷代と、まったく同じ内容・同じ金額の請求書です。',c:[12,18],from:'取引先'}
-];
-const PLK={salary:'給料手当',rent:'地代家賃',hire:'求人広告費',welfare:'福利厚生・研修費',ad:'広告宣伝費',other:'雑費',interest:'支払利息',penalty:'違約金',fraud:'詐欺被害',retire:'退職金',tax:'追徴課税'};
-const SGA=['salary','rent','hire','welfare','ad','other'],NOE=['interest'],EXT=['penalty','fraud','retire','tax'];
-const TITLES=[[-1e9,'赤字続きの会社'],[0,'町の小さな会社'],[100,'堅実な中小企業'],[250,'地域の優良企業'],[450,'注目の成長企業'],[700,'上場企業'],[1000,'伝説の大企業']];
-let S=null,busy=false;
+const SCH={u:['青葉大学','東都大学','港南大学','白鷺学院大学','さくら国際大学','明和大学','北辰工業大学'],v:['中央ビジネス専門学校','東邦情報専門学校']};
+const FAC={sales:['経済学部','経営学部','商学部','文学部'],dev:['理工学部','情報学部','工学部'],office:['商学部','法学部','文学部'],plan:['経営学部','社会学部','芸術学部']};
+const QUAL={sales:['普通自動車第一種運転免許','営業士 初級','販売士 2級','TOEIC 600点'],dev:['基本情報技術者','応用情報技術者','普通自動車第一種運転免許','TOEIC 650点'],office:['日商簿記検定 3級','日商簿記検定 2級','秘書技能検定 2級','MOS（Excel）'],plan:['販売士 2級','色彩検定 2級','普通自動車第一種運転免許','TOEIC 700点']};
+const ADDR=['東京都 世田谷区','東京都 練馬区','東京都 江東区','東京都 八王子市','神奈川県 横浜市','神奈川県 川崎市','埼玉県 さいたま市','千葉県 船橋市'];
+const LEAVE=['私用のため','家族の用事','役所の手続き','通院のため','友人の結婚式','旅行のため','子どもの学校行事'];
+const SKIN=['#f6d7bd','#eec3a0','#d9a47c'],HAIR=['#2b2420','#4a3426','#7a5536','#a3a8ad','#c98d4a'],CLOTH={sales:'#34405a',dev:'#7a8794',office:'#c9b48f',plan:'#2f8f93'},RCOL=['#9aa3ab','#2f6fd0','#e04a35','#d4a21c'];
+const HP=['<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/>','<path d="M18 31C16.5 12 47.5 12 46 31V42C44.5 43 43 42 43 40V27C40 21.5 24 21.5 21 27V40C21 42 19.5 43 18 42Z"/>','<path d="M18.8 31C18.5 25 21 23.5 22.5 25L22 32ZM45.2 31C45.5 25 43 23.5 41.5 25L42 32Z"/>','<path d="M18.5 28L19.5 17L24.5 20.5L27.5 12.5L32 18L36.5 12.5L39.5 20.5L44.5 17L45.5 28C42 21 22 21 18.5 28Z"/>','<path d="M18.6 29C17.5 15 46.5 15 45.4 29C44 22.5 39 19 32 19S20 22.5 18.6 29Z"/><circle cx="32" cy="13.5" r="5"/>','<path d="M18.6 30C16.5 14 46.5 12.5 45.4 27C40 23.5 33 19.5 25.5 21C22 22 20 25 18.6 30Z"/>'];
+const PLK={salary:'給料手当',ot:'残業手当',legal:'法定福利費',rent:'地代家賃',hire:'求人広告費',welfare:'福利厚生・研修費',ad:'広告宣伝費',other:'消耗品・雑費',interest:'支払利息',penalty:'違約金',fraud:'詐欺被害',retire:'退職金・解雇予告手当',tax:'追徴課税'};
+const SGA=['salary','ot','legal','rent','hire','welfare','ad','other'],NOE=['interest'],EXT=['penalty','fraud','retire','tax'];
+const TITLES=[[-1e9,'赤字の会社'],[0,'町の小さな会社'],[150,'堅実な中小企業'],[400,'地域の優良企業'],[800,'注目の成長企業'],[1500,'上場企業'],[3000,'伝説の大企業']];
 
+let S=null,busy=false,tmp={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const loadSave=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 const getBest=()=>{try{return JSON.parse(localStorage.getItem(BKEY))}catch(e){return null}};
-const man=v=>(v<0?'-':'')+Math.abs(v).toLocaleString()+'万円';
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
+const man=v=>(v<0?'-':'')+r1(Math.abs(v)).toLocaleString()+'万円';
+const yen=n=>Math.round(n).toLocaleString()+'円';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2800)}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 
-/* 会計 */
-const book=(k,v)=>{S.pl[k]=(S.pl[k]||0)+v};
-const spend=(k,v)=>{S.cash-=v;book(k,v)};
+/* ===== 会計 ===== */
+const book=(k,v)=>{S.pl[k]=r1((S.pl[k]||0)+v)};
+const spend=(k,v)=>{v=r1(v);S.cash=r1(S.cash-v);book(k,v)};
 const sum=ks=>ks.reduce((a,k)=>a+(S.pl[k]||0),0);
-const NI=()=>(S.pl.sales||0)-sum(SGA)-sum(NOE)-sum(EXT);
-const AR=()=>S.recv.reduce((a,r)=>a+r.amt,0);
-const rent=()=>3+Math.floor(S.staff.length/8)*2;
-const loanMax=()=>100+S.rep*3;
+const NI=()=>r1((S.pl.sales||0)-sum(SGA)-sum(NOE)-sum(EXT));
+const AR=()=>r1(S.recv.reduce((a,r)=>a+r.amt,0));
+const rent=()=>25+Math.floor(S.staff.length/8)*15;
+const loanMax=()=>200+S.rep*5;
+const stars=()=>{const r=S.reviews.slice(-10);return r.length?r.reduce((a,x)=>a+x.s,0)/r.length:3};
+const starStr=v=>{const f=Math.round(v);return '★'.repeat(f)+'☆'.repeat(5-f)};
 
-/* 人 */
-const wsel=w=>{let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return 0};
+/* ===== 人 ===== */
+function uniqName(ag){for(let i=0;i<30;i++){const s=pick(SN),g=pick(ag===1?GN[Math.random()<.6?0:1]:GN[AGES[ag].g]);const n=s[0]+' '+g;if(!S.staff.some(p=>p.name===n)&&!S.apps.some(p=>p.name===n))return[s,g]}const s=pick(SN);return[s,pick(GN[0])]}
 function person(role,ag,rk,trait){
-  const A=AGES[ag],K=RNK[rk],ln=pick(LAST);trait=trait||pick(TK);
+  const A=AGES[ag],K=RNK[rk],[sn,g]=uniqName(ag);trait=trait||pick(TK);
   const skill=Math.round(R(A.sk[0],A.sk[1])*K.m),growth=cl(R(A.gr[0],A.gr[1])+(rk>=2?1:0)+(trait==='yashin'?1:0),1,5);
   const look={s:R(0,2),h:ag===3&&Math.random()<.35?2:pick([0,1,3,4,5,0]),c:ag===3&&Math.random()<.6?3:pick([0,0,1,1,2,4]),g:Math.random()<(ag>=2?.4:.2)};
-  return{id:S.nid++,name:ln+' '+pick(FIRST),ln,role,age:R(A.a[0],A.a[1]),ag,rk,trait,skill,growth,sal:Math.max(1,Math.round(skill/7*K.p)),hp:100,mood:70,task:null,pto:3,off:false,offNext:false,busy:false,look,days:0};
+  const p={id:S.nid++,name:sn[0]+' '+g,ln:sn[0],kana:sn[1]+' '+g,role,age:R(A.a[0],A.a[1]),ag,rk,trait,skill,growth,sal:0,pos:0,hp:100,mood:70,task:null,pto:5,offDays:[],off:false,busy:false,ot:0,look,days:0,mDays:0};
+  p.sal=fair(p);return p;
 }
-const fair=p=>Math.max(1,Math.round(p.skill/7*RNK[p.rk].p));
-const under=p=>fair(p)>p.sal+(p.trait==='yashin'?0:1);
+const fair=p=>Math.round((AGES[p.ag].base+p.skill*.5)*RNK[p.rk].p)+ALLOW[p.pos||0];
+const under=p=>fair(p)>p.sal+(p.trait==='yashin'?0:2);
 function face(p,known=true){
   const L=p.look,sk=SKIN[L.s],ex=p.hp<25?'t':p.mood>=70?'h':p.mood>=35?'n':'s',st='stroke="#2b2420" stroke-width="1.7" fill="none" stroke-linecap="round"';
   const eyes={h:`<path d="M25.5 30q2-2.4 4 0M34.5 30q2-2.4 4 0" ${st}/>`,n:'<circle cx="27.5" cy="29.5" r="1.7" fill="#2b2420"/><circle cx="36.5" cy="29.5" r="1.7" fill="#2b2420"/>',s:`<circle cx="27.5" cy="30" r="1.6" fill="#2b2420"/><circle cx="36.5" cy="30" r="1.6" fill="#2b2420"/><path d="M25 25.5l4.2 1.4M39 25.5l-4.2 1.4" ${st}/>`,t:`<path d="M25.5 30h4M34.5 30h4" ${st}/>`}[ex];
@@ -338,142 +390,212 @@ function face(p,known=true){
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 66C9 50 20 44 32 44S55 50 56 66Z" fill="${CLOTH[p.role]}"/><rect x="28" y="37" width="8" height="9" fill="${sk}"/>${shirt}${tie}${badge}<circle cx="19.2" cy="30" r="2.6" fill="${sk}"/><circle cx="44.8" cy="30" r="2.6" fill="${sk}"/><circle cx="32" cy="28" r="13" fill="${sk}"/><g fill="${HAIR[L.c]}">${HP[L.h]}</g>${eyes}<path d="${mouth}" ${st}/>${L.g?'<g fill="none" stroke="#333" stroke-width="1.2"><circle cx="27.5" cy="29.6" r="3.7"/><circle cx="36.5" cy="29.6" r="3.7"/><path d="M31.2 29.6h1.6"/></g>':''}</svg>`;
 }
 const av=(p,big,known=true)=>`<span class="av r-${p.role}${p.off?' off':''}${big?' big':''}">${face(p,known)}</span>`;
-const rkTag=p=>p.rk?`<span class="rk rk${p.rk}">${RNK[p.rk].n}</span>`:'';
-const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const rkTag=p=>(p.pos?`<span class="rk pos">${POS[p.pos]}</span> `:'')+(p.rk?`<span class="rk rk${p.rk}">${RNK[p.rk].n}</span>`:'');
+const grow=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const sk=p=>Math.floor(p.skill);
 const tr=p=>TR[p.trait]||TR.futsu;
+const canWork=p=>!p.off&&!p.busy;
+const byId=id=>S.staff.find(x=>x.id===id);
 function out(p,pj){
   const t=tr(p),team=S.staff.filter(x=>x.task===pj.id&&canWork(x));
   let v=p.skill*(p.role===pj.role?(t.match||1):(t.miss||.4))*(t.out||1);
   if(p.trait==='ippiki')v*=team.filter(x=>x!==p).length?.8:1.3;
   v*=1+.1*team.filter(x=>x!==p&&x.trait==='sewa').length;
+  const boss=Math.max(0,...team.filter(x=>x!==p).map(x=>x.pos||0));v*=[1,1.1,1.15][boss];
+  if(p.pos)v*=.8;
+  if(p.ot===S.t)v*=1.4;
   if(p.hp<30)v*=.5;if(p.mood<30)v*=.7;return Math.round(v*S.slow);
 }
-const staffOn=pj=>S.staff.filter(p=>p.task===pj.id);
-const canWork=p=>!p.off&&!p.busy;
+const left=pj=>pj.due-S.t+1;
 
-
+/* ===== 生成 ===== */
 function genDeal(){
-  const role=pick(RK),work=R(6,12+Math.floor(S.rep/4))*10;
-  return{id:S.nid++,role,work,client:pick(CP)+pick(CS),title:pick(JOBS[role]),days:Math.ceil(work/25)+R(1,3),reward:Math.round(work*(.45+Math.random()*.15+S.rep*.003))};
+  const w=se(S.t)===3,role=pick(RK),work=Math.round(R(6,12+Math.floor(S.rep/4))*10*(w?1.4:1));
+  const days=Math.ceil(work/25)+R(1,3);
+  return{id:S.nid++,role,work,client:pick(CP)+pick(CS),title:pick(JOBS[role]),days,reward:Math.round(work*(.12+Math.random()*.06+S.rep*.001)*(.85+stars()*.05))};
 }
 function genApp(post){
   const site=SITES.find(x=>x.k===post.site);let rk=wsel(site.rank);
   if(rk>=2&&S.rep<20)rk=1;if(rk>=3&&S.rep<45)rk=2;
-  const p=person(post.role,wsel(site.age),rk);
+  const ag=wsel(site.age),p=person(post.role,ag,rk);
   p.ap=p.trait==='ochoshi'?Math.round(p.skill*1.6):p.skill;
-  p.sal=fair(p)+R(0,1);p.mood=60;p.met=false;p.ans={};p.step='q';p.until=S.day+3;p.site=site.n;
+  p.sal=fair(p)+R(0,2);p.mood=60;p.met=false;p.ans={};p.st='doc';p.until=S.t+5;p.site=site.n;
+  const Y=BASEYEAR,voc=Math.random()<.25&&p.role!=='plan',gy=Y-(p.age-(voc?20:22));
+  const edu=[[`${gy-(voc?2:4)}年 4月`,`${voc?pick(SCH.v):pick(SCH.u)+' '+pick(FAC[p.role])} 入学`],[`${gy}年 3月`,`同 ${voc?'':''}卒業`]];
+  let n=ag===0?0:ag===1?R(1,2):ag===2?R(1,3):R(2,4);if(p.trait==='majime')n=Math.min(n,1)||(ag?1:0);if(p.trait==='yashin'||p.trait==='ochoshi')n+=ag?1:0;
+  const job=[];let y=gy;const span=Y-gy;
+  for(let i=0;i<n;i++){const len=i===n-1?Y-y:Math.max(1,Math.floor(span/n)+R(-1,1));const co=`株式会社${pick(CP)}${pick(CS)}`;job.push([`${y}年 4月`,`${co} 入社（${ROLE[p.role]}部）`]);y=Math.min(Y,y+len);job.push([`${y}年 ${i===n-1?R(1,3):3}月`,'一身上の都合により退職'])}
+  const qn=cl(Math.floor(p.ap/12),0,4),ql=QUAL[p.role].slice(0,qn);if(p.trait==='ochoshi')ql.push(pick(['TOEIC 990点（目標）','宅地建物取引士（勉強中）','気象予報士（受験予定）']));
+  p.cv={addr:pick(ADDR),commute:R(15,90),edu,job,qual:ql,hobby:tr(p).h,why:pick(WHY),pr:PR[p.ap<12?0:p.ap<20?1:p.ap<30?2:p.ap<45?3:4],fam:ag===0?0:R(0,ag)};
   return p;
 }
+function items(arr){return arr.map(([n,q,u])=>({n,q,u}))}
+const icost=it=>r1(it.reduce((a,x)=>a+x.q*x.u,0)/10000);
+const GOOD=[
+ w=>({t:'備品購入申請',d:'今の椅子が古く、腰を痛める社員が出ています。疲れにくい椅子に買い替えたいです。',it:items([['オフィスチェア（疲れにくいタイプ）',Math.max(2,Math.min(S.staff.length,8)),14800],['配送・組立費',1,5000]]),eff:'hp20',k:'welfare'}),
+ w=>w&&({t:'研修参加申請',d:`${w.name}さんが外部研修への参加を希望しています。仕事力の向上が見込めます。`,it:items([['外部研修 受講料（2日間）',1,48000],['交通費（往復）',1,3600]]),eff:'skill',k:'welfare',sad:1}),
+ w=>({t:'広告出稿の稟議',d:'業界誌に小さな広告を出します。会社の知名度が上がります。',it:items([['業界誌 広告掲載料（1/4ページ）',1,80000],['広告デザイン料',1,20000]]),eff:'rep4',k:'ad',in:1}),
+ w=>w&&({t:'経費精算（出張旅費）',d:`${w.name}さんの取引先訪問の出張旅費です。領収書は添付されています。`,it:items([['新幹線（往復・指定席）',1,R(26000,29000)],['タクシー（駅〜訪問先）',2,R(1200,1900)]]),eff:'none',k:'other',sad:1}),
+ w=>({t:'差し入れの購入',d:'忙しい時期なので、社員に差し入れをしたいです。',it:items([['焼き菓子の詰め合わせ',2,R(2500,4000)],['ペットボトルのお茶',24,98]]),eff:'mood8',k:'welfare',in:1}),
+ w=>({t:'消耗品の購入',d:'コピー用紙とトナーが切れそうです。',it:items([['コピー用紙（A4・5,000枚）',2,3980],['トナーカートリッジ',2,8900],['ボールペン（10本入）',3,780]]),eff:'none',k:'other',in:1}),
+ w=>w&&({t:'昇給の申請',d:`${w.name}さんから昇給の申請です。「今の仕事ぶりを見てほしい」とのこと。`,it:items([[`月給の改定（${w.sal}万円 → ${w.sal+2}万円）`,1,0]]),eff:'raise',k:'other',sad:1,raise:1})
+];
+const BAD=[
+ w=>({t:'請求書',d:'依頼した覚えのない、コンサルティングの請求書です。',it:items([['コンサルティング料',1,250000],['諸経費 一式',1,30000]]),note:'差出人の住所・電話番号の記載がありません',from:'差出人不明',ext:1}),
+ w=>w&&({t:'経費精算（接待交際費）',d:`${w.name}さんの接待費とのことですが、相手先の記載がありません。`,it:items([['接待飲食費',1,R(98000,140000)]]),note:'領収書：添付なし'}),
+ w=>({t:'業務提携の申込',d:'「必ず儲かる」という業務提携の話。先に保証金の振り込みが必要とのこと。',it:items([['業務提携 保証金',1,400000]]),from:'謎の投資会社',ext:1}),
+ w=>({t:'見積書（備品）',d:'業者から売り込まれた高級マッサージチェアの見積書です。',it:items([['高級マッサージチェア',1,320000]]),note:'同じ機種の相場は10万円前後。業者の会社名の記載なし',from:'不明な業者',ext:1}),
+ w=>({t:'請求書',d:'印刷会社からの請求書です。',it:items([['会社案内パンフレット印刷（1,000部）',1,150000]]),note:'先月支払い済みの請求と、内容も金額もまったく同じ',from:'取引先の印刷会社',ext:1}),
+ w=>w&&({t:'経費精算（旅費交通費）',d:`${w.name}さんのタクシー代の精算です。`,it:items([['タクシー代',12,R(5800,8000)]]),note:'1日で12回乗車。行き先の記載なし'})
+];
+function route(w,ext){
+  const r=[],ka=S.staff.filter(p=>p.pos===1&&p!==w),bu=S.staff.find(p=>p.pos===2&&p!==w);
+  if(!w||w.pos<1){const k=ka.find(p=>w&&p.role===w.role)||ka[0];if(k)r.push(k)}
+  if(bu&&(!w||w.pos<2))r.push(bu);
+  return r;
+}
+const catchP=m=>cl(m.skill/60,.1,.8)*(m.trait==='majime'?1.3:m.trait==='ochoshi'?.3:1);
+function addDoc(d,w){
+  const rt=route(w,d.ext);
+  for(const m of rt){if(d.bad&&Math.random()<catchP(m)){S.news.push(`${POS[m.pos]}の${m.name}さんが「${d.t}」を差し戻しました（怪しい点があったため）`);return}}
+  d.route=rt.map(m=>({ln:m.ln,pos:m.pos}));S.docs.push(d);
+}
 function genDoc(){
-  const bad=Math.random()<.4;
-  const pool=(bad?BAD:GOOD).filter(x=>!x.who||S.staff.length);
-  const t=pick(pool),u=S.staff.filter(under),w=t.who?(t.eff==='raise'&&u.length?pick(u):pick(S.staff)):null;
-  return{id:S.nid++,kind:'ringi',t:t.t,d:t.d.replace('{n}',w?w.name:''),cost:R(t.c[0],t.c[1]),bad,eff:t.eff,sad:!!t.sad,k:t.k||'other',who:w?w.id:null,from:w?w.name:t.from};
+  const bad=Math.random()<.35,w=S.staff.length?(Math.random()<.5&&S.staff.some(under)?pick(S.staff.filter(under)):pick(S.staff)):null;
+  let t=null;for(let i=0;i<10&&!t;i++){t=pick(bad?BAD:GOOD)(w);if(t&&t.raise&&!under(w))t=null}
+  if(!t)return;
+  const who=t.ext||t.in?null:w;
+  addDoc({id:S.nid++,kind:'ringi',t:t.t,d:t.d,it:t.it,cost:icost(t.it),note:t.note||'',bad,eff:t.eff,k:t.k||'other',sad:!!t.sad,who:who?who.id:null,from:t.from||(who?who.name:'総務部'),ext:!!t.ext,day:S.t},who);
 }
 
-/* トラブル */
+/* ===== トラブル ===== */
+const nm=id=>{const p=byId(id);return p?p.name:'元社員'};
+function moodOf(ids,v){ids.forEach(id=>{const p=byId(id);if(p)p.mood=cl(p.mood+v,0,100)})}
+function leave(p,sev){
+  const acc=r1(p.sal*p.mDays/30);if(acc){spend('salary',acc);spend('legal',acc*.15)}
+  if(sev)spend('retire',p.sal*sev);
+  S.staff=S.staff.filter(x=>x!==p);
+}
 const TRB={
- claim:{ok:()=>S.projs.length,mk:()=>({pid:pick(S.projs).id}),
-  t:'取引先からクレーム',d:p=>{const j=S.projs.find(x=>x.id===p.pid);return `${j.client}から「${j.title}」の進め方にクレームの電話。かなりお怒りです。`},
-  ch:[['社長が謝りに行く','元気を1使う',p=>{S.energy=Math.max(0,S.energy-1);S.rep+=1;return '誠意が伝わり、むしろ信頼されました（評判+1）'}],
-      ['担当者に任せる','うまくいくかは運しだい',p=>{if(Math.random()<.5){S.rep-=4;return '火に油を注いでしまいました（評判-4）'}return 'なんとか収まりました'}],
+ claim:{ok:()=>S.projs.length,mk:()=>({pid:pick(S.projs).id}),t:'取引先からクレーム',d:p=>{const j=S.projs.find(x=>x.id===p.pid);return j?`${j.client}から「${j.title}」の進め方にクレームの電話。かなりお怒りです。`:'取引先からクレームの電話です。'},
+  ch:[['社長が謝りに行く','元気を1使う',p=>{S.energy=Math.max(0,S.energy-1);S.rep+=1;return '誠意が伝わり、むしろ信頼されました'}],
+      ['担当者に任せる','うまくいくかは運しだい',p=>{if(Math.random()<.5){S.rep-=4;return '火に油を注いでしまいました（知名度-4）'}return 'なんとか収まりました'}],
       ['値引きで収める','報酬を20%下げる',p=>{const j=S.projs.find(x=>x.id===p.pid);if(j)j.reward=Math.round(j.reward*.8);return '値引きで納得してもらいました'}]]},
  pc:{ok:()=>true,mk:()=>({}),t:'パソコンが一斉に固まった',d:()=>'朝からオフィスのパソコンが全部動かなくなりました。',
   ch:[['業者を呼ぶ','8万円かかる',()=>{spend('other',8);return '業者がすぐ直してくれました（-8万円）'}],
       ['技術の社員に直させる','その社員は今日、仕事ができない',()=>{const d=S.staff.find(p=>p.role==='dev'&&!p.off);if(d){d.busy=true;return `${d.name}さんが直してくれました（今日は修理で手一杯）`}S.slow=.5;return '直せる人がいません…今日の作業は半分のペースに'}],
       ['再起動を祈る','',()=>{if(Math.random()<.4)return '奇跡的に直りました！';S.slow=.5;return '直りません…今日の作業は半分のペースに'}]]},
- fight:{ok:()=>S.staff.length>=2,mk:()=>{const a=pick(S.staff);let b=pick(S.staff);while(b===a)b=pick(S.staff);return{a:a.id,b:b.id}},
-  t:'社員どうしのケンカ',d:p=>`${nm(p.a)}さんと${nm(p.b)}さんが、冷蔵庫のプリンをめぐって口論しています。`,
+ fight:{ok:()=>S.staff.length>=2,mk:()=>{const a=pick(S.staff);let b=pick(S.staff);while(b===a)b=pick(S.staff);return{a:a.id,b:b.id}},t:'社員どうしのケンカ',d:p=>`${nm(p.a)}さんと${nm(p.b)}さんが、冷蔵庫のプリンをめぐって口論しています。`,
   ch:[['社長が間に入る','元気を1使う',p=>{S.energy=Math.max(0,S.energy-1);moodOf([p.a,p.b],10);return '話を聞いて仲直り。2人ともやる気アップ'}],
-      ['新しいプリンを買う','1万円',p=>{spend('welfare',1);moodOf([p.a,p.b],5);return 'プリンで平和が戻りました（-1万円）'}],
+      ['新しいプリンを買う','2,000円',p=>{spend('welfare',.2);moodOf([p.a,p.b],5);return 'プリンで平和が戻りました'}],
       ['放っておく','',p=>{moodOf([p.a,p.b],-15);return '職場の空気がピリピリ…（2人のやる気-15）'}]]},
- discount:{ok:()=>S.projs.length,mk:()=>({pid:pick(S.projs).id}),t:'値引きの相談',d:p=>{const j=S.projs.find(x=>x.id===p.pid);return `${j.client}から「${j.title}」の報酬を少し下げられないかと相談がありました。`},
-  ch:[['応じる','報酬-15%・評判+3',p=>{const j=S.projs.find(x=>x.id===p.pid);if(j)j.reward=Math.round(j.reward*.85);S.rep+=3;return '「今後もよろしく」と感謝されました（評判+3）'}],
-      ['丁寧に断る','評判-2',()=>{S.rep-=2;return '少し残念そうでした（評判-2）'}]]},
- tax:{ok:()=>S.day>5,mk:()=>({}),t:'税務調査の連絡',d:()=>'税務署から「帳簿を確認したい」と連絡がありました。',
+ discount:{ok:()=>S.projs.length,mk:()=>({pid:pick(S.projs).id}),t:'値引きの相談',d:p=>{const j=S.projs.find(x=>x.id===p.pid);return j?`${j.client}から「${j.title}」の報酬を少し下げられないかと相談がありました。`:'取引先から値引きの相談です。'},
+  ch:[['応じる','報酬-15%・知名度+3',p=>{const j=S.projs.find(x=>x.id===p.pid);if(j)j.reward=Math.round(j.reward*.85);S.rep+=3;return '「今後もよろしく」と感謝されました'}],
+      ['丁寧に断る','知名度-2',()=>{S.rep-=2;return '少し残念そうでした'}]]},
+ tax:{ok:()=>S.t>20,mk:()=>({}),t:'税務調査の連絡',d:()=>'税務署から「帳簿を確認したい」と連絡がありました。',
   ch:[['事務の社員に準備させる','その社員は今日、仕事ができない',()=>{const o=S.staff.find(p=>p.role==='office'&&!p.off);if(o){o.busy=true;return `${o.name}さんが完璧な書類を用意。問題なしでした`}spend('tax',20);return '準備できる人がいません…追徴課税 -20万円'}],
       ['特に何もしない','半々で追徴課税',()=>{if(Math.random()<.5){spend('tax',20);return '書類の不備で追徴課税 -20万円'}return 'なんとか問題なしでした'}]]},
- snow:{ok:()=>true,mk:()=>({}),t:'大雪で電車が止まった',d:()=>'記録的な大雪。社員の多くが出社できそうにありません。',
+ snow:{ok:()=>se(S.t)===3,mk:()=>({}),t:'大雪で電車が止まった',d:()=>'記録的な大雪。社員の多くが出社できそうにありません。',
   ch:[['在宅勤務にする','今日の作業ペースが6割に',()=>{S.slow=.6;return '在宅勤務に切り替えました'}],
-      ['タクシー代を出す',()=>`${S.staff.length}万円`,()=>{spend('welfare',S.staff.length);return `全員出社できました（-${S.staff.length}万円）`}]]},
+      ['タクシー代を出す',()=>`約${S.staff.length*.5}万円`,()=>{spend('welfare',S.staff.length*.5);return '全員出社できました'}]]},
+ heat:{ok:()=>se(S.t)===1,mk:()=>({}),t:'エアコンが故障',d:()=>'猛暑の中、オフィスのエアコンが止まりました。',
+  ch:[['すぐ修理を呼ぶ','12万円',()=>{spend('other',12);return '涼しさが戻りました'}],
+      ['扇風機でしのぐ','全員の体力-15',()=>{S.staff.forEach(p=>p.hp=Math.max(0,p.hp-15));return 'みんなぐったりしています'}]]},
  visit:{ok:()=>true,mk:()=>({}),t:'会社見学の申し込み',d:()=>'大口の見込み客が、会社を見学したいと言っています。',
-  ch:[['社長が案内する','元気を1使う',()=>{S.energy=Math.max(0,S.energy-1);S.rep+=4;S.deals.push(genDeal());return '好印象！新しい案件の話をもらいました（評判+4）'}],
+  ch:[['社長が案内する','元気を1使う',()=>{S.energy=Math.max(0,S.energy-1);S.rep+=4;S.deals.push(genDeal());return '好印象！新しい案件の話をもらいました'}],
       ['また今度にしてもらう','',()=>'見学は延期になりました']]},
  late:{ok:()=>S.staff.length,mk:()=>({a:pick(S.staff).id}),t:'遅刻の常習',d:p=>`${nm(p.a)}さんが今日も遅刻。今月3回目です。`,
-  ch:[['しっかり注意する','本人のやる気-10',p=>{moodOf([p.a],-10);return 'しゅんとしていますが、反省したようです'}],
+  ch:[['しっかり注意する','本人のやる気-10',p=>{moodOf([p.a],-10);return '反省したようです'}],
       ['見なかったことにする','ほかの社員のやる気-5',p=>{S.staff.forEach(x=>{if(x.id!==p.a)x.mood=cl(x.mood-5,0,100)});return 'ほかの社員が不満そうです'}]]},
- hop:{ok:()=>false,mk:()=>({}),t:'転職の相談',d:p=>`若手の${nm(p.a)}さんから「ほかの会社から声がかかっていて…」と相談されました。`,
-  ch:[['昇給して引き止める','日給+1万円',p=>{const x=S.staff.find(s=>s.id===p.a);if(x){x.sal++;x.mood=75}return 'もう少しこの会社でがんばるそうです'}],
-      ['じっくり話を聞く','元気を1使う。うまくいくかは半々',p=>{S.energy=Math.max(0,S.energy-1);const x=S.staff.find(s=>s.id===p.a);if(!x)return '';if(Math.random()<.5){x.mood=65;return `${x.name}さんは残ることにしました`}leave(x,2);return `${x.name}さんは転職することになりました（自主退職）`}],
-      ['応援して送り出す','自主退職。評判+1',p=>{const x=S.staff.find(s=>s.id===p.a);if(x){leave(x,2);S.rep+=1;return `気持ちよく送り出しました（評判+1）`}return ''}]]},
+ hop:{ok:()=>false,mk:()=>({}),t:'転職の相談',d:p=>`${nm(p.a)}さんから「ほかの会社から声がかかっていて…」と相談されました。`,
+  ch:[['昇給して引き止める','月給+2万円',p=>{const x=byId(p.a);if(x){x.sal+=2;x.mood=75}return 'もう少しこの会社でがんばるそうです'}],
+      ['じっくり話を聞く','元気を1使う。うまくいくかは半々',p=>{S.energy=Math.max(0,S.energy-1);const x=byId(p.a);if(!x)return '';if(Math.random()<.5){x.mood=65;return `${x.name}さんは残ることにしました`}leave(x,.5);return `${x.name}さんは転職することになりました（自主退職）`}],
+      ['応援して送り出す','自主退職',p=>{const x=byId(p.a);if(x){leave(x,.5);S.rep+=1;return '気持ちよく送り出しました'}return ''}]]},
  quit:{ok:()=>false,mk:()=>({}),t:'退職届',d:p=>`${nm(p.a)}さんから、退職届を出されました。最近やる気がなかったようです。`,
-  ch:[['昇給して引き止める','日給+1万円',p=>{const x=S.staff.find(s=>s.id===p.a);if(x){x.sal++;x.mood=70}return '思いとどまってくれました'}],
-      ['じっくり話を聞く','元気を1使う。うまくいくかは半々',p=>{S.energy=Math.max(0,S.energy-1);const x=S.staff.find(s=>s.id===p.a);if(!x)return '';if(Math.random()<.6){x.mood=55;return `${x.name}さんは、もう少しがんばってみるそうです`}leave(x);return `引き止められず、${x.name}さんは退職しました`}],
-      ['受理する','自主退職なので評判は下がらない',p=>{const x=S.staff.find(s=>s.id===p.a);if(x){leave(x,3);return `${x.name}さんが自主退職しました`}return ''}]]}
+  ch:[['昇給して引き止める','月給+3万円',p=>{const x=byId(p.a);if(x){x.sal+=3;x.mood=70}return '思いとどまってくれました'}],
+      ['じっくり話を聞く','元気を1使う。うまくいくかは半々',p=>{S.energy=Math.max(0,S.energy-1);const x=byId(p.a);if(!x)return '';if(Math.random()<.6){x.mood=55;return `${x.name}さんは、もう少しがんばってみるそうです`}leave(x,.5);return `引き止められず、${x.name}さんは退職しました`}],
+      ['受理する','自主退職なので知名度は下がらない',p=>{const x=byId(p.a);if(x){leave(x,.5);return `${x.name}さんが自主退職しました`}return ''}]]}
 };
-const nm=id=>{const p=S.staff.find(x=>x.id===id);return p?p.name:'元社員'};
-function moodOf(ids,v){ids.forEach(id=>{const p=S.staff.find(x=>x.id===id);if(p)p.mood=cl(p.mood+v,0,100)})}
-function leave(p,n=3){spend('retire',p.sal*n);S.staff=S.staff.filter(x=>x!==p)}
 
+/* ===== 1日の始まり ===== */
 function morning(){
-  S.energy=3;S.slow=1;S.cash0=S.cash;S.ni0=NI();
-  S.staff.forEach(p=>{p.off=p.offNext;p.offNext=false;p.busy=false;if(p.off)p.task=null});
-  S.deals=Array.from({length:Math.min(10,2+Math.floor(S.rep/15)+Math.floor(S.staff.length/4))},genDeal);
-  S.apps=S.apps.filter(c=>c.until>=S.day);
-  S.posts=S.posts.filter(p=>p.until>=S.day);
-  const nw=[];S.posts.forEach(p=>{const st=SITES.find(x=>x.k===p.site);let n=R(st.rate[0],st.rate[1])+(S.rep>=40&&Math.random()<.3?1:0);while(n-->0)nw.push(genApp(p))});
-  S.apps.push(...nw);S.newApps=nw.length;
-  const n=S.day===1?1:R(1,2);
-  for(let i=0;i<n;i++)S.docs.push(genDoc());
-  S.staff.forEach(p=>{if(p.pto>0&&!p.off&&Math.random()<(tr(p).leave||.05))S.docs.push({id:S.nid++,kind:'leave',t:'有給休暇申請',d:`取得日：明日　理由：${pick(LEAVE)}`,cost:0,who:p.id,from:p.name})});
-  let ring=S.docs.filter(d=>d.kind==='ringi');
-  while(ring.length>10){S.docs.splice(S.docs.indexOf(ring[0]),1);ring.shift()}
+  S.energy=3;S.slow=1;S.cash0=S.cash;S.ni0=NI();S.news=S.news||[];
+  if(dd(S.t)===1){const rn=rent();spend('rent',rn);S.news.push(`${SEA[se(S.t)]}の家賃 ${rn}万円を支払いました`);if(S.debt){const it=Math.ceil(S.debt*.01);spend('interest',it);S.news.push(`借入金の利息 ${it}万円を支払いました`)}}
+  if(se(S.t)===3&&dd(S.t)===1)S.news.push('冬は決算期。案件が増えて忙しくなります。冬30日が決算日です');
+  S.apps.filter(c=>c.st==='join'&&c.joinT===S.t).forEach(c=>{['ap','met','ans','st','until','site','cv','ivT','ivTime','joinT'].forEach(k=>delete c[k]);c.pto=5;S.ptoG+=5;c.mood=c.mood||70;S.staff.push(c);S.news.push(`${c.name}さんが入社しました（${ROLE[c.role]}・${RNK[c.rk].n}・性格「${tr(c).n}」・仕事力${sk(c)}）`)});
+  S.apps=S.apps.filter(c=>{
+    if(c.st==='join')return c.joinT>S.t;
+    if(c.st==='doc'&&c.until<S.t){S.news.push(`${c.name}さんは、書類選考の連絡が来ないため、ほかの会社に決めたそうです`);return false}
+    if(c.st==='iv'&&c.ivT<S.t){S.news.push(`面接日を過ぎてしまい、${c.name}さんは辞退しました`);return false}
+    return true});
+  S.apps.filter(c=>c.st==='iv'&&c.ivT===S.t).forEach(c=>S.news.push(`今日は${c.ivTime}から${c.name}さんの面接があります`));
+  S.posts=S.posts.filter(p=>p.until>=S.t);
+  let nw=0;S.posts.forEach(p=>{const st=SITES.find(x=>x.k===p.site);let n=(Math.random()<st.rate?1:0)+(Math.random()<st.rate*.4?1:0)+(S.rep>=40&&Math.random()<.2?1:0);while(n-->0){S.apps.push(genApp(p));nw++}});
+  if(nw)S.news.push(`求人に${nw}人の応募が届きました（人事タブで書類選考を）`);
+  S.staff.forEach(p=>{p.off=p.offDays.includes(S.t);p.busy=false;if(p.off)p.task=null});
+  const w=se(S.t)===3;
+  S.deals=Array.from({length:Math.min(10,2+Math.floor(S.rep/15)+Math.floor(S.staff.length/4)+(w?2:0))},genDeal);
+  const n=S.t===1?1:R(w?1:0,w?3:2);for(let i=0;i<n;i++)genDoc();
+  S.staff.forEach(p=>{
+    if(p.pto>0&&!p.off&&Math.random()<(tr(p).leave||.02)){const T=S.t+R(2,6);if(!p.offDays.includes(T)&&!S.docs.some(d=>d.kind==='leave'&&d.who===p.id))addDoc({id:S.nid++,kind:'leave',t:'有給休暇取得届',d:`理由：${pick(LEAVE)}`,target:T,cost:0,who:p.id,from:p.name,day:S.t},p)}
+    const pj=S.projs.find(x=>x.id===p.task);
+    if(pj&&!p.off&&left(pj)<=2&&pj.done<pj.work&&!tr(p).noOT&&Math.random()<(w?.5:.3)&&!S.docs.some(d=>d.kind==='ot'&&d.who===p.id)){const c=r1(p.sal*10000/160*1.25*3/10000);addDoc({id:S.nid++,kind:'ot',t:'残業申請',d:`「${pj.title}」の納期が近いため、今日3時間の残業を申請します。`,it:items([['時間外労働 3時間（割増25%）',3,Math.round(p.sal*10000/160*1.25)]]),cost:c,who:p.id,from:p.name,ref:pj.id,day:S.t},p)}
+  });
+  S.later=(S.later||[]).filter(x=>{if(x.t<=S.t){x.doc.resub=1;S.docs.push(x.doc);S.news.push(`${x.doc.from}さんから「${x.doc.t}」が再提出されました`);return false}return true});
+  let ring=S.docs.filter(d=>d.kind==='ringi');while(ring.length>12){S.docs.splice(S.docs.indexOf(ring[0]),1);ring.shift()}
   S.trouble=null;
-  const sad=S.staff.find(p=>p.mood<15),hop=S.staff.find(p=>p.ag===1&&p.mood<50&&p.days>3);
+  const sad=S.staff.find(p=>p.mood<15),hop=S.staff.find(p=>p.ag===1&&p.mood<50&&p.days>10);
   if(sad&&Math.random()<.7)S.trouble={id:'quit',p:{a:sad.id}};
-  else if(hop&&Math.random()<.25)S.trouble={id:'hop',p:{a:hop.id}};
-  else if(S.day>1&&Math.random()<.4){const ks=Object.keys(TRB).filter(k=>TRB[k].ok());if(ks.length){const k=pick(ks);S.trouble={id:k,p:TRB[k].mk()}}}
+  else if(hop&&Math.random()<.15)S.trouble={id:'hop',p:{a:hop.id}};
+  else if(S.t>1&&Math.random()<.3){const ks=Object.keys(TRB).filter(k=>TRB[k].ok());if(ks.length){const k=pick(ks);S.trouble={id:k,p:TRB[k].mk()}}}
 }
 function newGame(name){
-  S={name,day:1,cash:START,rep:10,staff:[],apps:[],posts:[],newApps:0,deals:[],projs:[],docs:[],recv:[],debt:0,unpaid:0,energy:3,slow:1,nid:1,done:0,fail:0,tab:'office',pl:{},hist:[],ptoT:0,ptoG:0,trouble:null,stage:null};
-  S.staff.push(person('sales',1,0,'majime'),person('dev',0,0,'moodmk'));S.ptoG=6;
+  S={name,t:1,cash:START,rep:10,retained:0,staff:[],apps:[],posts:[],deals:[],projs:[],docs:[],recv:[],debt:0,energy:3,slow:1,nid:1,done:0,fail:0,tab:'office',pl:{},hist:[],reviews:[],ptoT:0,ptoG:10,trouble:null,stage:null,news:[],later:[],calOff:0,calSel:1,years:[]};
+  S.staff.push(person('sales',1,0,'majime'),person('dev',0,0,'moodmk'));
+  S.news.push(`${name}を創業しました！ まずは「案件」で仕事を取り、「人事」で求人を出しましょう`);
   morning();save();render();
 }
 
+/* ===== 表示 ===== */
 function render(){
   const g=!!S;
   $('#title').hidden=g;$('#game').hidden=!g;$('#bar').hidden=!g;
   if(!g){
     $('#contBtn').hidden=!loadSave();
     const b=getBest();
-    $('#bestBox').innerHTML=b?`これまでの最高：<b>${esc(man(b.profit))}</b>（${esc(b.name)}・${esc(b.rank)}）`:'';
+    $('#bestBox').innerHTML=b?`これまでの最高（1年間の利益）：<b>${esc(man(b.profit))}</b>（${esc(b.name)}・${esc(b.rank)}）`:'';
     return;
   }
-  $('#coName').textContent=S.name;$('#dayN').textContent=S.day;
-  $('#stats').innerHTML=`<div><small>現金</small><b class="${S.cash<30?'neg':''}">${man(S.cash)}</b></div><div><small>評判</small><b>${S.rep}</b></div><div><small>社長の元気</small><span class="pips">${[0,1,2].map(i=>`<i class="${i<S.energy?'on':''}"></i>`).join('')}</span></div>`;
-  const T=[['office','オフィス',0],['deals','案件',S.deals.length],['docs','書類',S.docs.length],['hr','人事',S.apps.length],['biz','経営',0]];
+  $('#coName').textContent=S.name;
+  $('#dayN').innerHTML=`<span class="sea s${se(S.t)}">${SEA[se(S.t)]}</span><b>${dd(S.t)}</b>日`;
+  $('#yearN').textContent=`${yr(S.t)}年目・決算まで${toKessan(S.t)}日`;
+  const st=stars();
+  $('#stats').innerHTML=`<div><small>現金</small><b class="${S.cash<50?'neg':''}">${man(S.cash)}</b></div><div><small>評価</small><b class="star">${starStr(st)}</b><span class="small">${st.toFixed(1)}</span></div><div><small>社長の元気</small><span class="pips">${[0,1,2].map(i=>`<i class="${i<S.energy?'on':''}"></i>`).join('')}</span></div>`;
+  const hrN=S.apps.filter(c=>c.st==='doc'||(c.st==='iv'&&c.ivT===S.t)).length;
+  const T=[['office','社内',0],['deals','案件',S.deals.length],['docs','書類',S.docs.length],['hr','人事',hrN],['biz','経営',0],['cal','予定',0]];
   $('#tabs').innerHTML=T.map(([k,n,c])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-k="${k}">${n}${c?`<em>${c}</em>`:''}</button>`).join('');
-  $('#panel').innerHTML=({office:vOffice,deals:vDeals,docs:vDocs,hr:vHr,biz:vBiz})[S.tab]();
+  $('#panel').innerHTML=({office:vOffice,deals:vDeals,docs:vDocs,hr:vHr,biz:vBiz,cal:vCal})[S.tab]();
+}
+function payEst(){
+  const dl=PAYDAY-dd(S.t);if(dl<0)return null;
+  return{dl,amt:Math.round(S.staff.reduce((a,p)=>a+p.sal*(p.mDays+dl+1)/30,0)*1.15)};
 }
 function payNotice(){
-  if(S.day>PAYDAY)return '';
-  const left=PAYDAY-S.day,est=S.unpaid+S.staff.reduce((a,p)=>a+p.sal,0)*(left+1);
-  const danger=est>S.cash+AR();
-  return `<div class="notice ${danger?'red':''}">給料日（第${PAYDAY}日の終業時）まであと${left}日。支払い見込み 約${est}万円${danger?'。このままだと資金が足りません！':''}</div>`;
+  const e=payEst();if(!e)return '';const danger=e.amt>S.cash+AR();
+  return `<div class="notice ${danger?'red':''}">給料日（${SEA[se(S.t)]}25日の終業時）まであと${e.dl}日。支払い見込み 約${e.amt}万円（社会保険料込み）${danger?'。このままだと資金が足りません！':''}</div>`;
 }
-
 function vOffice(){
+  const news=S.news.length?`<div class="newsbox"><b>今朝のお知らせ</b><ul>${S.news.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:'';
   const pj=S.projs.map(p=>{
-    const on=staffOn(p),pct=Math.min(100,Math.round(p.done/p.work*100)),per=on.filter(canWork).reduce((a,s)=>a+out(s,p),0),full=p.done>=p.work;
-    return `<div class="card"><div class="ct"><span class="tag r-${p.role}">${ROLE[p.role]}</span><span>${esc(p.client)}</span><span class="dl ${p.days<=1&&!full?'warn':''}">${full?'完成・本日納品':'あと'+p.days+'日'}</span></div>
+    const on=S.staff.filter(x=>x.task===p.id),pct=Math.min(100,Math.round(p.done/p.work*100)),per=on.filter(canWork).reduce((a,s)=>a+out(s,p),0),full=p.done>=p.work,l=left(p);
+    return `<div class="card"><div class="ct"><span class="tag r-${p.role}">${ROLE[p.role]}</span><span>${esc(p.client)}</span><span class="dl ${l<=1&&!full?'warn':''}">${full?'完成・本日納品':`納期 ${dstr(p.due)}（あと${l}日）`}</span></div>
     <div class="cn">${esc(p.title)}</div><div class="prog"><i class="${full?'full':''}" style="width:${pct}%"></i></div>
     <div class="cm"><span>進み具合 <b>${Math.min(p.done,p.work)}</b>／${p.work}${per?`（今日 +${per}）`:''}</span><span>報酬 <b>${p.reward}万</b></span></div>
-    <div class="who">${on.length?on.map(s=>av(s)+`<span>${esc(s.ln)}</span>`).join(''):'まだ担当がいません'}</div>
+    <div class="who">${on.length?on.map(s=>av(s)+`<span>${esc(s.ln)}${s.ot===S.t?'（残業）':''}</span>`).join(''):'まだ担当がいません'}</div>
     <div class="row"><button class="b2 p" data-a="assign" data-id="${p.id}">担当を決める</button><button class="b2" data-a="help" data-id="${p.id}" ${S.energy&&!full?'':'disabled'}>社長が手伝う +15</button></div></div>`;
   }).join('');
-  return payNotice()+`<h2>進行中の仕事<small>${S.projs.length}件</small></h2>${pj||'<div class="empty">仕事がありません。<br>「案件」タブで契約を取りましょう。</div>'}
-  <h2>社員のようす<small>${S.staff.length}／${CAP}人</small></h2><div class="card">${S.staff.length?S.staff.map(pRow).join(''):'<div class="mute">社員がいません。「人事」で採用しましょう。</div>'}</div>
+  return news+payNotice()+`<h2>進行中の仕事<small>${S.projs.length}件</small></h2>${pj||'<div class="empty">仕事がありません。<br>「案件」タブで契約を取りましょう。</div>'}
+  <h2>社員のようす<small>${S.staff.length}／${CAP}人</small></h2><div class="card">${S.staff.length?S.staff.map(pRow).join(''):'<div class="mute">社員がいません。「人事」で求人を出しましょう。</div>'}</div>
   <p class="small">職種と同じ仕事なら力を全部出せます。体力が30を切ると半分、やる気が30を切ると7割の力に。担当のない社員は休んで回復します。社員をタップすると詳しく見られます。</p>`;
 }
 function status(p){if(p.off)return '有給休暇中';if(p.busy)return '別の用事で手一杯';const pj=S.projs.find(x=>x.id===p.task);return pj?esc(pj.title):'手があいています'}
@@ -481,172 +603,230 @@ function pRow(p){
   return `<button class="person" data-a="who" data-id="${p.id}">${av(p)}<div class="inf"><div class="nm">${esc(p.name)} ${rkTag(p)}</div><div class="sub">${ROLE[p.role]}・仕事力${sk(p)}・${status(p)}</div>
   <div class="bars"><span>体力<div class="hp"><i class="${p.hp<30?'low':''}" style="width:${p.hp}%"></i></div></span><span>やる気<div class="hp m"><i class="${p.mood<30?'low':''}" style="width:${p.mood}%"></i></div></span></div></div><div class="rt">有給残<b>${p.pto}日</b></div></button>`;
 }
-
 function vDeals(){
   if(!S.deals.length)return `<h2>今日の案件</h2><div class="empty">今日の案件はすべて対応済みです。<br>明日また新しい話が来ます。</div>`;
   return `<h2>今日の案件<small>本日限り</small></h2>`+S.deals.map(d=>{
     const cap=S.staff.filter(s=>s.role===d.role).reduce((a,s)=>a+s.skill,0),need=cap?Math.ceil(d.work/cap):0;
-    const est=!cap?`<p class="est bad">${ROLE[d.role]}の社員がいません。ほかの社員だと力が4割に。</p>`:`<p class="est ${need>d.days?'bad':'mute'}">${ROLE[d.role]}の社員全員で約${need}日${need>d.days?'（納期に間に合わないかも）':''}</p>`;
+    const est=!cap?`<p class="est bad">${ROLE[d.role]}の社員がいません。ほかの職種の社員だと力が4割に。</p>`:`<p class="est ${need>d.days?'bad':'mute'}">${ROLE[d.role]}の社員全員で約${need}日${need>d.days?'（納期に間に合わないかも）':''}</p>`;
     return `<div class="card"><div class="ct"><span class="tag r-${d.role}">${ROLE[d.role]}</span><span>${esc(d.client)}</span></div><div class="cn">${esc(d.title)}</div>
     <div class="facts"><div>報酬<b>${d.reward}万</b></div><div>作業量<b>${d.work}</b></div><div>納期<b>${d.days}日</b></div></div>${est}
     <div class="row"><button class="b2" data-a="pass" data-id="${d.id}">見送る</button><button class="b2 r" data-a="sign" data-id="${d.id}">契約書を見る</button></div></div>`;
-  }).join('')+`<p class="small">納品したら請求書にハンコを押して発行し、3日後に入金されます。納期に遅れると違約金（報酬の3割）と評判ダウン。</p>`;
+  }).join('')+`<p class="small">納品すると取引先から★1〜5の評価がつきます。納期に余裕をもって納めるほど高評価。評価が高いと報酬の良い案件が来ます。</p>`;
 }
-
+function routeRow(d){
+  const box=(lab,seal,rej)=>`<div class="rb"><small>${lab}</small><div class="rs">${seal?`<i class="${rej?'rej':''}">${esc(seal)}</i>`:''}</div></div>`;
+  const app=d.ext?box('受付','総務'):box('申請者',d.who?(byId(d.who)||{ln:''}).ln:'総務');
+  return `<div class="route">${app}${(d.route||[]).map(m=>box(POS[m.pos],m.ln)).join('')}${box('社長','')}</div>`;
+}
 function vDocs(){
   const d=S.docs[0];
   if(!d)return `<h2>書類</h2><div class="empty">机の上はきれいです。<br>新しい書類は毎朝届きます。</div>`;
-  const kinds={ringi:'稟議書',leave:'有給休暇の申請',inv:'請求書の発行'};
-  let body,btn,hint;
-  if(d.kind==='inv'){
-    body=`<dl><dt>請求先</dt><dd>${esc(d.from)}</dd><dt>金額</dt><dd>${man(d.cost)}</dd></dl><p>${esc(d.d)}</p>`;
-    btn=`<button class="no" data-a="later"><span class="mini">後</span>あとで</button><button class="ok" data-a="appr"><span class="mini">発</span>押印して発行</button>`;
-    hint='請求書を出さないと、いつまでも入金されません。';
-  }else if(d.kind==='leave'){
-    const p=S.staff.find(x=>x.id===d.who);
-    body=`<dl><dt>申請者</dt><dd>${esc(d.from)}</dd><dt>有給残</dt><dd>${p?p.pto:0}日</dd></dl><p>${esc(d.d)}</p>`;
-    btn=`<button class="no" data-a="rej"><span class="mini">変</span>時季変更</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button>`;
-    hint='有給は社員の権利です。どうしても困るとき以外は「時季変更（別の日にしてもらう）」はやる気を大きく下げます。';
-  }else{
-    body=`<dl><dt>申請元</dt><dd>${esc(d.from)}</dd><dt>金額</dt><dd>${d.eff==='raise'?'日給 +1万円':man(d.cost)}</dd></dl><p>${esc(d.d)}</p>`;
-    btn=`<button class="no" data-a="rej"><span class="mini">却</span>却下</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button>`;
-    hint='怪しい点がないか、よく読んでからハンコを。';
-  }
+  const kinds={ringi:'稟議書・申請書',leave:'有給休暇取得届',inv:'請求書の発行',ot:'残業申請'};
+  const itbl=d.it?`<table class="itbl"><tr><th>費用内訳</th><th>数量</th><th>金額</th></tr>${d.it.map(x=>`<tr><td>${esc(x.n)}${x.q>1?`<br><span class="small">単価 ${yen(x.u)}</span>`:''}</td><td>${x.q}</td><td>${yen(x.q*x.u)}</td></tr>`).join('')}<tr class="tot"><td colspan="2">合計</td><td>${d.eff==='raise'?'月給 +2万円':yen(d.cost*10000)}</td></tr></table>`:'';
+  let body=`<dl><dt>${d.kind==='inv'?'請求先':'申請元'}</dt><dd>${esc(d.from)}</dd><dt>提出日</dt><dd>${dstr(d.day)}${d.resub?'（再提出）':''}</dd>${d.kind==='leave'?`<dt>取得日</dt><dd>${dstr(d.target)}</dd><dt>有給残</dt><dd>${(byId(d.who)||{pto:0}).pto}日</dd>`:''}</dl><p>${esc(d.d)}</p>${itbl}${d.note?`<p class="dnote">備考：${esc(d.note)}</p>`:''}`;
+  let btn,hint;
+  if(d.kind==='inv'){btn=`<button class="no" data-a="later"><span class="mini">後</span>あとで</button><button class="ok" data-a="appr"><span class="mini">発</span>押印して発行</button>`;hint='請求書を出さないと、いつまでも入金されません。'}
+  else if(d.kind==='leave'){btn=`<button class="ok" data-a="appr" style="grid-column:1/-1"><span class="mini">承</span>承認する</button>`;hint='有給休暇は社員の権利です。届が出たら承認しましょう。'}
+  else{btn=`<button class="no" data-a="rej"><span class="mini">戻</span>差し戻し</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button>`;hint=d.kind==='ot'?'差し戻すと残業できず、本人のやる気が下がります。納期が危ないときは承認を。':'費用内訳と備考を、よく確かめてからハンコを。'}
   return `<h2>${kinds[d.kind]}<small>机の上に${S.docs.length}件</small></h2>
-  <div class="paper" id="doc"><div class="no"><span>No.${d.id}</span><span>第${S.day}日</span></div><h3>${esc(d.t)}</h3>${body}
+  <div class="paper" id="doc"><div class="no"><span>No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
   <div class="sealbox"><div class="lab">社長<br>決裁印</div><div class="slot" id="slot">印</div></div></div>
   <div class="stampbtns">${btn}</div><p class="hint">${hint}</p>`;
 }
-
 function vHr(){
   const pay=S.staff.reduce((a,p)=>a+p.sal,0);
-  const posts=S.posts.map(p=>`<div class="person"><span class="tag r-${p.role}">${ROLE[p.role]}</span><div class="inf"><b>${SITES.find(x=>x.k===p.site).n}</b></div><div class="rt">掲載あと<b>${p.until-S.day+1}日</b></div></div>`).join('');
-  return `<h2>応募者<small>${S.newApps?`今朝 ${S.newApps}人 新着`:''}</small></h2>
-  ${S.apps.length?S.apps.map(c=>`<div class="card"><div class="person" style="border:0;padding-top:0">${av(c,0,0)}<div class="inf"><div class="nm">${esc(c.name)}（${c.age}歳）</div><div class="sub">${ROLE[c.role]}志望・${AGES[c.ag].n}・${esc(c.site)}から</div><div class="sub">自己申告の仕事力 ${c.ap}</div></div><div class="rt">希望日給<b>${c.sal}万</b>あと${c.until-S.day+1}日</div></div><button class="b2 ${c.met?'':'p'}" style="width:100%" data-a="iv" data-id="${c.id}" ${!c.met&&!S.energy?'disabled':''}>${c.met?'面接のつづき':'面接する（社長の元気を1使う）'}</button></div>`).join(''):'<div class="empty">応募者はいません。<br>求人を出すと、翌朝から応募が届きます。</div>'}
-  <h2>出している求人<small>${S.posts.length}件</small></h2>
-  <div class="card">${posts||'<div class="mute">いま出している求人はありません。</div>'}<button class="btn" style="margin-top:10px" data-a="post">求人を出す</button></div>
-  <h2>社員<small>${S.staff.length}／${CAP}人・日給合計 ${pay}万円</small></h2><div class="card">${S.staff.length?S.staff.map(p=>`<button class="person" data-a="who" data-id="${p.id}">${av(p)}<div class="inf"><div class="nm">${esc(p.name)} ${rkTag(p)}</div><div class="sub">${p.age}歳・${ROLE[p.role]}・${tr(p).n}${under(p)?'・<span class="minus">給料に不満</span>':''}</div></div><div class="rt">日給<b>${p.sal}万</b></div></button>`).join(''):'<div class="mute">まだ社員がいません。</div>'}</div>
-  <p class="small">応募者は3日たつと、ほかの会社に行ってしまいます。履歴書の仕事力は自己申告なので、面接で見極めましょう。社員が8人増えるごとに広いオフィスが必要になり、家賃が上がります（今は1日${rent()}万円）。</p>`;
-}
-function postSheet(role){
-  if(!role){openSheet(`<h3>求人を出す</h3><p class="small" style="margin:0 0 12px">どの職種で募集しますか？</p>${RK.map(k=>`<button class="choice" data-a="post" data-r="${k}"><span class="tag r-${k}">${ROLE[k]}</span>　${JOBS[k].slice(0,2).join('、')}など</button>`).join('')}<button class="btn sub" data-a="close">やめる</button>`);return}
-  openSheet(`<h3>${ROLE[role]}の求人を出す</h3><p class="small" style="margin:0 0 12px">どの求人サイトに載せますか？</p>${SITES.map(x=>`<button class="choice" data-a="postok" data-r="${role}" data-s="${x.k}" ${S.cash<x.cost?'disabled':''}>${x.n}　${x.cost?x.cost+'万円':'無料'}・${x.days}日間<small>${x.d}</small></button>`).join('')}<button class="btn sub" data-a="post">職種を選びなおす</button>`);
+  const card=(c,btn,info)=>`<div class="card"><div class="person" style="border:0;padding-top:0">${av(c,0,0)}<div class="inf"><div class="nm">${esc(c.name)}（${c.age}歳）</div><div class="sub">${ROLE[c.role]}志望・${esc(c.site||'')}</div><div class="sub">${info}</div></div><div class="rt">希望月給<b>${c.sal}万</b></div></div>${btn}</div>`;
+  const today=S.apps.filter(c=>c.st==='iv'&&c.ivT===S.t),docs=S.apps.filter(c=>c.st==='doc'),ivs=S.apps.filter(c=>c.st==='iv'&&c.ivT>S.t),fin=S.apps.filter(c=>c.st==='pay'||c.st==='stamp'),joins=S.apps.filter(c=>c.st==='join');
+  let h='';
+  if(today.length)h+=`<h2>今日の面接</h2>`+today.map(c=>card(c,`<button class="b2 ${c.met?'':'r'}" style="width:100%" data-a="iv" data-id="${c.id}" ${!c.met&&!S.energy?'disabled':''}>${c.met?'面接のつづき':'面接を始める（社長の元気を1使う）'}</button>`,`${c.ivTime}から面接`)).join('');
+  if(fin.length)h+=`<h2>内定の手続き中</h2>`+fin.map(c=>card(c,`<button class="b2 p" style="width:100%" data-a="iv" data-id="${c.id}">手続きのつづき</button>`,'面接済み')).join('');
+  h+=`<h2>書類選考<small>${docs.length}人</small></h2>`+(docs.length?docs.map(c=>card(c,`<button class="b2 p" style="width:100%" data-a="cv" data-id="${c.id}">履歴書を見る</button>`,`応募日から5日以内に連絡を（あと${c.until-S.t+1}日）`)).join(''):'<div class="empty">書類選考待ちの応募者はいません。</div>');
+  if(ivs.length)h+=`<h2>面接予定</h2><div class="card">${ivs.map(c=>`<button class="person" data-a="cv" data-id="${c.id}">${av(c,0,0)}<div class="inf"><div class="nm">${esc(c.name)}</div><div class="sub">${ROLE[c.role]}志望</div></div><div class="rt">${dstr(c.ivT)}<b>${c.ivTime}</b></div></button>`).join('')}</div>`;
+  if(joins.length)h+=`<h2>入社予定</h2><div class="card">${joins.map(c=>`<div class="person">${av(c,0,0)}<div class="inf"><div class="nm">${esc(c.name)}</div><div class="sub">${ROLE[c.role]}・月給${c.sal}万円</div></div><div class="rt">入社日<b>${dstr(c.joinT)}</b></div></div>`).join('')}</div>`;
+  const posts=S.posts.map(p=>`<div class="person"><span class="tag r-${p.role}">${ROLE[p.role]}</span><div class="inf"><b>${SITES.find(x=>x.k===p.site).n}</b></div><div class="rt">掲載終了<b>${dstr(p.until)}</b></div></div>`).join('');
+  h+=`<h2>出している求人<small>${S.posts.length}件</small></h2><div class="card">${posts||'<div class="mute">いま出している求人はありません。</div>'}<button class="btn" style="margin-top:10px" data-a="post">求人を出す</button></div>`;
+  h+=`<h2>社員<small>${S.staff.length}／${CAP}人・月給合計 ${pay}万円</small></h2><div class="card">${S.staff.length?S.staff.map(p=>`<button class="person" data-a="who" data-id="${p.id}">${av(p)}<div class="inf"><div class="nm">${esc(p.name)} ${rkTag(p)}</div><div class="sub">${p.age}歳・${ROLE[p.role]}・${tr(p).n}${under(p)?'・<span class="minus">給料に不満</span>':''}</div></div><div class="rt">月給<b>${p.sal}万</b></div></button>`).join(''):'<div class="mute">まだ社員がいません。</div>'}</div>
+  <p class="small">応募者には5日以内に書類選考の結果を連絡しましょう。社員が8人増えるごとに広いオフィスが必要になり、家賃が上がります（今は毎月${rent()}万円）。給料には社会保険料（会社負担15%）もかかります。</p>`;
+  return h;
 }
 function vBiz(){
-  const ni=NI(),sga=sum(SGA),op=(S.pl.sales||0)-sga,ord=op-sum(NOE);
-  const row=(l,v,c='')=>`<tr class="${c}"><td>${l}</td><td>${v<0?'△':''}${Math.abs(v).toLocaleString()}</td></tr>`;
+  const ni=NI(),sga=sum(SGA),op=r1((S.pl.sales||0)-sga),ord=r1(op-sum(NOE));
+  const row=(l,v,c='')=>`<tr class="${c}"><td>${l}</td><td>${v<0?'△':''}${r1(Math.abs(v)).toLocaleString()}</td></tr>`;
   const items=ks=>ks.filter(k=>S.pl[k]).map(k=>row(PLK[k],S.pl[k],'ind')).join('');
-  const ar=AR(),assets=S.cash+ar,re=ni;
-  const h=S.hist.slice(-29),mx=Math.max(1,...h.map(x=>Math.abs(x.cash)));
+  const ar=AR(),re=r1(S.retained+ni);
+  const h=S.hist.slice(-30),mx=Math.max(1,...h.map(x=>Math.abs(x.cash)));
   const rate=S.ptoG?Math.round(S.ptoT/S.ptoG*100):0;
-  return payNotice()+`<h2>経営の数字</h2><div class="kpi"><div>当期純利益<b class="${ni<0?'minus':''}">${ni.toLocaleString()}万</b></div><div>現金<b class="${S.cash<0?'minus':''}">${S.cash.toLocaleString()}万</b></div><div>借入金<b>${S.debt.toLocaleString()}万</b></div></div>
-  <h2>損益計算書<small>第1日〜第${S.day-1||1}日・単位：万円</small></h2>
+  const rv=S.reviews.slice(-6).reverse();
+  return payNotice()+`<h2>経営の数字<small>${yr(S.t)}年目</small></h2><div class="kpi"><div>今期の純利益<b class="${ni<0?'minus':''}">${ni.toLocaleString()}万</b></div><div>現金<b class="${S.cash<0?'minus':''}">${r1(S.cash).toLocaleString()}万</b></div><div>知名度<b>${S.rep}</b></div></div>
+  <h2>取引先からの評価<small>直近10件の平均 ${stars().toFixed(1)}</small></h2><div class="card">${rv.length?rv.map(x=>`<div class="person"><div class="inf"><b>${esc(x.c)}</b><div class="sub">${esc(x.j)}・${dstr(x.t)}</div></div><div class="rt"><b class="star">${starStr(x.s)}</b></div></div>`).join(''):'<div class="mute">まだ評価はありません。納品すると評価がつきます。</div>'}</div>
+  <h2>損益計算書<small>${yr(S.t)}年目 春1日〜・単位：万円</small></h2>
   <div class="card"><table class="tbl">${row('売上高',S.pl.sales||0,'top')}<tr><td colspan="2" class="small">販売費及び一般管理費</td></tr>${items(SGA)}${row('販管費 計',sga,'ind')}${row('営業利益',op,'sum')}${items(NOE)}${row('経常利益',ord,'sum')}${items(EXT)}${row('当期純利益',ni,'sum top')}</table></div>
   <h2>貸借対照表<small>現時点・単位：万円</small></h2>
-  <div class="card"><div class="bs"><div><h4>資産の部</h4><table class="tbl">${row('現金預金',S.cash)}${row('売掛金',ar)}${row('資産合計',assets,'sum')}</table></div>
-  <div><h4>負債・純資産の部</h4><table class="tbl">${row('未払給料',S.unpaid)}${row('借入金',S.debt)}${row('資本金',START)}${row('利益剰余金',re)}${row('合計',S.unpaid+S.debt+START+re,'sum')}</table></div></div>
-  <p class="small" style="margin:8px 0 0">売掛金＝納品したけれど、まだ入金されていないお金。未払給料＝働いてもらったけれど、給料日まで払っていないお金。</p></div>
-  <h2>現金の推移<small>日ごとの終業時</small></h2><div class="card">${h.length?`<div class="trend">${h.map(x=>`<i class="${x.cash<0?'neg':''}" style="height:${Math.round(Math.abs(x.cash)/mx*100)}%" title="第${x.day}日 ${x.cash}万"></i>`).join('')}</div>`:'<div class="mute">1日目が終わると表示されます。</div>'}</div>
-  <h2>入金予定</h2><div class="card">${S.recv.length?`<table class="tbl">${S.recv.map(r=>`<tr><td>${esc(r.client)}<br><span class="small">${r.due?`第${r.due}日に入金予定`:'請求書がまだ未発行'}</span></td><td>${r.amt}万</td></tr>`).join('')}</table>`:'<div class="mute">入金予定はありません。</div>'}</div>
-  <h2>銀行<small>借入枠 ${loanMax()}万円</small></h2><div class="card"><p style="margin:0 0 10px">借入金 <b>${man(S.debt)}</b>。利息は毎日、借入金の0.4%（端数切り上げ）。</p>
+  <div class="card"><div class="bs"><div><h4>資産の部</h4><table class="tbl">${row('現金預金',S.cash)}${row('売掛金',ar)}${row('資産合計',r1(S.cash+ar),'sum')}</table></div>
+  <div><h4>負債・純資産の部</h4><table class="tbl">${row('借入金',S.debt)}${row('資本金',START)}${row('利益剰余金',re)}${row('合計',r1(S.debt+START+re),'sum')}</table></div></div>
+  <p class="small" style="margin:8px 0 0">売掛金＝納品したけれど、まだ入金されていないお金。利益剰余金＝これまでの利益の積み重ね。</p></div>
+  <h2>現金の推移<small>直近30日の終業時</small></h2><div class="card">${h.length?`<div class="trend">${h.map(x=>`<i class="${x.cash<0?'neg':''}" style="height:${Math.round(Math.abs(x.cash)/mx*100)}%"></i>`).join('')}</div>`:'<div class="mute">1日目が終わると表示されます。</div>'}</div>
+  <h2>入金予定</h2><div class="card">${S.recv.length?`<table class="tbl">${S.recv.map(r=>`<tr><td>${esc(r.client)}<br><span class="small">${r.due?`${dstr(r.due)}に入金予定`:'請求書がまだ未発行'}</span></td><td>${r.amt}万</td></tr>`).join('')}</table>`:'<div class="mute">入金予定はありません。</div>'}</div>
+  <h2>銀行<small>借入枠 ${loanMax()}万円</small></h2><div class="card"><p style="margin:0 0 10px">借入金 <b>${man(S.debt)}</b>。利息は毎月1日に、借入金の1%。</p>
   <div class="row"><button class="b2 p" data-a="borrow" ${S.debt+50>loanMax()?'disabled':''}>50万円借りる</button><button class="b2" data-a="repay" ${S.debt<50||S.cash<50?'disabled':''}>50万円返す</button></div></div>
-  <h2>有給の状況</h2><div class="kpi"><div>取得率<b>${rate}%</b></div><div>取得日数<b>${S.ptoT}日</b></div><div>付与日数<b>${S.ptoG}日</b></div></div>`;
+  <h2>有給の状況<small>今年度</small></h2><div class="kpi"><div>取得率<b>${rate}%</b></div><div>取得日数<b>${S.ptoT}日</b></div><div>付与日数<b>${S.ptoG}日</b></div></div>
+  ${S.years.length?`<h2>これまでの決算</h2><div class="card"><table class="tbl">${S.years.map(y=>`<tr><td>${y.y}年目（${esc(y.title)}）</td><td>${y.ni.toLocaleString()}万</td></tr>`).join('')}</table></div>`:''}`;
+}
+function events(t){
+  const E=[];
+  S.apps.forEach(c=>{if(c.st==='iv'&&c.ivT===t)E.push([c.ivTime,`面接：${c.name}さん`,'iv']);if(c.st==='join'&&c.joinT===t)E.push(['','入社：'+c.name+'さん','join'])});
+  S.projs.forEach(p=>{if(p.due===t)E.push(['','納期：'+p.title,'due'])});
+  S.recv.forEach(r=>{if(r.due===t)E.push(['','入金予定：'+r.client+`（${r.amt}万円）`,'money'])});
+  S.staff.forEach(p=>{if(p.offDays.includes(t))E.push(['','有給：'+p.name+'さん','off'])});
+  S.posts.forEach(p=>{if(p.until===t)E.push(['',`求人掲載終了：${ROLE[p.role]}（${SITES.find(x=>x.k===p.site).n}）`,'post'])});
+  if(dd(t)===1)E.push(['','家賃・利息の支払い','money']);
+  if(dd(t)===PAYDAY)E.push(['','給料日','pay']);
+  if(se(t)===3&&dd(t)===30)E.push(['','決算日','kessan']);
+  return E.sort((a,b)=>(a[0]||'99').localeCompare(b[0]||'99'));
+}
+function vCal(){
+  const base=(yr(S.t)-1)*120+(se(S.t)+S.calOff)*30,sea=se(S.t)+S.calOff;
+  const sel=base+S.calSel;
+  const cells=Array.from({length:30},(_,i)=>{const t=base+i+1,E=events(t),dots=[...new Set(E.map(e=>e[2]))].slice(0,4).map(k=>`<i class="ev-${k}"></i>`).join('');
+    return `<button class="day ${t===S.t?'today':''} ${t<S.t?'past':''} ${i+1===S.calSel?'sel':''}" data-a="calday" data-n="${i+1}"><span>${i+1}</span><span class="dots">${dots}</span></button>`}).join('');
+  const E=events(sel);
+  return `<div class="calhead"><button class="b2" data-a="calmv" data-n="-1" ${sea<=0?'disabled':''}>‹</button><b>${yr(S.t)}年目 ${SEA[sea]}</b><button class="b2" data-a="calmv" data-n="1" ${sea>=3?'disabled':''}>›</button></div>
+  <div class="calgrid">${cells}</div>
+  <div class="legend"><span><i class="ev-iv"></i>面接</span><span><i class="ev-due"></i>納期</span><span><i class="ev-money"></i>お金</span><span><i class="ev-pay"></i>給料日</span><span><i class="ev-off"></i>有給</span><span><i class="ev-join"></i>入社</span></div>
+  <h2>${SEA[sea]} ${S.calSel}日の予定${sel===S.t?'<small>今日</small>':''}</h2><div class="card">${E.length?E.map(e=>`<div class="person"><span class="evt">${e[0]||'終日'}</span><div class="inf"><i class="ev-${e[2]} dot"></i> ${esc(e[1])}</div></div>`).join(''):'<div class="mute">予定はありません。</div>'}</div>`;
 }
 
+/* ===== シート ===== */
 function openSheet(h){$('#shin').innerHTML=h;$('#sheet').hidden=false;$('#shin').scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true}
 const locked=()=>S&&(S.stage||S.trouble);
-
 function assignSheet(id){
   const pj=S.projs.find(p=>p.id===id);if(!pj)return closeSheet();
   openSheet(`<h3>担当を決める</h3><p class="small" style="margin:0 0 12px">${esc(pj.title)}（${ROLE[pj.role]}）</p>`+
    (S.staff.length?S.staff.map(p=>{const on=p.task===id,o=S.projs.find(x=>x.id===p.task&&x.id!==id),ng=!canWork(p);
-    return `<button class="pick ${on?'on':''}" data-a="tog" data-id="${p.id}" data-p="${id}" ${ng?'disabled':''}>${av(p)}<span><b>${esc(p.name)}</b><br><span class="small">${ROLE[p.role]}・仕事力${sk(p)}・体力${p.hp}・${ng?status(p):'1日 +'+out(p,pj)}${o?'・'+esc(o.title)+'を担当中':''}</span></span><span class="ck">${on?'✓':''}</span></button>`}).join(''):'<p class="mute">社員がいません。</p>')+
+    return `<button class="pick ${on?'on':''}" data-a="tog" data-id="${p.id}" data-p="${id}" ${ng?'disabled':''}>${av(p)}<span><b>${esc(p.name)}</b> ${p.pos?POS[p.pos]:''}<br><span class="small">${ROLE[p.role]}・仕事力${sk(p)}・体力${p.hp}・${ng?status(p):'1日 +'+out(p,pj)}${o?'・'+esc(o.title)+'を担当中':''}</span></span><span class="ck">${on?'✓':''}</span></button>`}).join(''):'<p class="mute">社員がいません。</p>')+
    `<button class="btn" style="margin-top:8px" data-a="close">決定</button>`);
 }
 function whoSheet(id){
-  const p=S.staff.find(x=>x.id===id);if(!p)return closeSheet();const t=tr(p);
-  openSheet(`<div class="person" style="border:0">${av(p,1)}<div class="inf"><h3>${esc(p.name)} ${rkTag(p)}</h3><div class="sub">${p.age}歳（${AGES[p.ag].n}）・${ROLE[p.role]}・勤続${p.days}日</div></div></div>
-  <div class="facts"><div>仕事力<b>${sk(p)}</b></div><div>成長力<b style="font-size:13px;color:var(--gold)">${stars(p.growth)}</b></div><div>日給<b>${p.sal}万</b></div></div>
+  const p=byId(id);if(!p)return closeSheet();const t=tr(p),od=p.offDays.filter(x=>x>=S.t);
+  openSheet(`<div class="person" style="border:0">${av(p,1)}<div class="inf"><h3>${esc(p.name)}</h3><div class="small">${esc(p.kana)}</div><div class="sub">${rkTag(p)} ${p.age}歳（${AGES[p.ag].n}）・${ROLE[p.role]}・勤続${p.days}日</div></div></div>
+  <div class="facts"><div>仕事力<b>${sk(p)}</b></div><div>成長力<b style="font-size:13px;color:var(--gold)">${grow(p.growth)}</b></div><div>月給<b>${p.sal}万</b></div></div>
   <div class="facts"><div>体力<b>${p.hp}</b></div><div>やる気<b>${p.mood}</b></div><div>有給残<b>${p.pto}日</b></div></div>
-  <p style="margin:4px 0"><b>性格：${t.n}</b>　<span class="mute">${t.d}</span></p>${under(p)?`<p class="minus" style="margin:0;font-size:14px;font-weight:700">実力に見合う日給は${fair(p)}万円。給料に不満がたまっています。</p>`:''}<p class="small" style="margin:0 0 14px">いま：${status(p)}${p.offNext?'・明日は有給':''}</p>
-  <div class="row"><button class="b2 p" data-a="pto" data-id="${p.id}" ${p.pto<1||p.offNext?'disabled':''}>明日を有給に</button><button class="b2" data-a="raise" data-id="${p.id}">昇給する（+1万）</button></div>
+  <p style="margin:4px 0"><b>性格：${t.n}</b>　<span class="mute">${t.d}</span></p>${under(p)?`<p class="minus" style="margin:0;font-size:14px;font-weight:700">実力に見合う月給は${fair(p)}万円。給料に不満がたまっています。</p>`:''}<p class="small" style="margin:0 0 14px">いま：${status(p)}${od.length?`・有給予定 ${od.map(dstr).join('、')}`:''}</p>
+  <div class="row"><button class="b2 p" data-a="raise" data-id="${p.id}">昇給する（月給+2万）</button></div>
   <div class="row" style="margin-top:8px"><button class="b2" data-a="kan" data-id="${p.id}">退職をすすめる</button><button class="b2" style="color:var(--red)" data-a="fire" data-id="${p.id}">解雇する</button></div>
   <button class="btn sub" style="margin-top:10px" data-a="close">閉じる</button>`);
 }
+function cvHtml(c){
+  const v=c.cv,rows=a=>a.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+  return `<div class="cvp"><div class="cvh"><b>履 歴 書</b><span>${dstr(S.t)}現在</span></div>
+  <div class="cvtop"><table class="cvt"><tr><th>ふりがな</th><td>${esc(c.kana)}</td></tr><tr><th>氏名</th><td class="cvname">${esc(c.name)}</td></tr><tr><th>年齢</th><td>満 ${c.age} 歳</td></tr><tr><th>現住所</th><td>${esc(v.addr)}</td></tr></table><div class="cvph">${face(c,false)}</div></div>
+  <table class="cvt cvl"><tr><th>年 月</th><th>学歴・職歴</th></tr><tr><td></td><td class="c">学　歴</td></tr>${rows(v.edu)}<tr><td></td><td class="c">職　歴</td></tr>${v.job.length?rows(v.job):'<tr><td></td><td>なし</td></tr>'}<tr><td></td><td class="r">以上</td></tr></table>
+  <table class="cvt"><tr><th>免許・資格</th><td>${v.qual.length?v.qual.map(esc).join('<br>'):'特になし'}</td></tr><tr><th>自己PR</th><td>${esc(v.pr)}</td></tr><tr><th>志望動機</th><td>${esc(v.why)}</td></tr><tr><th>趣味・特技</th><td>${esc(v.hobby)}</td></tr><tr><th>本人希望</th><td>職種：${ROLE[c.role]}　希望月給：${c.sal}万円</td></tr><tr><th>通勤時間</th><td>約${v.commute}分　扶養家族：${v.fam}人</td></tr></table></div>`;
+}
+function cvSheet(id){
+  const c=S.apps.find(x=>x.id===id);if(!c)return closeSheet();
+  const btns=c.st==='doc'?`<div class="row" style="margin-top:12px"><button class="b2" data-a="ng" data-id="${c.id}">不採用の連絡をする</button><button class="b2 p" data-a="pass1" data-id="${c.id}">書類選考 通過</button></div>`:`<p class="small" style="text-align:center">面接日：${dstr(c.ivT)} ${c.ivTime}</p>`;
+  openSheet(cvHtml(c)+btns+`<button class="btn sub" style="margin-top:10px" data-a="close">閉じる</button>`);
+}
+function schedSheet(id){
+  const c=S.apps.find(x=>x.id===id);if(!c)return closeSheet();
+  const days=[1,2,3,4,5].map(i=>S.t+i),times=['10:00','13:00','15:00','17:00'];
+  tmp.d=tmp.d&&days.includes(tmp.d)?tmp.d:days[0];
+  const busyT=t=>S.apps.filter(a=>a.st==='iv'&&a.ivT===tmp.d).map(a=>a.ivTime).includes(t);
+  if(!tmp.tm||busyT(tmp.tm))tmp.tm=times.find(t=>!busyT(t));
+  openSheet(`<h3>面接の日時を決める</h3><p class="small" style="margin:0 0 10px">${esc(c.name)}さんに、書類選考通過と面接日時を連絡します。</p>
+  <div class="chips">${days.map(t=>`<button class="chip ${t===tmp.d?'on':''}" data-a="sd" data-id="${id}" data-n="${t}">${dstr(t)}<small>${events(t).filter(e=>e[2]==='iv').length?'面接あり':''}</small></button>`).join('')}</div>
+  <div class="chips">${times.map(t=>`<button class="chip ${t===tmp.tm?'on':''}" data-a="stm" data-id="${id}" data-s="${t}" ${busyT(t)?'disabled':''}>${t}</button>`).join('')}</div>
+  <button class="btn" data-a="sok" data-id="${id}" ${tmp.tm?'':'disabled'}>${dstr(tmp.d)} ${tmp.tm||''} で連絡する</button><button class="btn sub" style="margin-top:8px" data-a="cv" data-id="${id}">履歴書にもどる</button>`);
+}
 function ivSheet(id){
   const c=S.apps.find(x=>x.id===id);if(!c)return closeSheet();
-  const asked=Object.keys(c.ans),left=2-asked.length;
-  let h=`<div class="person" style="border:0;padding-top:0">${av(c,1,0)}<div class="inf"><h3>${esc(c.name)}さん（${c.age}歳）</h3><div class="sub">${ROLE[c.role]}志望・${AGES[c.ag].n}・自己申告の仕事力 ${c.ap}・希望日給${c.sal}万円</div></div></div>`;
-  h+=asked.map(k=>`<div class="qa"><div class="q">社長「${QS.find(q=>q[0]===k)[1]}」</div><div class="a">${esc(c.ans[k])}</div></div>`).join('');
-  if(c.step==='q'){
-    if(left>0)h+=`<p class="small" style="margin:12px 0 6px">質問できるのはあと${left}つ</p>`+QS.filter(q=>!c.ans[q[0]]).map(q=>`<button class="qbtn" data-a="ask" data-id="${c.id}" data-q="${q[0]}">${q[1]}</button>`).join('');
-    h+=`<div class="row" style="margin-top:12px"><button class="b2" data-a="ng" data-id="${c.id}">不採用</button><button class="b2 r" data-a="offer" data-id="${c.id}">採用したい</button></div>`;
-  }else if(c.step==='pay'){
-    h+=`<h3 style="margin-top:14px">条件を伝える</h3><p class="small" style="margin:0 0 10px">優秀な人ほど、ほかの会社からも声がかかっていて、内定を断られやすくなります。</p>
-    <button class="choice" data-a="hire" data-id="${c.id}" data-n="0">希望どおり 日給${c.sal}万円で内定を出す<small>受けてくれる可能性が高い</small></button>
-    <button class="choice" data-a="hire" data-id="${c.id}" data-n="1">日給${Math.max(1,c.sal-1)}万円で交渉する<small>断られやすくなる。入社してもやる気は低め</small></button>`;
+  const asked=Object.keys(c.ans),lf=2-asked.length,qt=k=>k==='quit'&&c.ag===0?'学生時代に力を入れたことは？':QS.find(q=>q[0]===k)[1];
+  let h=`<div class="person" style="border:0;padding-top:0">${av(c,1,0)}<div class="inf"><h3>${esc(c.name)}さん（${c.age}歳）</h3><div class="sub">${ROLE[c.role]}志望・${AGES[c.ag].n}・希望月給${c.sal}万円</div></div></div>`;
+  h+=asked.map(k=>`<div class="qa"><div class="q">社長「${qt(k)}」</div><div class="a">${esc(c.ans[k])}</div></div>`).join('');
+  if(c.st==='iv'){
+    if(lf>0)h+=`<p class="small" style="margin:12px 0 6px">質問できるのはあと${lf}つ</p>`+QS.filter(q=>!c.ans[q[0]]).map(q=>`<button class="qbtn" data-a="ask" data-id="${c.id}" data-q="${q[0]}">${qt(q[0])}</button>`).join('');
+    h+=`<button class="b2" style="width:100%;margin-top:8px" data-a="cvview" data-id="${c.id}">履歴書を見なおす</button><div class="row" style="margin-top:8px"><button class="b2" data-a="ng" data-id="${c.id}">不採用の連絡をする</button><button class="b2 r" data-a="offer" data-id="${c.id}">採用したい</button></div>`;
+  }else if(c.st==='pay'){
+    h+=`<h3 style="margin-top:14px">内定の条件を伝える</h3><p class="small" style="margin:0 0 10px">優秀な人ほど、ほかの会社からも声がかかっていて、内定を断られやすくなります。</p>
+    <button class="choice" data-a="hire" data-id="${c.id}" data-n="0">希望どおり 月給${c.sal}万円で内定を出す<small>受けてくれる可能性が高い</small></button>
+    <button class="choice" data-a="hire" data-id="${c.id}" data-n="1">月給${c.sal-2}万円で交渉する<small>断られやすくなる。入社してもやる気は低め</small></button>`;
   }else{
-    h+=`<div class="paper"><h3>採用通知書</h3><p>${esc(c.name)} 殿<br>貴殿を${ROLE[c.role]}職として採用することに決定しました。日給${c.sal}万円。</p><div class="sealbox"><div class="lab">${esc(S.name)}<br>代表取締役</div><div class="slot" id="hslot">印</div></div></div>
+    h+=`<div class="paper"><h3>採用通知書</h3><p>${esc(c.name)} 殿<br>貴殿を${ROLE[c.role]}職として採用することに決定しました。<br>入社日：${dstr(S.t+3)}　月給：${c.sal}万円</p><div class="sealbox"><div class="lab">${esc(S.name)}<br>代表取締役</div><div class="slot" id="hslot">印</div></div></div>
     <button class="btn" data-a="hstamp" data-id="${c.id}">ハンコを押す</button>`;
   }
-  openSheet(h+(c.step==='q'?`<button class="btn sub" style="margin-top:10px" data-a="close">いったん閉じる</button>`:''));
+  openSheet(h+(c.st==='iv'?`<button class="btn sub" style="margin-top:10px" data-a="close">いったん閉じる</button>`:''));
 }
-function answer(c,k){
-  const t=TR[c.trait];
-  if(k==='career')return CAREER[c.ap<12?0:c.ap<20?1:c.ap<30?2:c.ap<45?3:4];
-  if(k==='strength')return t.s;
-  if(k==='holiday')return t.h;
-  if(k==='future')return c.trait==='yashin'?'5年後には、社長の椅子に座っていたいです。':FUTURE[c.growth-1];
-  return pick(WHY);
-}
-
+function answer(c,k){const t=TR[c.trait];if(k==='strength')return t.s;if(k==='future')return c.trait==='yashin'?'5年後には、社長の椅子に座っていたいです。':FUTURE[c.growth-1];if(k==='quit')return c.ag===0?`${t.h}に打ち込みました。`:t.q;if(k==='stress')return c.ag===3&&!['tairyoku','teiji','yukyu'].includes(c.trait)?'若いころほど無理はききませんが、経験でカバーします。':t.x}
 function contract(id){
   const d=S.deals.find(x=>x.id===id);if(!d)return;
-  openSheet(`<div class="paper" style="margin-top:0"><div class="no"><span>契約番号 ${d.id}</span><span>第${S.day}日</span></div><h3>業務委託契約書</h3>
+  openSheet(`<div class="paper" style="margin-top:0"><div class="no"><span>契約番号 ${d.id}</span><span>${dstr(S.t)}</span></div><h3>業務委託契約書</h3>
   <p>${esc(d.client)}（以下「甲」）と${esc(S.name)}（以下「乙」）は、次のとおり契約する。</p>
-  <dl><dt>業務</dt><dd>${esc(d.title)}</dd><dt>報酬</dt><dd>${man(d.reward)}</dd><dt>納期</dt><dd>本日より${d.days}日以内</dd><dt>支払</dt><dd>請求書発行から3日後</dd><dt>違約金</dt><dd>納期遅れの場合 ${man(Math.ceil(d.reward*.3))}</dd></dl>
+  <dl><dt>業務</dt><dd>${esc(d.title)}</dd><dt>報酬</dt><dd>${man(d.reward)}（税別）</dd><dt>納期</dt><dd>${dstr(S.t+d.days-1)}まで</dd><dt>支払</dt><dd>請求書発行から3日後</dd><dt>違約金</dt><dd>納期遅れの場合 ${man(Math.ceil(d.reward*.3))}</dd></dl>
   <div class="sealbox"><div class="lab">乙　${esc(S.name)}<br>代表取締役</div><div class="slot" id="cslot">印</div></div></div>
   <div class="row"><button class="b2" data-a="close">やめておく</button><button class="b2 r" style="min-height:54px;font-size:17px" data-a="press" data-id="${d.id}">ハンコを押す</button></div>`);
 }
-
 function troubleSheet(){
   const T=S.trouble,def=TRB[T.id];
-  openSheet(`<div class="trb">トラブル発生</div><h3>${def.t}</h3><p>${esc(def.d(T.p))}</p>`+
-   def.ch.map((c,i)=>{const sub=typeof c[1]==='function'?c[1]():c[1];return `<button class="choice" data-a="tch" data-n="${i}">${c[0]}${sub?`<small>${esc(sub)}</small>`:''}</button>`}).join(''));
+  openSheet(`<div class="trb">トラブル発生</div><h3>${def.t}</h3><p>${esc(def.d(T.p))}</p>`+def.ch.map((c,i)=>{const sub=typeof c[1]==='function'?c[1]():c[1];return `<button class="choice" data-a="tch" data-n="${i}">${c[0]}${sub?`<small>${esc(sub)}</small>`:''}</button>`}).join(''));
+}
+function rejSheet(){
+  const d=S.docs[0];if(!d)return;
+  const ask=d.kind==='ringi';
+  openSheet(`<h3>「${esc(d.t)}」をどうしますか？</h3>
+  <button class="choice" data-a="back">差し戻す<small>${d.ext?'受け取らずに返送する':'申請者に返して、出しなおしてもらう'}</small></button>
+  ${ask?`<button class="choice" data-a="grill" ${S.energy?'':'disabled'}>${d.ext?'相手に問い合わせる':'申請者を呼んで問い詰める'}<small>社長の元気を1使う。事情がはっきりする</small></button>`:''}
+  <button class="btn sub" data-a="close">やめる</button>`);
 }
 
-function resolveDoc(ok){
-  const d=S.docs[0];if(!d||busy)return;busy=true;buzz();
-  $('#slot').outerHTML=ok?`<div class="seal">${d.kind==='inv'?'発行':'承認'}</div>`:`<div class="seal rej">${d.kind==='leave'?'変更':'却下'}</div>`;
+/* ===== 書類の処理 ===== */
+function stampDoc(ok,after){
+  busy=true;buzz();const sl=$('#slot');if(sl)sl.outerHTML=ok?`<div class="seal">${S.docs[0].kind==='inv'?'発行':'承認'}</div>`:'<div class="seal rej">差戻</div>';
   setTimeout(()=>{const el=$('#doc');if(el)el.classList.add('gone')},550);
-  setTimeout(()=>{
-    S.docs.shift();const w=S.staff.find(p=>p.id===d.who);let m;
-    if(d.kind==='inv'){const r=S.recv.find(x=>x.id===d.ref);if(r)r.due=S.day+3;m=`請求書を発行しました。第${S.day+3}日に入金予定`}
-    else if(d.kind==='leave'){
-      if(!w)m='申請者はもういません';
-      else if(ok){if(w.pto>0){w.pto--;S.ptoT++;w.offNext=true;w.mood=cl(w.mood+10,0,100)}m=`${w.name}さんは明日お休みです（やる気+10）`}
-      else{w.mood=cl(w.mood-25,0,100);m=`${w.name}さんのやる気が大きく下がりました（-25）`}
-    }else if(ok){
-      if(d.bad){spend('fraud',d.cost);S.rep=Math.max(0,S.rep-3);m=`だまされた…${d.cost}万円を失いました（評判-3）`}
-      else{
-        spend(d.k,d.cost);const e=d.eff;
-        if(e==='hp20'){S.staff.forEach(p=>p.hp=Math.min(100,p.hp+20));m='社員の体力が+20回復しました'}
-        else if(e==='mood8'){S.staff.forEach(p=>p.mood=Math.min(100,p.mood+8));m='社員のやる気が+8上がりました'}
-        else if(e==='lv'&&w){w.skill+=4;m=`${w.name}さんの仕事力が${sk(w)}に上がりました`}
-        else if(e==='rep4'){S.rep+=4;m='評判が4上がりました'}
-        else if(e==='raise'&&w){w.sal++;w.mood=100;m=`${w.name}さん、やる気満々！`}
-        else m='承認しました';
-      }
-    }else{
-      if(d.bad){S.rep+=1;m='見事！怪しい書類を見抜きました（評判+1）'}
-      else if(d.sad&&w){w.mood=cl(w.mood-20,0,100);m=`${w.name}さんががっかりしています（やる気-20）`}
-      else m='却下しました';
-    }
-    busy=false;save();render();toast(m);
-  },900);
+  setTimeout(()=>{const m=after();busy=false;save();render();if(m)toast(m)},900);
+}
+function approve(){
+  const d=S.docs[0];if(!d||busy)return;
+  stampDoc(true,()=>{
+    S.docs.shift();const w=byId(d.who);
+    if(d.kind==='inv'){const r=S.recv.find(x=>x.id===d.ref);if(r)r.due=S.t+3;return `請求書を発行しました。${dstr(S.t+3)}に入金予定`}
+    if(d.kind==='leave'){if(!w)return '申請者はもういません';if(w.pto>0){w.pto--;S.ptoT++}w.offDays.push(d.target);w.mood=cl(w.mood+8,0,100);return `${w.name}さんは${dstr(d.target)}にお休みです`}
+    if(d.kind==='ot'){if(!w)return '';spend('ot',d.cost);w.ot=S.t;w.mood=cl(w.mood+3,0,100);return `${w.name}さんが今日3時間残業します（仕事が4割増し）`}
+    if(d.bad){spend('fraud',d.cost);S.rep=Math.max(0,S.rep-3);return `だまされた…${man(d.cost)}を失いました`}
+    spend(d.k,d.cost);
+    if(d.eff==='hp20'){S.staff.forEach(p=>p.hp=Math.min(100,p.hp+20));return '社員の体力が+20回復しました'}
+    if(d.eff==='mood8'){S.staff.forEach(p=>p.mood=Math.min(100,p.mood+8));return '社員のやる気が+8上がりました'}
+    if(d.eff==='skill'&&w){w.skill+=4;return `${w.name}さんの仕事力が${sk(w)}に上がりました`}
+    if(d.eff==='rep4'){S.rep+=4;return '知名度が4上がりました'}
+    if(d.eff==='raise'&&w){w.sal+=2;w.mood=100;return `${w.name}さん、やる気満々！`}
+    return '承認しました';
+  });
+}
+function sendBack(){
+  const d=S.docs[0];if(!d||busy)return;closeSheet();
+  stampDoc(false,()=>{
+    S.docs.shift();const w=byId(d.who);
+    if(d.kind==='ot'){if(w)w.mood=cl(w.mood-12,0,100);return w?`${w.name}さんは残業できず、不満そうです（やる気-12）`:''}
+    if(d.bad)return d.ext?'受け取らずに返送しました。その後、連絡はありません':`差し戻しました。${w?w.name+'さんから':''}再提出はありませんでした`;
+    if(w){w.mood=cl(w.mood-(d.sad?15:10),0,100);S.later.push({t:S.t+2,doc:Object.assign({},d,{day:S.t+2})});return `差し戻しました。${w.name}さんのやる気が下がりました。2日後に再提出されます`}
+    S.later.push({t:S.t+2,doc:Object.assign({},d,{day:S.t+2})});return '差し戻しました。2日後に再提出されます';
+  });
+}
+function grill(){
+  const d=S.docs[0];if(!d||S.energy<1)return;S.energy--;closeSheet();const w=byId(d.who);
+  if(d.bad){
+    S.docs.shift();S.rep+=1;
+    if(d.ext){save();render();openSheet(`<h3>問い合わせた結果</h3><p>書かれている連絡先に確認しようとしましたが、つながりませんでした。詐欺の可能性が高いようです。</p><p class="plus"><b>支払いを止めました（知名度+1）</b></p><button class="btn" data-a="close">閉じる</button>`);return}
+    if(w)w.mood=cl(w.mood-5,0,100);save();render();
+    openSheet(`<div class="person" style="border:0">${w?av(w,1):''}<div class="inf"><h3>${esc(d.from)}さんを呼び出した</h3></div></div><div class="qa"><div class="q">社長「この${esc(d.t)}、くわしく説明してもらえますか？」</div><div class="a">${esc(pick(['…すみません、実は私的な飲み会の代金でした。','…申し訳ありません。少し多めに書いてしまいました。','…言い訳のしようもありません。取り下げます。']))}</div></div><p class="plus"><b>申請は取り下げられました</b></p><button class="btn" data-a="close">閉じる</button>`);
+    return;
+  }
+  if(w)w.mood=cl(w.mood-8,0,100);save();render();
+  openSheet(`<div class="person" style="border:0">${w?av(w,1):''}<div class="inf"><h3>${esc(d.from)}さんに確認した</h3></div></div><div class="qa"><div class="q">社長「この${esc(d.t)}、くわしく説明してもらえますか？」</div><div class="a">${esc(pick(['はい、内訳のとおりです。必要なものです。','見積もりも3社比較しています。問題ありません。','領収書もそろっています。何か気になる点がありましたか？']))}</div></div><p class="mute">問題はありませんでした。疑われて、少し傷ついたようです（やる気-8）。書類はそのまま机にあります。</p><button class="btn" data-a="close">閉じる</button>`);
 }
 
+/* ===== 1日の終わり ===== */
 function endDay(){
   const L=[];
   const mm=S.staff.filter(p=>p.trait==='moodmk'&&!p.off).length;
@@ -654,123 +834,157 @@ function endDay(){
     const t=tr(p),pj=S.projs.find(x=>x.id===p.task);
     if(p.off){p.hp=Math.min(100,p.hp+50);p.mood=cl(p.mood+8,0,100)}
     else if(pj&&pj.done<pj.work&&!p.busy){
-      pj.done+=out(p,pj);p.hp=Math.max(0,p.hp-Math.round(18*(t.drain||1)*AGES[p.ag].dr));p.mood-=2;
-      if(p.trait==='occho'&&Math.random()<.15){pj.done=Math.max(0,pj.done-15);L.push({t:`${p.name}さんがミス…（進み具合-15）`})}
-      const b4=Math.floor(p.skill/10);p.skill+=p.growth*.35;if(Math.floor(p.skill/10)>b4)L.push({t:`${p.name}さんの仕事力が${sk(p)}に成長`});
+      pj.done+=out(p,pj);p.hp=Math.max(0,p.hp-Math.round(18*(t.drain||1)*AGES[p.ag].dr)-(p.ot===S.t?10:0));p.mood-=2;
+      if(p.trait==='occho'&&Math.random()<.15){pj.done=Math.max(0,pj.done-15);pj.miss=(pj.miss||0)+1;L.push({t:`${p.name}さんがミス…（進み具合-15）`})}
+      const b4=Math.floor(p.skill/10);p.skill+=p.growth*.07;if(Math.floor(p.skill/10)>b4)L.push({t:`${p.name}さんの仕事力が${sk(p)}に成長`});
     }else{if(pj&&pj.done>=pj.work)p.task=null;p.hp=Math.min(100,p.hp+30);p.mood+=3}
     if(p.hp<20)p.mood-=5;
     if(under(p))p.mood-=2;
-    p.days++;
     p.mood=cl(p.mood+mm*(p.trait==='moodmk'?0:2),0,100);
+    p.days++;p.mDays++;
   });
   S.projs=S.projs.filter(pj=>{
     const free=()=>S.staff.forEach(p=>{if(p.task===pj.id)p.task=null});
     if(pj.done>=pj.work){
-      book('sales',pj.reward);S.rep+=2+Math.floor(pj.reward/25);S.done++;free();
+      book('sales',pj.reward);S.done++;free();
+      const mg=pj.due-S.t,s=cl(3+(mg>=2?1:0)+(mg>=5?1:0)-((pj.miss||0)>=2?1:0),1,5);
+      S.reviews.push({c:pj.client,j:pj.title,s,t:S.t});S.rep=Math.max(0,S.rep+s-2);
       const rid=S.nid++;S.recv.push({id:rid,client:pj.client,amt:pj.reward,due:null});
-      S.docs.unshift({id:S.nid++,kind:'inv',t:'請求書',d:`「${pj.title}」の納品にともなう請求。発行から3日後に入金されます。`,cost:pj.reward,from:pj.client,ref:rid});
-      L.push({t:`納品：${pj.title}（売上に計上・請求書待ち）`});return false}
-    pj.days--;
-    if(pj.days<=0){const pen=Math.ceil(pj.reward*.3);spend('penalty',pen);S.rep=Math.max(0,S.rep-5);S.fail++;free();L.push({t:`納期遅れ：${pj.title}（違約金・評判-5）`,v:-pen});return false}
+      S.docs.unshift({id:S.nid++,kind:'inv',t:'請求書',d:`「${pj.title}」の納品にともなう請求です。発行から3日後に入金されます。`,it:items([[pj.title,1,pj.reward*10000]]),cost:pj.reward,from:pj.client,ref:rid,ext:1,day:S.t,route:[]});
+      L.push({t:`納品：${pj.title}　評価 ${starStr(s)}`});return false}
+    if(S.t>=pj.due){const pen=Math.ceil(pj.reward*.3);spend('penalty',pen);S.rep=Math.max(0,S.rep-5);S.fail++;free();S.reviews.push({c:pj.client,j:pj.title,s:1,t:S.t});L.push({t:`納期遅れ：${pj.title}（違約金・評価 ★1）`,v:-pen});return false}
     L.push({t:`${pj.title}　${pj.done}／${pj.work}`});return true;
   });
-  S.recv=S.recv.filter(r=>{if(r.due&&r.due<=S.day){S.cash+=r.amt;L.push({t:`入金：${r.client}`,v:r.amt});return false}return true});
-  const pay=S.staff.reduce((a,p)=>a+p.sal,0);
-  if(pay){S.unpaid+=pay;book('salary',pay);L.push({t:`今日の給料 ${pay}万円（給料日に支払い）`})}
-  const rn=rent();spend('rent',rn);L.push({t:'家賃・光熱費',v:-rn});
-  if(S.debt){const it=Math.ceil(S.debt*.004);spend('interest',it);L.push({t:'借入金の利息',v:-it})}
-  if(S.day===PAYDAY&&S.unpaid){S.cash-=S.unpaid;L.push({t:'給料日！全員に給料を支払い',v:-S.unpaid});S.unpaid=0;S.staff.forEach(p=>p.mood=cl(p.mood+10,0,100))}
-  if(Math.random()<.2){
-    const EV=[()=>{S.rep+=3;return '取引先から感謝状が届きました（評判+3）'},
+  S.recv=S.recv.filter(r=>{if(r.due&&r.due<=S.t){S.cash=r1(S.cash+r.amt);L.push({t:`入金：${r.client}`,v:r.amt});return false}return true});
+  if(dd(S.t)===PAYDAY&&S.staff.length){
+    let tot=0;S.staff.forEach(p=>{const a=r1(p.sal*p.mDays/30);tot+=a;p.mDays=0;p.mood=cl(p.mood+8,0,100)});tot=r1(tot);
+    spend('salary',tot);spend('legal',tot*.15);L.push({t:'給料日：給料の支払い',v:-tot},{t:'社会保険料（会社負担）',v:-r1(tot*.15)});
+  }
+  if(Math.random()<.15){
+    const EV=[()=>{S.rep+=3;return '取引先から感謝状が届きました（知名度+3）'},
       ()=>{if(!S.staff.length)return null;const p=pick(S.staff);p.hp=Math.max(0,p.hp-40);return `${p.name}さんが風邪ぎみ（体力-40）`},
-      ()=>{spend('other',5);return 'コピー機が故障。修理代 -5万円'},
-      ()=>{S.rep+=5;return '地元の新聞に会社が紹介されました（評判+5）'}];
+      ()=>{spend('other',3);return 'コピー機が故障。修理代 -3万円'},
+      ()=>{S.rep+=5;return '地元の新聞に会社が紹介されました（知名度+5）'}];
     const m=pick(EV)();if(m)L.push({t:'できごと：'+m});
   }
   S.rep=cl(S.rep,0,100);
-  const delta=S.cash-S.cash0,dn=NI()-S.ni0,dayN=S.day;
-  S.hist.push({day:dayN,cash:S.cash});S.day++;
-  S.stage=S.cash<0?'over':S.day>DAYS?'final':'next';save();
-  openSheet(`<h3>第${dayN}日 日報</h3><ul class="rep">${L.map(l=>`<li><span>${esc(l.t)}</span>${l.v!=null?`<b class="${l.v>=0?'plus':'minus'}">${l.v>=0?'+':''}${man(l.v)}</b>`:''}</li>`).join('')}</ul>
-  <div class="facts"><div>今日の利益<b class="${dn>=0?'plus':'minus'}">${dn>=0?'+':''}${dn}万</b></div><div>現金の増減<b class="${delta>=0?'plus':'minus'}">${delta>=0?'+':''}${delta}万</b></div><div>現金残高<b>${S.cash}万</b></div></div>
-  <button class="btn" data-a="next">${S.stage==='next'?'翌日へ':'決算を見る'}</button>`);
+  const delta=r1(S.cash-S.cash0),dn=r1(NI()-S.ni0),day=S.t;
+  S.hist.push({t:day,cash:S.cash});if(S.hist.length>60)S.hist.shift();
+  const yEnd=se(day)===3&&dd(day)===30;
+  S.t++;S.news=[];
+  S.stage=S.cash<0?'over':yEnd?'kessan':'next';save();
+  openSheet(`<h3>${yr(day)}年目 ${dstr(day)} 日報</h3><ul class="rep">${L.map(l=>`<li><span>${esc(l.t)}</span>${l.v!=null?`<b class="${l.v>=0?'plus':'minus'}">${l.v>=0?'+':''}${man(l.v)}</b>`:''}</li>`).join('')||'<li>特になし</li>'}</ul>
+  <div class="facts"><div>今日の利益<b class="${dn>=0?'plus':'minus'}">${dn>=0?'+':''}${dn}万</b></div><div>現金の増減<b class="${delta>=0?'plus':'minus'}">${delta>=0?'+':''}${delta}万</b></div><div>現金残高<b>${r1(S.cash)}万</b></div></div>
+  <button class="btn" data-a="next">${S.stage==='next'?'翌日へ':S.stage==='kessan'?'決算へ':'結果を見る'}</button>`);
 }
-
-function finish(){
-  const over=S.stage==='over',profit=NI();
-  const rank=over?'倒産':TITLES.filter(r=>profit>=r[0]).pop()[1];
-  const b=getBest(),nb=!over&&(!b||profit>b.profit);
-  if(nb){try{localStorage.setItem(BKEY,JSON.stringify({profit,name:S.name,rank}))}catch(e){}}
-  try{localStorage.removeItem(KEY)}catch(e){}
-  openSheet(`<h3>${over?'資金がショートしました…':'決算報告'}</h3><p class="small" style="margin:0">${esc(S.name)}・${over?`第${S.day-1}日で`:'30日間の'}経営結果${over&&S.unpaid===0&&profit>0?'（黒字倒産です）':''}</p>
-  <div class="big"><small>当期純利益</small><b class="${profit>=0?'plus':'minus'}">${man(profit)}</b></div>
-  <div class="rank">${esc(rank)}</div>
-  <div class="facts"><div>売上高<b>${(S.pl.sales||0)}万</b></div><div>納品<b>${S.done}件</b></div><div>評判<b>${S.rep}</b></div></div>
+function titleOf(v){return TITLES.filter(r=>v>=r[0]).pop()[1]}
+function kessan(){
+  const ni=NI(),y=yr(S.t-1),title=titleOf(ni),st=ni>=1500?5:ni>=600?4:ni>=200?3:ni>=0?2:1;
+  const b=getBest(),nb=!b||ni>b.profit;
+  if(nb){try{localStorage.setItem(BKEY,JSON.stringify({profit:ni,name:S.name,rank:title}))}catch(e){}}
+  openSheet(`<h3>${y}年目 決算報告</h3><p class="small" style="margin:0">${esc(S.name)}・春1日〜冬30日</p>
+  <div class="big"><small>当期純利益</small><b class="${ni>=0?'plus':'minus'}">${man(ni)}</b></div>
+  <div class="rank">${esc(title)}</div><p style="text-align:center;margin:-8px 0 12px"><b class="star" style="font-size:24px">${starStr(st)}</b><br><span class="small">今年の経営評価</span></p>
+  <div class="facts"><div>売上高<b>${r1(S.pl.sales||0)}万</b></div><div>納品<b>${S.done}件</b></div><div>取引先評価<b>${stars().toFixed(1)}</b></div></div>
   <div class="facts"><div>社員<b>${S.staff.length}人</b></div><div>納期遅れ<b>${S.fail}件</b></div><div>有給取得率<b>${S.ptoG?Math.round(S.ptoT/S.ptoG*100):0}%</b></div></div>
   ${nb?'<p style="text-align:center;font-weight:700;color:var(--red)">最高記録を更新しました！</p>':''}
+  <button class="btn" data-a="toPromo">次の年へ（人事を決める）</button>`);
+  S.years.push({y,ni,title});S.stage='promo';S.promo=S.staff.map(p=>[p.id,p.pos||0]);save();
+}
+function promoSheet(){
+  const n=S.staff.length,maxKa=Math.max(1,Math.floor(n/4)),canBu=n>=6;
+  const cnt=k=>S.promo.filter(x=>x[1]===k).length;
+  openSheet(`<h3>昇進・人事異動</h3><p class="small" style="margin:0 0 10px">新しい年の役職を決めます。課長は最大${maxKa}人${canBu?'、部長は1人':'（部長は社員6人以上で置けます）'}。役職者は書類の決裁ルートに入り、怪しい書類を見抜いてくれることがあります。また、同じ仕事の仲間の作業が速くなります（本人の作業は少し減ります）。役職手当：課長 月5万円・部長 月10万円。</p>
+  ${S.staff.map(p=>{const cur=(S.promo.find(x=>x[0]===p.id)||[0,0])[1];return `<div class="person">${av(p)}<div class="inf"><div class="nm">${esc(p.name)}</div><div class="sub">${ROLE[p.role]}・仕事力${sk(p)}・${tr(p).n}・勤続${p.days}日</div></div><div class="seg3">${[0,1,2].map(k=>`<button class="${cur===k?'on':''}" data-a="setpos" data-id="${p.id}" data-n="${k}" ${k===2&&!canBu||k&&cur!==k&&cnt(k)>=(k===1?maxKa:1)?'disabled':''}>${k?POS[k]:'一般'}</button>`).join('')}</div></div>`}).join('')||'<p class="mute">社員がいません。</p>'}
+  <button class="btn" style="margin-top:12px" data-a="promoOk">この人事で新しい年を始める</button>`);
+}
+function newYear(){
+  S.promo.forEach(([id,k])=>{const p=byId(id);if(!p)return;const old=p.pos||0;if(k!==old){p.sal+=ALLOW[k]-ALLOW[old];p.pos=k;if(k>old){p.mood=cl(p.mood+20,0,100);S.news.push(`${p.name}さんが${POS[k]}に昇進しました`)}}});
+  S.retained=r1(S.retained+NI());S.pl={};S.done=0;S.fail=0;S.ptoT=0;S.ptoG=0;
+  S.staff.forEach(p=>{p.pto=Math.min(20,p.pto+10);S.ptoG+=10});
+  S.news.push(`${yr(S.t)}年目が始まりました。有給休暇が1人10日ずつ付与されました`);
+  S.stage=null;S.promo=null;S.calOff=0;S.calSel=dd(S.t);morning();afterMorning();
+}
+function over(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  openSheet(`<h3>資金がショートしました…</h3><p class="small" style="margin:0">${esc(S.name)}・${yr(S.t-1)}年目 ${dstr(S.t-1)}で倒産</p>
+  <div class="big"><small>今期の純利益</small><b class="${NI()>=0?'plus':'minus'}">${man(NI())}</b></div><div class="rank">倒産</div>
+  ${NI()>0?'<p class="small" style="text-align:center">利益は出ていたのに現金が足りなくなる「黒字倒産」でした。</p>':''}
   <button class="btn" data-a="again">タイトルへ</button>`);
 }
-
 function afterMorning(){save();closeSheet();render();scrollTo(0,0);if(S.trouble)troubleSheet()}
 
+/* ===== 操作 ===== */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(!b){if(e.target.id==='sheet'&&!locked())closeSheet();return}
   const a=b.dataset.a,id=+b.dataset.id;
   if(a==='start'){const v=$('#coIn').value.trim();if(!v){toast('会社の名前を入れてください');$('#coIn').focus();return}newGame(v.slice(0,14));return}
-  if(a==='cont'){S=loadSave();if(S){render();if(S.stage)S.stage==='next'?(S.stage=null,morning(),afterMorning()):finish();else if(S.trouble)troubleSheet()}return}
+  if(a==='cont'){S=loadSave();if(S){render();resume()}return}
   if(a==='again'){S=null;closeSheet();render();scrollTo(0,0);return}
   if(!S)return;
-  if(a==='tab'){S.tab=b.dataset.k;save();render();scrollTo(0,0)}
+  if(a==='tab'){S.tab=b.dataset.k;if(S.tab==='cal'){S.calOff=0;S.calSel=dd(S.t)}save();render();scrollTo(0,0)}
   else if(a==='close')closeSheet();
   else if(a==='assign')assignSheet(id);
   else if(a==='who')whoSheet(id);
-  else if(a==='tog'){const p=S.staff.find(x=>x.id===id),pid=+b.dataset.p;if(p){p.task=p.task===pid?null:pid;save();render();assignSheet(pid)}}
+  else if(a==='tog'){const p=byId(id),pid=+b.dataset.p;if(p){p.task=p.task===pid?null:pid;save();render();assignSheet(pid)}}
   else if(a==='help'){const pj=S.projs.find(x=>x.id===id);if(pj&&S.energy>0){S.energy--;pj.done=Math.min(pj.work,pj.done+15);save();render();toast(pj.done>=pj.work?'完成！今日の終業時に納品します':'社長みずから作業！ +15')}}
   else if(a==='pass'){S.deals=S.deals.filter(x=>x.id!==id);save();render();toast('丁重にお断りしました')}
   else if(a==='sign')contract(id);
   else if(a==='press'){
     const d=S.deals.find(x=>x.id===id);if(!d||busy)return;busy=true;buzz();
     $('#cslot').outerHTML='<div class="seal">社長</div>';b.disabled=true;
-    setTimeout(()=>{S.deals=S.deals.filter(x=>x.id!==id);S.projs.push({id:d.id,role:d.role,client:d.client,title:d.title,work:d.work,done:0,days:d.days,reward:d.reward});
+    setTimeout(()=>{S.deals=S.deals.filter(x=>x.id!==id);S.projs.push({id:d.id,role:d.role,client:d.client,title:d.title,work:d.work,done:0,due:S.t+d.days-1,reward:d.reward});
       busy=false;S.tab='office';save();closeSheet();render();scrollTo(0,0);toast('契約成立！担当を決めましょう')},800);
   }
-  else if(a==='appr')resolveDoc(true);
-  else if(a==='rej')resolveDoc(false);
+  else if(a==='appr')approve();
+  else if(a==='rej')rejSheet();
+  else if(a==='back')sendBack();
+  else if(a==='grill')grill();
   else if(a==='later'){S.docs.push(S.docs.shift());save();render();toast('書類を下に回しました')}
-  else if(a==='iv'){const c=S.apps.find(x=>x.id===id);if(!c)return;if(!c.met){if(S.energy<1)return toast('今日は社長の元気がありません');S.energy--;c.met=true;save();render()}ivSheet(id)}
+  else if(a==='cv'||a==='cvview')cvSheet(id);
+  else if(a==='pass1'){tmp={};schedSheet(id)}
+  else if(a==='sd'){tmp.d=+b.dataset.n;tmp.tm=null;schedSheet(id)}
+  else if(a==='stm'){tmp.tm=b.dataset.s;schedSheet(id)}
+  else if(a==='sok'){const c=S.apps.find(x=>x.id===id);if(!c||!tmp.tm)return;c.st='iv';c.ivT=tmp.d;c.ivTime=tmp.tm;save();closeSheet();render();toast(`${c.name}さんに、${dstr(c.ivT)} ${c.ivTime}の面接を連絡しました`)}
+  else if(a==='iv'){const c=S.apps.find(x=>x.id===id);if(!c)return;if(c.st==='iv'&&!c.met){if(S.energy<1)return toast('今日は社長の元気がありません');S.energy--;c.met=true;save();render()}ivSheet(id)}
   else if(a==='ask'){const c=S.apps.find(x=>x.id===id);if(c&&Object.keys(c.ans).length<2){c.ans[b.dataset.q]=answer(c,b.dataset.q);save();ivSheet(id)}}
-  else if(a==='ng'){S.apps=S.apps.filter(x=>x.id!==id);save();closeSheet();render();toast('不採用の連絡をしました')}
-  else if(a==='offer'){const c=S.apps.find(x=>x.id===id);if(!c)return;if(S.staff.length>=CAP)return toast(`社員は${CAP}人までです`);c.step='pay';save();ivSheet(id)}
+  else if(a==='ng'){const c=S.apps.find(x=>x.id===id);S.apps=S.apps.filter(x=>x.id!==id);save();closeSheet();render();toast(`${c?c.name+'さんに':''}不採用の連絡をしました`)}
+  else if(a==='offer'){const c=S.apps.find(x=>x.id===id);if(!c)return;if(S.staff.length+S.apps.filter(x=>x.st==='join').length>=CAP)return toast(`社員は${CAP}人までです`);c.st='pay';save();ivSheet(id)}
   else if(a==='hire'){const c=S.apps.find(x=>x.id===id);if(!c)return;const nego=b.dataset.n==='1';
-    if(Math.random()>RNK[c.rk].acc+S.rep/300-(nego?.3:0)){S.apps=S.apps.filter(x=>x!==c);save();closeSheet();render();return toast(`${c.name}さんは、ほかの会社に決めたそうです…`)}
-    if(nego){c.sal=Math.max(1,c.sal-1);c.mood=50}else c.mood=70;
-    c.step='stamp';save();ivSheet(id)}
+    if(Math.random()>RNK[c.rk].acc+S.rep/300-(nego?.3:0)){S.apps=S.apps.filter(x=>x!==c);save();closeSheet();render();return toast(`${c.name}さんから「ほかの会社に決めました」と連絡がありました…`)}
+    if(nego){c.sal-=2;c.mood=50}else c.mood=70;c.st='stamp';save();ivSheet(id)}
   else if(a==='hstamp'){const c=S.apps.find(x=>x.id===id);if(!c||busy)return;busy=true;buzz();$('#hslot').outerHTML='<div class="seal">社長</div>';b.disabled=true;
-    setTimeout(()=>{['ap','met','ans','step','until','site'].forEach(k=>delete c[k]);c.pto=3;S.ptoG+=3;S.staff.push(c);S.apps=S.apps.filter(x=>x!==c);busy=false;save();closeSheet();render();
-      toast(`${c.name}さんが入社！ 実力は仕事力${sk(c)}・${RNK[c.rk].n}、性格は「${tr(c).n}」でした`)},800)}
-  else if(a==='post')postSheet(b.dataset.r);
-  else if(a==='postok'){const x=SITES.find(q=>q.k===b.dataset.s);if(!x||S.cash<x.cost)return;if(x.cost)spend('hire',x.cost);S.posts.push({id:S.nid++,role:b.dataset.r,site:x.k,until:S.day+x.days});save();closeSheet();render();toast(`${x.n}に${ROLE[b.dataset.r]}の求人を出しました。明日の朝から応募が届きます`)}
-  else if(a==='pto'){const p=S.staff.find(x=>x.id===id);if(p&&p.pto>0&&!p.offNext){p.pto--;S.ptoT++;p.offNext=true;p.mood=cl(p.mood+10,0,100);save();render();whoSheet(id);toast(`${p.name}さんは明日お休みです`)}}
-  else if(a==='raise'){const p=S.staff.find(x=>x.id===id);if(p){p.sal++;p.mood=cl(p.mood+15,0,100);save();render();whoSheet(id);toast(`${p.name}さんの日給が${p.sal}万円に。やる気+15`)}}
-  else if(a==='kan'){const p=S.staff.find(x=>x.id===id);if(!p)return;
-    openSheet(`<h3>${esc(p.name)}さんに退職をすすめますか？</h3><p>本人が納得して辞める「自主退職」なら、会社の評判は下がりません。やる気が低い人ほど受け入れてくれやすいです。断られると、やる気が大きく下がります。</p><p class="small">社長の元気を1使います。自主退職なら退職金は日給3日分（${man(p.sal*3)}）です。</p><div class="row"><button class="b2" data-a="who" data-id="${p.id}">やめる</button><button class="b2 p" data-a="kanok" data-id="${p.id}" ${S.energy?'':'disabled'}>話してみる</button></div>`)}
-  else if(a==='kanok'){const p=S.staff.find(x=>x.id===id);if(!p||S.energy<1)return;S.energy--;
-    if(Math.random()<(100-p.mood)/100*.8+.05){leave(p,3);save();closeSheet();render();toast(`${p.name}さんは納得して、自主退職することになりました`)}
+    setTimeout(()=>{c.st='join';c.joinT=S.t+3;busy=false;save();closeSheet();render();toast(`${c.name}さんの入社日は${dstr(c.joinT)}です`)},800)}
+  else if(a==='post'){const r=b.dataset.r;if(!r){openSheet(`<h3>求人を出す</h3><p class="small" style="margin:0 0 12px">どの職種で募集しますか？</p>${RK.map(k=>`<button class="choice" data-a="post" data-r="${k}"><span class="tag r-${k}">${ROLE[k]}</span>　${JOBS[k].slice(0,2).join('、')}など</button>`).join('')}<button class="btn sub" data-a="close">やめる</button>`);return}
+    openSheet(`<h3>${ROLE[r]}の求人を出す</h3><p class="small" style="margin:0 0 12px">どの求人サイトに載せますか？</p>${SITES.map(x=>`<button class="choice" data-a="postok" data-r="${r}" data-s="${x.k}" ${S.cash<x.cost?'disabled':''}>${x.n}　${x.cost?x.cost+'万円':'無料'}・${x.days}日間<small>${x.d}</small></button>`).join('')}<button class="btn sub" data-a="post">職種を選びなおす</button>`)}
+  else if(a==='postok'){const x=SITES.find(q=>q.k===b.dataset.s);if(!x||S.cash<x.cost)return;if(x.cost)spend('hire',x.cost);S.posts.push({id:S.nid++,role:b.dataset.r,site:x.k,until:S.t+x.days-1});save();closeSheet();render();toast(`${x.n}に${ROLE[b.dataset.r]}の求人を出しました。明日の朝から応募が届きます`)}
+  else if(a==='raise'){const p=byId(id);if(p){p.sal+=2;p.mood=cl(p.mood+15,0,100);save();render();whoSheet(id);toast(`${p.name}さんの月給が${p.sal}万円に。やる気+15`)}}
+  else if(a==='kan'){const p=byId(id);if(!p)return;
+    openSheet(`<h3>${esc(p.name)}さんに退職をすすめますか？</h3><p>本人が納得して辞める「自主退職」なら、会社の知名度は下がりません。やる気が低い人ほど受け入れてくれやすいです。断られると、やる気が大きく下がります。</p><p class="small">社長の元気を1使います。合意できたら、退職金として月給1か月分（${man(p.sal)}）を上乗せします。</p><div class="row"><button class="b2" data-a="who" data-id="${p.id}">やめる</button><button class="b2 p" data-a="kanok" data-id="${p.id}" ${S.energy?'':'disabled'}>話してみる</button></div>`)}
+  else if(a==='kanok'){const p=byId(id);if(!p||S.energy<1)return;S.energy--;
+    if(Math.random()<(100-p.mood)/100*.8+.05){leave(p,1);save();closeSheet();render();toast(`${p.name}さんは納得して、自主退職することになりました`)}
     else{p.mood=cl(p.mood-20,0,100);save();closeSheet();render();toast(`断られました。${p.name}さんのやる気が下がりました（-20）`)}}
-  else if(a==='fire'){const p=S.staff.find(x=>x.id===id);if(!p)return;
-    openSheet(`<h3>${esc(p.name)}さんを解雇しますか？</h3><p>会社都合の解雇です。解雇予告手当として日給5日分（${man(p.sal*5)}）を払い、<b class="minus">会社の評判が6下がり、ほかの社員のやる気も8下がります。</b></p><div class="row"><button class="b2" data-a="who" data-id="${p.id}">やめる</button><button class="b2 r" data-a="fireok" data-id="${p.id}">解雇する</button></div>`)}
-  else if(a==='fireok'){const p=S.staff.find(x=>x.id===id);if(p){leave(p,5);S.rep=Math.max(0,S.rep-6);S.staff.forEach(x=>x.mood=cl(x.mood-8,0,100));save();closeSheet();render();toast(`${p.name}さんを解雇しました（評判-6）`)}}
-  else if(a==='borrow'){if(S.debt+50<=loanMax()){S.debt+=50;S.cash+=50;save();render();toast('銀行から50万円借りました')}}
-  else if(a==='repay'){if(S.debt>=50&&S.cash>=50){S.debt-=50;S.cash-=50;save();render();toast('50万円返済しました')}}
+  else if(a==='fire'){const p=byId(id);if(!p)return;
+    openSheet(`<h3>${esc(p.name)}さんを解雇しますか？</h3><p>会社都合の解雇です。解雇予告手当として月給1か月分（${man(p.sal)}）を払い、<b class="minus">知名度が6下がり、ほかの社員のやる気も8下がります。</b></p><div class="row"><button class="b2" data-a="who" data-id="${p.id}">やめる</button><button class="b2 r" data-a="fireok" data-id="${p.id}">解雇する</button></div>`)}
+  else if(a==='fireok'){const p=byId(id);if(p){leave(p,1);S.rep=Math.max(0,S.rep-6);S.staff.forEach(x=>x.mood=cl(x.mood-8,0,100));save();closeSheet();render();toast(`${p.name}さんを解雇しました`)}}
+  else if(a==='borrow'){if(S.debt+50<=loanMax()){S.debt+=50;S.cash=r1(S.cash+50);save();render();toast('銀行から50万円借りました')}}
+  else if(a==='repay'){if(S.debt>=50&&S.cash>=50){S.debt-=50;S.cash=r1(S.cash-50);save();render();toast('50万円返済しました')}}
   else if(a==='tch'){const T=S.trouble;if(!T)return;const m=TRB[T.id].ch[+b.dataset.n][2](T.p);S.trouble=null;S.rep=cl(S.rep,0,100);save();closeSheet();render();if(m)toast(m)}
+  else if(a==='calmv'){S.calOff=cl(S.calOff+ +b.dataset.n,-se(S.t),3-se(S.t));S.calSel=1;render()}
+  else if(a==='calday'){S.calSel=+b.dataset.n;render()}
   else if(a==='end'){if(!busy&&!locked()){closeSheet();endDay()}}
-  else if(a==='next'){if(S.stage==='next'){S.stage=null;morning();afterMorning()}else finish()}
+  else if(a==='next'){if(S.stage==='next'){S.stage=null;morning();afterMorning()}else if(S.stage==='kessan')kessan();else over()}
+  else if(a==='toPromo')promoSheet();
+  else if(a==='setpos'){const x=S.promo.find(q=>q[0]===id);if(x)x[1]=+b.dataset.n;else S.promo.push([id,+b.dataset.n]);promoSheet()}
+  else if(a==='promoOk')newYear();
 });
+function resume(){if(S.stage==='next'){S.stage=null;morning();afterMorning()}else if(S.stage==='kessan')kessan();else if(S.stage==='promo')promoSheet();else if(S.stage==='over')over();else if(S.trouble)troubleSheet()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!locked())closeSheet()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+
 </body>
 </html>
