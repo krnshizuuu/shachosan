@@ -371,6 +371,23 @@ h2{color:var(--ink)}
 .wx{width:32px;height:28px;border-radius:6px;font-size:18px;color:#5a5260}.wx:hover{background:#e04a35;color:#fff}
 .wbody{flex:1;background:var(--bg);padding:2px 12px 16px;color:var(--ink)}
 </style>
+<style>
+.tools{display:flex;align-items:flex-end;gap:14px;margin:6px 0 4px;flex-wrap:wrap}
+.hk{width:62px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;padding-top:6px}
+.hk svg{width:34px;height:52px;pointer-events:none}.hk span{pointer-events:none}
+.hk.lifted svg{opacity:.2}
+.pad2{width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;user-select:none}.pad2 svg{width:76px;height:50px}
+.pad2.shake{animation:shake .4s}
+.hkfloat{position:fixed;z-index:50;width:44px;height:66px;margin:-66px 0 0 -22px;pointer-events:none;filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));transform:rotate(-8deg)}
+.hkfloat svg{width:100%;height:100%}.hkfloat.dab{animation:dab .3s}@keyframes dab{50%{transform:translateY(10px) rotate(0) scale(.95)}}
+.paper.aim{outline:2px dashed var(--red);outline-offset:4px}
+.seal.placed2{position:absolute;width:84px;height:84px;z-index:3;font-size:24px;border-color:var(--red)!important;color:var(--red)!important}
+.step{margin:2px 0 10px;line-height:1.6}
+</style>
+<style>
+.tools.fx{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;background:var(--card);border-top:1.5px solid var(--line);padding:8px 16px calc(env(safe-area-inset-bottom) + 10px);justify-content:center;box-shadow:0 -6px 16px -10px rgba(0,0,0,.25)}
+.tools.fx::before{content:"道具";position:absolute;left:14px;top:8px;font-size:11px;color:var(--mute)}
+</style>
 <div class="bar" id="bar" hidden><button class="btn" data-a="end">今日の業務を終える</button></div>
 <div class="sheet" id="sheet" hidden><div class="sh-in" id="shin"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -496,6 +513,8 @@ function dataSeal(t,faint){const co=esc(S.name.replace(/株式会社|有限会�
 let ink=0,held=false;
 const HANKO='<svg viewBox="0 0 40 60"><rect x="12" y="2" width="16" height="40" rx="8" fill="#6b4a33"/><rect x="14" y="6" width="3" height="30" rx="1.5" fill="#fff" opacity=".18"/><rect x="9" y="40" width="22" height="12" rx="3" fill="#4a3324"/><rect x="9" y="50" width="22" height="6" rx="2" fill="#b3362a"/></svg>';
 const PAD='<svg viewBox="0 0 60 40"><ellipse cx="30" cy="26" rx="27" ry="12" fill="#2b2420"/><ellipse cx="30" cy="22" rx="27" ry="12" fill="#3a2e28"/><ellipse cx="30" cy="21" rx="21" ry="8.5" fill="#c0392b"/><ellipse cx="25" cy="19" rx="7" ry="2.5" fill="#fff" opacity=".18"/></svg>';
+const HANKO_NG='<svg viewBox="0 0 40 60"><rect x="12" y="2" width="16" height="40" rx="8" fill="#3d5a7a"/><rect x="14" y="6" width="3" height="30" rx="1.5" fill="#fff" opacity=".2"/><rect x="7" y="40" width="26" height="12" rx="2" fill="#2c4058"/><rect x="7" y="50" width="26" height="6" rx="1" fill="#b3362a"/></svg>';
+const ngLab=d=>({deal:'見送',ringi:'差戻',ot:'差戻',hr:'取消'})[d.kind]||'';
 const stepTxt=()=>!held?'① ハンコをタップして持つ':!ink?'② 朱肉にトントンとつける（2回でくっきり）':'③ 書類の「決裁欄」の枠をタップして押す';
 function buzz(){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 function tick(m){S.min+=m;return true}
@@ -785,7 +804,7 @@ function newGame(pn,name,g){
 /* ===== 表示 ===== */
 function render(){
   const g=!!S;document.documentElement.toggleAttribute('data-warm',g?S.pres.g==='f':gsel==='f');
-  $('#title').hidden=g;$('#game').hidden=!g;$('#bar').hidden=!g;
+  $('#title').hidden=g;$('#game').hidden=!g;$('#bar').hidden=!g||(S&&S.view==='doc');
   if(!g){
     $('#contBtn').hidden=!loadSave();
     $('#gpick').innerHTML=[['m','男性の社長'],['f','女性の社長']].map(([k,n])=>`<button class="${gsel===k?'on':''}" data-a="gender" data-g="${k}"><div class="pt">${face(presP(k))}</div>${n}</button>`).join('');
@@ -911,10 +930,10 @@ function vDoc(){
     const cap=S.staff.filter(s=>s.role===d.role).reduce((a,s)=>a+s.skill,0),need=cap?Math.ceil(d.work/cap):0;
     body=`<dl><dt>取引先</dt><dd>${esc(d.client)}</dd><dt>業務内容</dt><dd>${esc(d.title)}（<span class="tag r-${d.role}">${ROLE[d.role]}</span>）</dd><dt>報酬</dt><dd>${man(d.reward)}（税別）</dd><dt>作業量</dt><dd>${d.work}</dd><dt>納期</dt><dd>契約から${d.days}日以内</dd><dt>返答期限</dt><dd>${dstr(d.until)}</dd><dt>違約金</dt><dd>納期遅れの場合 報酬の30%</dd></dl><p>${esc(d.d)}</p>
     <p class="${!cap||need>d.days?'minus':'mute'}" style="font-size:14px;font-weight:700">${!cap?`${ROLE[d.role]}の社員がいません。ほかの職種の社員だと力が4割に。`:`${ROLE[d.role]}の社員全員で約${need}日${need>d.days?'（納期に間に合わないかも）':''}`}</p>`;
-    btn=`<button class="no" data-a="rej"><span class="mini">見</span>見送る</button><button class="ok" data-a="appr"><span class="mini">契</span>契約する</button>`;
+    btn='';
   }else if(d.kind==='hr'){
     body=`<p><b>${esc(d.to)} 様</b></p><p>${esc(d.d)}</p><p style="text-align:right">${esc(S.name)}<br>代表取締役 ${esc(S.pres.name)}</p>`;
-    btn=`<button class="no" data-a="rej"><span class="mini">取</span>取り消す</button>`;hint='ハンコを押したら、封筒に入れて発送しましょう（デスクの発送トレー）。';
+    btn='';hint='ハンコを押したら、封筒に入れて発送しましょう（デスクの発送トレー）。';
   }else if(d.kind==='bonus'){
     const tot=S.staff.reduce((a,p)=>a+p.sal*BONM[S.bon[p.id]??2],0);
     body=`<p>${esc(d.d)}</p>${S.staff.map(p=>`<div class="person bonrow">${av(p)}<div class="inf"><div class="nm" style="font-size:14px">${esc(p.name)}</div><div class="sub">月給${p.sal}万・${p.mood<40?'不満ぎみ':'ふつう'}</div></div><div class="seg3">${BONM.map((m,i)=>`<button class="${(S.bon[p.id]??2)===i?'on':''}" data-a="bon" data-id="${p.id}" data-n="${i}">${m?m+'か月':'なし'}</button>`).join('')}</div></div>`).join('')}
@@ -922,14 +941,14 @@ function vDoc(){
     btn=`<button class="ok" data-a="appr" style="grid-column:1/-1"><span class="mini">承</span>この内容で支給する</button>`;
   }else{
     body=`<dl><dt>${d.kind==='inv'?'請求先':'申請元'}</dt><dd>${esc(d.from)}</dd><dt>提出日</dt><dd>${dstr(d.day)}${d.resub?'（再提出）':''}</dd>${d.kind==='leave'?`<dt>取得日</dt><dd>${dstr(d.target)}</dd><dt>有給残</dt><dd>${(byId(d.who)||{pto:0}).pto}日</dd>`:''}</dl><p>${esc(d.d)}</p>${itbl}${d.note?`<p class="dnote">備考：${esc(d.note)}</p>`:''}`;
-    if(d.kind==='inv'){btn=`<button class="no" data-a="later"><span class="mini">後</span>あとで</button><button class="ok" data-a="appr"><span class="mini">発</span>押印して発行</button>`;hint='請求書を出さないと、いつまでも入金されません。'}
+    if(d.kind==='inv'){btn=`<button class="no" data-a="later"><span class="mini">後</span>あとで</button>`;hint='請求書を出さないと、いつまでも入金されません。'}
     else if(d.kind==='leave'){btn=`<button class="ok" data-a="appr" style="grid-column:1/-1"><span class="mini">承</span>承認する</button>`;hint='有給休暇は社員の権利です。届が出たら承認しましょう。'}
-    else{btn=`<button class="no" data-a="rej"><span class="mini">戻</span>差し戻し</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button>`;hint=d.kind==='ot'?'差し戻すと残業できず、本人のやる気が下がります。':'費用内訳と備考を、よく確かめてからハンコを。'}
+    else{btn=d.kind==='ringi'?`<button class="no" data-a="grill"><span class="mini">問</span>${d.ext?'相手に問い合わせる':'申請者を呼んで問い詰める'}</button>`:'';hint=d.kind==='ot'?'差し戻すと残業できず、本人のやる気が下がります。':'費用内訳と備考を、よく確かめてからハンコを。'}
   }
-  return crumb('tray','書類トレー')+`<div class="paper ${held?'holding':''}" id="doc" data-a="paper"><div class="no"><span><span class="cat ${catOf(d)[1]}">${catOf(d)[0]}</span> No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
+  return crumb('tray','書類トレー')+`<div class="paper" id="doc"><div class="no"><span><span class="cat ${catOf(d)[1]}">${catOf(d)[0]}</span> No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
   <div class="sealbox"><div class="lab">${esc(S.pres.name)}<br>決裁印</div><div class="slot" id="slot">決裁欄</div></div></div>
-  <div class="tools"><button class="hanko ${held?'on':''}" id="hkbtn" data-a="hold" aria-label="ハンコ">${HANKO}<span>${held?'持っている':'ハンコ'}</span></button><button class="inkpad2" id="inkbtn" data-a="ink" aria-label="朱肉">${PAD}<span class="idots" id="idots">${[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}</span></button><div class="small step" id="hstep">${stepTxt()}</div></div>
-  <div class="stampbtns">${btn.replace(/<button class="ok"[^]*?<\/button>/,'')}</div>${hint?`<p class="hint">${hint}</p>`:''}`;
+  <div class="tools fx"><div class="hk" data-hk="ok" aria-label="決裁印">${HANKO}<span>決裁印</span></div>${ngLab(d)?`<div class="hk ng" data-hk="ng" aria-label="${ngLab(d)}印">${HANKO_NG}<span>${ngLab(d)}印</span></div>`:''}<div class="pad2" id="pad">${PAD}<span class="idots" id="idots">${[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}</span></div></div><p class="small step" id="hstep">ハンコを指で持ったまま朱肉までスライドしてトントン（2回でくっきり）→ そのまま書類の「決裁欄」まで運んで、指をはなして押印。${ngLab(d)?`断るときは「${ngLab(d)}印」で同じように押します。`:''}</p>
+  <div style="height:0"></div><div class="stampbtns" style="margin-bottom:70px">${btn.replace(/<button class="ok"[^]*?<\/button>/,'')}</div>${hint?`<p class="hint">${hint}</p>`:''}`;
 }
 function vPhone(){
   return crumb('desk','デスク')+`<h2 style="margin-top:4px">電話・報告<small>${S.reports.length}件</small></h2>
@@ -1190,7 +1209,38 @@ function pressAt(e,paper){
   if(!inside){ink=Math.max(0,ink-1);buzz();toast('押す場所が違います。「決裁欄」の枠の中に押してください');setTimeout(()=>el.remove(),1000);updTools();return}
   const sl=$('#slot');if(sl)sl.textContent='';approve(el);
 }
-function updTools(){const d=$('#idots');if(d)d.innerHTML=[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('');const h=$('#hstep');if(h)h.textContent=stepTxt();const b=$('#hkbtn');if(b){b.classList.toggle('on',held);b.querySelector('span').textContent=held?'持っている':'ハンコ'}const p=$('#doc');if(p)p.classList.toggle('holding',held)}
+let drag=null;
+function hkDown(e){
+  const h=e.target.closest('.hk');if(!h||busy||S.view!=='doc')return;e.preventDefault();
+  const kind=h.dataset.hk,f=document.createElement('div');f.className='hkfloat'+(kind==='ng'?' ng':'');f.innerHTML=kind==='ng'?HANKO_NG:HANKO;document.body.appendChild(f);
+  h.classList.add('lifted');drag={kind,f,h,over:false};hkMove(e);
+  window.addEventListener('pointermove',hkMove,{passive:false});window.addEventListener('pointerup',hkUp);window.addEventListener('pointercancel',hkUp);
+}
+function hkMove(e){
+  if(!drag)return;e.preventDefault();drag.f.style.left=e.clientX+'px';drag.f.style.top=e.clientY+'px';
+  const p=$('#pad');if(!p)return;const r=p.getBoundingClientRect(),inPad=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-10&&e.clientY<r.bottom+20;
+  if(inPad&&!drag.over){ink=Math.min(3,ink+1);buzz();drag.f.classList.remove('dab');void drag.f.offsetWidth;drag.f.classList.add('dab');updTools()}
+  drag.over=inPad;
+  const d=$('#doc');if(d){const dr=d.getBoundingClientRect();d.classList.toggle('aim',e.clientX>dr.left&&e.clientX<dr.right&&e.clientY>dr.top&&e.clientY<dr.bottom)}
+}
+function hkUp(e){
+  if(!drag)return;const {kind,f,h}=drag;drag=null;f.remove();h.classList.remove('lifted');
+  window.removeEventListener('pointermove',hkMove);window.removeEventListener('pointerup',hkUp);window.removeEventListener('pointercancel',hkUp);
+  const paper=$('#doc');if(!paper)return;paper.classList.remove('aim');const pr=paper.getBoundingClientRect();
+  if(!(e.clientX>pr.left&&e.clientX<pr.right&&e.clientY>pr.top&&e.clientY<pr.bottom))return;
+  if(!ink){const k=$('#pad');if(k){k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake')}return toast('インクがついていません。朱肉までスライドしてトントンしてから押してください')}
+  const x=e.clientX-pr.left,y=e.clientY-pr.top,sr=$('#slot').getBoundingClientRect(),m=16,faint=ink<2;
+  const inside=e.clientX>sr.left-m&&e.clientX<sr.right+m&&e.clientY>sr.top-m&&e.clientY<sr.bottom+m;
+  const d=S.docs.find(q=>q.id===S.docSel),el=document.createElement('div');
+  if(kind==='ng'){el.className='seal rej placed2';el.textContent=ngLab(d);el.style.left=(x-42)+'px';el.style.top=(y-42)+'px'}
+  else{el.className='seal2 placed'+(faint?' faint':'');el.style.left=(x-44)+'px';el.style.top=(y-44)+'px';el.innerHTML=dataSeal(S.t,faint)}
+  paper.appendChild(el);buzz();
+  if(!inside){ink=Math.max(0,ink-1);toast('押す場所が違います。「決裁欄」の枠の中に押してください');setTimeout(()=>el.remove(),1000);updTools();return}
+  const sl=$('#slot');if(sl)sl.textContent='';
+  if(kind==='ng'){ink=0;backDoc(el)}else approve(el);
+}
+document.addEventListener('pointerdown',hkDown);
+function updTools(){const d=$('#idots');if(d)d.innerHTML=[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}
 const rmDoc=d=>{S.docs=S.docs.filter(x=>x!==d)};
 function approve(placed){
   const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;if(!placed){toast('ハンコを持って、朱肉をつけて、決裁欄に押してください');return}
@@ -1216,7 +1266,7 @@ function approve(placed){
     return '承認しました';
   },placed);
 }
-function backDoc(){
+function backDoc(placed){
   const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;if(!tick(10))return;closeSheet();
   stampDoc(false,d.kind==='deal'?'見送':'差戻',()=>{
     rmDoc(d);const w=byId(d.who);
@@ -1228,7 +1278,7 @@ function backDoc(){
     if(w)w.mood=cl(w.mood-(d.sad?15:10),0,100);
     S.later.push({t:S.t+2,doc:Object.assign({},d,{day:S.t+2})});
     return `差し戻しました。${w?w.name+'さんのやる気が下がりました。':''}2日後に再提出されます${d.eff&&d.eff.startsWith('fix:')?'（故障はそのまま）':''}`;
-  });
+  },placed);
 }
 function grill(){
   const d=S.docs.find(x=>x.id===S.docSel);if(!d)return;if(!tick(30))return;closeSheet();const w=byId(d.who);
