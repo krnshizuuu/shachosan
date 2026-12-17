@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#121518);--card:light-dark(#fff,#1b1f23);--ink:light-dark(#22272b,#eceff1);--mute:light-dark(#6b747c,#9aa3ab);--line:light-dark(#e2e7eb,#2c3238);--paper:light-dark(#fffdf8,#1f2326);--red:light-dark(#e04a35,#ff7461);--reds:light-dark(#fdebe7,#3a201c);--ind:light-dark(#2f6fd0,#7fb0ff);--inds:light-dark(#e8f1fc,#1b2a40);--gold:light-dark(#9a6b12,#e0b862);--golds:light-dark(#fbf3e0,#30281a);--teal:light-dark(#0f7f86,#5fd0d6);--teals:light-dark(#e2f4f5,#163033);--plum:light-dark(#7a5a8c,#c9a6dc);--plums:light-dark(#f2ebf6,#2b2232);--f:"Meiryo","メイリオ","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -329,6 +329,48 @@ button.slot{cursor:pointer;line-height:1.3;border-color:var(--red)!important;col
 .scr .pill{background:rgba(255,255,255,.18);border-radius:6px;padding:0 6px}
 .hs.ring{animation:ring 1.2s infinite}@keyframes ring{50%{box-shadow:inset 0 0 0 3px rgba(255,90,70,.75)}}
 </style>
+<style>
+.tools{display:flex;align-items:center;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.hanko{width:64px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:12px;font-weight:700;color:var(--mute);border-radius:12px;transition:transform .2s}
+.hanko svg{width:34px;height:52px;transition:transform .25s}
+.hanko.on{color:var(--red)}.hanko.on svg{transform:translateY(-10px) rotate(-12deg);filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.hanko.dip svg{animation:dip2 .35s}@keyframes dip2{50%{transform:translateY(6px) rotate(0)}}
+.inkpad2{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px}.inkpad2 svg{width:70px;height:46px}
+.inkpad2.shake{animation:shake .4s}
+.step{flex:1;min-width:150px;font-weight:700;color:var(--ink)!important}
+.paper.holding{cursor:crosshair}
+.paper .slot{border:2px dashed var(--red)!important;color:var(--red)!important;font-weight:700}
+.seal2.placed{position:absolute;width:88px;height:88px;pointer-events:none;z-index:3}
+.paper.flip{animation:flipin .35s ease-out}@keyframes flipin{from{transform:translateX(-30px) rotate(-3deg);opacity:0}}
+</style>
+<style>
+:root,:root[data-warm]{--f:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;--bg:light-dark(#faf4ec,#1a1512);--card:light-dark(#fffdf9,#231d18);--line:light-dark(#efe2d3,#3b312a);--ink:light-dark(#4a3b30,#f2e9e0);--mute:light-dark(#8f7d6e,#b3a395);--ind:light-dark(#c06a3e,#f0a47c);--inds:light-dark(#fbeadf,#3a251b);--red:light-dark(#c9493a,#f08c7c);--paper:light-dark(#fffaf1,#262019)}
+body{font-weight:500}
+.card,.empty,.kpi div,.choice,.pick,.qbtn,.doclist button,.how li,.newsbox,.notice,.stats div,.facts div{border-radius:16px!important}
+.btn,.b2,.filters button,.chip,.seg3{border-radius:999px!important}
+.nav button{border-radius:14px!important}.nav button.on{background:#7a4f35!important;color:#fff!important}
+.hd,.nav{background:var(--card)}
+.bar .btn{background:#c06a3e!important}
+h2{color:var(--ink)}
+.mon{background:#2d2a2c;border-radius:16px;padding:10px 10px 12px;margin-top:12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.stand{width:70px;height:18px;margin:0 auto;background:linear-gradient(#5a5658,#3c393b);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.scr2{background:linear-gradient(160deg,#f3c9a8 0%,#e8a98a 40%,#b98aa6 75%,#7d7fb2 100%);border-radius:6px;min-height:420px;display:flex;flex-direction:column;overflow:hidden}
+.dtop{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;padding:14px 6px;align-content:start}
+.dico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:8px;color:#fff}
+.dico:hover,.dico:focus-visible{background:rgba(255,255,255,.22)}
+.dico .ic{position:relative;width:46px;height:46px;display:grid;place-items:center}.dico .ic svg{width:44px;height:44px}
+.dico .ic em{position:absolute;right:-4px;top:-4px;font-style:normal;background:#d9342b;color:#fff;border-radius:999px;font-size:11px;min-width:18px;line-height:18px;text-align:center;font-weight:700}
+.dico .lb{font-size:11.5px;line-height:1.3;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.55);word-break:break-all}
+.tbar{display:flex;align-items:center;gap:8px;background:rgba(30,26,30,.72);padding:5px 8px;color:#fff}
+.tbar .st{display:grid;grid-template-columns:repeat(2,8px);gap:2px;padding:4px}.tbar .st i{width:8px;height:8px;background:#7fb0ff;border-radius:1px}
+.tapp{width:28px;height:28px;display:grid;place-items:center;border-radius:6px}.tapp svg{width:22px;height:22px}.tapp.on{background:rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 #7fb0ff}
+.clk{margin-left:auto;font-size:11px;text-align:right;line-height:1.25}
+.scr2.win{background:#e9e4ef}
+.wbar{display:flex;align-items:center;gap:8px;background:#f7f5f9;border-bottom:1px solid #dcd6e2;padding:6px 8px;color:#3a3340}
+.wbar .wi svg{width:20px;height:20px;display:block}.wbar b{font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx{width:32px;height:28px;border-radius:6px;font-size:18px;color:#5a5260}.wx:hover{background:#e04a35;color:#fff}
+.wbody{flex:1;background:var(--bg);padding:2px 12px 16px;color:var(--ink)}
+</style>
 <div class="bar" id="bar" hidden><button class="btn" data-a="end">今日の業務を終える</button></div>
 <div class="sheet" id="sheet" hidden><div class="sh-in" id="shin"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -437,8 +479,8 @@ const HS={
  f_wave:{n:'ゆるふわロング',s:'f',b:'<path d="M16.6 32C14.8 15 21.6 10.6 32 10.6S49.2 15 47.4 32C49.4 36 47.4 39 49.6 43C51.4 46.6 48.6 50 49.6 54.4H41.4C42.8 50 40.4 46 42.4 42V30H21.6V42C23.6 46 21.2 50 22.6 54.4H14.4C15.4 50 12.6 46.6 14.4 43C16.6 39 14.6 36 16.6 32Z"/>',f:'<path d="M19.4 30.4C18 17.4 23.4 12.6 32 12.6S46 17.4 44.6 30.4C43.6 26.2 41.4 23.2 38 22.2C34.4 22.2 30 23.4 27 25C24.2 26.4 21.2 27.8 19.4 30.4Z"/>'}
 };
 const HK_M=Object.keys(HS).filter(k=>HS[k].s==='m'),HK_F=Object.keys(HS).filter(k=>HS[k].s==='f');
-const PLK={car:'車両費',salary:'給料手当',bonus:'賞与',ot:'残業手当',legal:'法定福利費',rent:'地代家賃',hire:'求人広告費',welfare:'福利厚生・研修費',ad:'広告宣伝費',repair:'修繕費',other:'消耗品・雑費',interest:'支払利息',penalty:'違約金',fraud:'詐欺・不正による損失',retire:'退職金・解雇予告手当',tax:'追徴課税',move:'移転費用'};
-const SGA=['car','salary','bonus','ot','legal','rent','hire','welfare','ad','repair','other'],NOE=['interest'],EXT=['penalty','fraud','retire','tax','move'];
+const PLK={util:'水道光熱費',car:'車両費',salary:'給料手当',bonus:'賞与',ot:'残業手当',legal:'法定福利費',rent:'地代家賃',hire:'求人広告費',welfare:'福利厚生・研修費',ad:'広告宣伝費',repair:'修繕費',other:'消耗品・雑費',interest:'支払利息',penalty:'違約金',fraud:'詐欺・不正による損失',retire:'退職金・解雇予告手当',tax:'追徴課税',move:'移転費用'};
+const SGA=['util','car','salary','bonus','ot','legal','rent','hire','welfare','ad','repair','other'],NOE=['interest'],EXT=['penalty','fraud','retire','tax','move'];
 const TITLES=[[-1e9,'赤字の会社'],[0,'町の小さな会社'],[150,'堅実な中小企業'],[400,'地域の優良企業'],[800,'注目の成長企業'],[1500,'上場企業'],[3000,'伝説の大企業']];
 const CAT={hr:['人事','c-hr'],deal:['契約','c-deal'],ringi:['稟議','c-ringi'],ot:['申請','c-ot'],leave:['届出','c-leave'],inv:['請求','c-inv'],bonus:['賞与','c-bonus']};
 const BONM=[0,.5,1,1.5,2];
@@ -451,7 +493,10 @@ const man=v=>(v<0?'-':'')+r1(Math.abs(v)).toLocaleString()+'万円';
 const yen=n=>Math.round(n).toLocaleString()+'円';
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2800)}
 function dataSeal(t,faint){const co=esc(S.name.replace(/株式会社|有限会社/g,'').slice(0,6)),nm=esc(S.pres.name.slice(0,4));return `<svg viewBox="0 0 84 84" class="dseal${faint?' faint':''}"><circle cx="42" cy="42" r="38" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 31h68M8 53h68" stroke="currentColor" stroke-width="2"/><text x="42" y="26" text-anchor="middle" font-size="11" fill="currentColor" font-weight="700">${co}</text><text x="42" y="47" text-anchor="middle" font-size="11" fill="currentColor" font-weight="700">${yr(t)}年${SEA[se(t)]}${dd(t)}日</text><text x="42" y="72" text-anchor="middle" font-size="15" fill="currentColor" font-family="Yuji Syuku,serif">${nm}</text></svg>`}
-let ink=0;
+let ink=0,held=false;
+const HANKO='<svg viewBox="0 0 40 60"><rect x="12" y="2" width="16" height="40" rx="8" fill="#6b4a33"/><rect x="14" y="6" width="3" height="30" rx="1.5" fill="#fff" opacity=".18"/><rect x="9" y="40" width="22" height="12" rx="3" fill="#4a3324"/><rect x="9" y="50" width="22" height="6" rx="2" fill="#b3362a"/></svg>';
+const PAD='<svg viewBox="0 0 60 40"><ellipse cx="30" cy="26" rx="27" ry="12" fill="#2b2420"/><ellipse cx="30" cy="22" rx="27" ry="12" fill="#3a2e28"/><ellipse cx="30" cy="21" rx="21" ry="8.5" fill="#c0392b"/><ellipse cx="25" cy="19" rx="7" ry="2.5" fill="#fff" opacity=".18"/></svg>';
+const stepTxt=()=>!held?'① ハンコをタップして持つ':!ink?'② 朱肉にトントンとつける（2回でくっきり）':'③ 書類の「決裁欄」の枠をタップして押す';
 function buzz(){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 function tick(m){S.min+=m;return true}
 
@@ -682,7 +727,7 @@ const TRB={
 /* ===== 1日の始まり ===== */
 function morning(){
   S.min=540;S.slow=1;S.cash0=S.cash;S.ni0=NI();S.dl=[];S.news=S.news||[];
-  if(dd(S.t)===1){spend('rent',rent(),`${SEA[se(S.t)]}の家賃・光熱費`);const sc=S.staff.filter(p=>p.role==='sales').length;if(sc)spend('car',sc*5,`社用車のリース・ガソリン代（${sc}台）`);if(S.debt){spend('interest',Math.ceil(S.debt*.01),'借入金の利息')}}
+  if(dd(S.t)===1){const sc=S.staff.filter(p=>p.role==='sales').length;if(sc)spend('car',sc*5,`社用車のリース・ガソリン代（${sc}台）`);if(S.debt){spend('interest',Math.ceil(S.debt*.01),'借入金の利息')}}
   S.orders=S.orders.filter(o=>{if(o.t<=S.t){const it=STOCK[o.k];S.stock[o.k]+=o.n*it.pack;spend('other',r1(o.n*it.pack*it.price/10000),`${it.n} ${o.n*it.pack}${it.u}`);S.news.push(`注文した${it.n}が届きました（${o.n*it.pack}${it.u}）`);return false}return true});
   S.apps.filter(c=>c.st==='wait'&&c.replyT<=S.t).forEach(c=>{if(c.acc){c.st='join';c.joinT=S.t+4;S.news.push(`${c.name}さんから内定承諾の連絡がありました。入社日は${dstr(c.joinT)}です`)}else{c.st='gone';S.news.push(`${c.name}さんから「ほかの会社に決めました」と内定辞退の連絡がありました`)}});
   S.apps=S.apps.filter(c=>c.st!=='gone');
@@ -756,7 +801,7 @@ function render(){
   const pend=S.docs.length+S.reports.length;
   $('#nav').innerHTML=`<button class="${office?'':'on'}" data-a="go" data-v="desk">社長室${pend?`<em>${pend}</em>`:''}</button><button class="${office?'on':''}" data-a="go" data-v="office">オフィス</button>`;
   const V={out:vOut,stock:vStock,desk:vDesk,tray:vTray,doc:vDoc,phone:vPhone,pc:vPC,hr:vHr,post:vPost,biz:vBiz,cal:vCal,org:vOrg,exp:vExp,office:vOffice,room:vRoom};
-  $('#panel').innerHTML=(V[S.view]||vDesk)();
+  $('#panel').innerHTML=WIN[S.view]?pcWin(S.view,V[S.view]()):(V[S.view]||vDesk)();
 }
 const crumb=(v,l)=>`<div class="crumb"><button data-a="go" data-v="${v}">‹ ${l}</button></div>`;
 function payEst(){const dl=PAYDAY-dd(S.t);if(dl<0)return null;return{dl,amt:Math.round(S.staff.reduce((a,p)=>a+p.sal*(p.mDays+dl+1)/30,0)*1.15)}}
@@ -839,7 +884,6 @@ function vDesk(){
   const pj=S.projs.map(p=>{const pct=Math.min(100,Math.round(p.done/p.work*100));return `<button class="person" data-a="room" data-k="${p.role}"><span class="tag r-${p.role}">${ROLE[p.role]}</span><div class="inf"><b style="font-size:15px">${esc(p.title)}</b><div class="prog" style="height:8px;margin-top:4px"><i class="${p.done>=p.work?'full':''}" style="width:${pct}%"></i></div></div><div class="rt">${p.done>=p.work?'完成':`あと${left(p)}日`}</div></button>`}).join('');
   const brk=Object.keys(S.broken).filter(k=>S.broken[k]).map(k=>FIX[k][0]);
   return `${deskHTML()}
-  <div class="deskbtns"><button data-a="go" data-v="tray">書類<small>未決 ${S.docs.length}件</small>${S.docs.length?`<em>${S.docs.length}</em>`:''}</button><button data-a="go" data-v="out">発送<small>待ち ${S.out.length}件</small>${S.out.length?`<em>${S.out.length}</em>`:''}</button><button data-a="go" data-v="phone">電話<small>報告 ${S.reports.length}件</small>${S.reports.length?`<em>${S.reports.length}</em>`:''}</button><button data-a="go" data-v="pc">パソコン<small>人事・経営など</small>${pc?`<em>${pc}</em>`:''}</button></div>
   ${news}${payNotice()}${brk.length?`<div class="notice red">故障中：${brk.join('・')}（修理の稟議が書類トレーにあります）</div>`:''}
   <h2>今日の予定<small>${dstr(S.t)}</small></h2><div class="card">${E.length?E.map(e=>`<div class="person"><span class="evt">${e[0]||'終日'}</span><div class="inf"><i class="ev-${e[2]} dot"></i> ${esc(e[1])}</div></div>`).join(''):'<div class="mute">予定はありません。</div>'}</div>
   <h2>進行中の仕事<small>${S.projs.length}件</small></h2><div class="card">${pj||'<div class="mute">進行中の仕事はありません。書類トレーの「契約」を決裁しましょう。</div>'}</div>`;
@@ -882,9 +926,9 @@ function vDoc(){
     else if(d.kind==='leave'){btn=`<button class="ok" data-a="appr" style="grid-column:1/-1"><span class="mini">承</span>承認する</button>`;hint='有給休暇は社員の権利です。届が出たら承認しましょう。'}
     else{btn=`<button class="no" data-a="rej"><span class="mini">戻</span>差し戻し</button><button class="ok" data-a="appr"><span class="mini">承</span>承認する</button>`;hint=d.kind==='ot'?'差し戻すと残業できず、本人のやる気が下がります。':'費用内訳と備考を、よく確かめてからハンコを。'}
   }
-  return crumb('tray','書類トレー')+`<div class="paper" id="doc"><div class="no"><span><span class="cat ${catOf(d)[1]}">${catOf(d)[0]}</span> No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
-  <div class="sealbox"><div class="lab">${esc(S.pres.name)}<br>決裁印</div><button class="slot" id="slot" data-a="appr">ここに<br>押す</button></div></div>
-  <div class="inkrow"><button class="inkpad" id="inkbtn" data-a="ink"><span class="pad"></span>朱肉<span class="idots" id="idots">${[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}</span></button><div class="small">朱肉をちょんちょんとつけて（2回でくっきり）、書類の枠をタップして押印</div></div>
+  return crumb('tray','書類トレー')+`<div class="paper ${held?'holding':''}" id="doc" data-a="paper"><div class="no"><span><span class="cat ${catOf(d)[1]}">${catOf(d)[0]}</span> No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
+  <div class="sealbox"><div class="lab">${esc(S.pres.name)}<br>決裁印</div><div class="slot" id="slot">決裁欄</div></div></div>
+  <div class="tools"><button class="hanko ${held?'on':''}" id="hkbtn" data-a="hold" aria-label="ハンコ">${HANKO}<span>${held?'持っている':'ハンコ'}</span></button><button class="inkpad2" id="inkbtn" data-a="ink" aria-label="朱肉">${PAD}<span class="idots" id="idots">${[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}</span></button><div class="small step" id="hstep">${stepTxt()}</div></div>
   <div class="stampbtns">${btn.replace(/<button class="ok"[^]*?<\/button>/,'')}</div>${hint?`<p class="hint">${hint}</p>`:''}`;
 }
 function vPhone(){
@@ -892,11 +936,24 @@ function vPhone(){
   ${S.reports.length?S.reports.map(r=>{const T=TRB[r.tid];return `<button class="choice" data-a="rpt" data-id="${r.id}"><span class="cat c-deal">${esc(T.c)}</span> ${esc(T.t)}<small>${esc(T.d(r.p))}</small></button>`}).join(''):'<div class="empty">報告は入っていません。</div>'}
   <p class="small">報告はその日のうちに対応しましょう。対応しないまま1日が終わると、いちばん下の選択肢になります。</p>`;
 }
-const APPS=[['hr','人事','#2f6fd0','人'],['post','求人','#e04a35','求'],['biz','経営','#0f7f86','経'],['cal','予定','#d4a21c','予'],['stock','備品・設備','#8a6a48','備'],['org','組織図','#22272b','組'],['exp','拡張','#7a5a8c','拡']];
+const ICO={
+ folder:'<svg viewBox="0 0 48 40"><path d="M2 8a3 3 0 0 1 3-3h13l4 4h21a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#e8b23a"/><path d="M2 14h44v21a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f6c94f"/></svg>',
+ xls:'<svg viewBox="0 0 40 48"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#cfd6dc"/><path d="M26 2v10h10" fill="#e6ebef"/><g stroke="#2f8f5a" stroke-width="1.4"><path d="M10 20h20M10 26h20M10 32h20M10 38h20M17 18v22M24 18v22"/></g><rect x="2" y="28" width="16" height="13" rx="2" fill="#2f8f5a"/><path d="M6 31l8 7M14 31l-8 7" stroke="#fff" stroke-width="2"/></svg>',
+ pdf:'<svg viewBox="0 0 40 48"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#cfd6dc"/><path d="M26 2v10h10" fill="#e6ebef"/><g fill="#9aa3ab"><rect x="10" y="18" width="20" height="2"/><rect x="10" y="23" width="16" height="2"/><rect x="10" y="28" width="18" height="2"/></g><rect x="2" y="32" width="22" height="11" rx="2" fill="#c8453a"/><text x="13" y="40.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">PDF</text></svg>',
+ cal:'<svg viewBox="0 0 44 44"><rect x="3" y="6" width="38" height="35" rx="5" fill="#fff" stroke="#cfd6dc"/><path d="M3 11a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v5H3z" fill="#d9534a"/><rect x="11" y="2" width="4" height="9" rx="2" fill="#7a8794"/><rect x="29" y="2" width="4" height="9" rx="2" fill="#7a8794"/><text x="22" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#33373c" font-family="sans-serif">DAY</text></svg>',
+ web:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#3d7fd1"/><g fill="none" stroke="#fff" stroke-width="1.8"><circle cx="22" cy="22" r="19"/><ellipse cx="22" cy="22" rx="8" ry="19"/><path d="M3 22h38M6 12h32M6 32h32"/></g></svg>',
+ box:'<svg viewBox="0 0 44 44"><path d="M4 14l18-9 18 9v20l-18 9-18-9z" fill="#c99a63"/><path d="M4 14l18 9 18-9M22 23v20" stroke="#a87b48" stroke-width="1.6" fill="none"/><path d="M13 9.5l18 9v6" stroke="#f3e3c8" stroke-width="3" fill="none"/></svg>',
+ bldg:'<svg viewBox="0 0 44 44"><rect x="8" y="6" width="22" height="36" fill="#7f97b2"/><rect x="30" y="18" width="10" height="24" fill="#9fb3c8"/><g fill="#e6eef6">'+[0,1,2,3,4].map(r=>[0,1].map(c=>`<rect x="${12+c*9}" y="${10+r*6.4}" width="5" height="4"/>`).join('')).join('')+'</g><rect x="16" y="36" width="6" height="6" fill="#4b5f75"/></svg>',
+ trash:'<svg viewBox="0 0 44 44"><path d="M10 12h24l-2 28H12z" fill="#dfe6ec" stroke="#9aa3ab"/><rect x="7" y="8" width="30" height="5" rx="2" fill="#b9c3cc"/><path d="M17 17v18M22 17v18M27 17v18" stroke="#9aa3ab" stroke-width="1.6"/></svg>',
+ mail:'<svg viewBox="0 0 44 44"><rect x="3" y="9" width="38" height="27" rx="3" fill="#fff" stroke="#cfd6dc"/><path d="M4 11l18 13 18-13" fill="none" stroke="#3d7fd1" stroke-width="2"/></svg>'};
+const DESK=[['hr','folder','人事・採用'],['post','web','求人サイト'],['biz','xls','決算書.xlsx'],['cal','cal','カレンダー'],['stock','xls','備品在庫表.xlsx'],['org','pdf','組織図.pdf'],['exp','folder','物件資料'],['trash','trash','ゴミ箱']];
+const WIN={hr:['folder','人事・採用'],post:['web','求人サイト - 求人の掲載'],biz:['xls','決算書.xlsx'],cal:['cal','カレンダー'],stock:['xls','備品在庫表.xlsx'],org:['pdf','組織図.pdf'],exp:['folder','物件資料']};
 function vPC(){
   const pc=S.apps.filter(c=>c.st==='doc'||(c.st==='iv'&&c.ivT===S.t)).length;
-  return crumb('desk','デスク')+`<div class="pcframe"><div class="pcscreen"><h2 style="margin-top:10px">社長のパソコン<small>${hm(S.min)}</small></h2><div class="apps">${APPS.map(([k,n,c,g])=>`<button data-a="go" data-v="${k}"><i style="background:${c}">${g}</i>${n}${k==='hr'&&pc?`（${pc}）`:''}</button>`).join('')}</div></div></div>`;
+  return crumb('desk','デスクにもどる')+`<div class="mon"><div class="scr2"><div class="dtop">${DESK.map(([k,ic,n])=>`<button class="dico" data-a="${k==='trash'?'trash':'go'}" data-v="${k}"><span class="ic">${ic==='cal'?ICO.cal.replace('DAY',dd(S.t)):ICO[ic]}${k==='hr'&&pc?`<em>${pc}</em>`:''}</span><span class="lb">${n}</span></button>`).join('')}</div>${taskbar()}</div></div><div class="stand"></div>`;
 }
+function taskbar(cur){return `<div class="tbar"><span class="st"><i></i><i></i><i></i><i></i></span>${cur?`<span class="tapp on">${ICO[WIN[cur][0]]}</span>`:''}<span class="tapp">${ICO.mail}</span><span class="clk">${hm(S.min)}<br>${yr(S.t)}年目 ${dstr(S.t)}</span></div>`}
+function pcWin(v,html){const w=WIN[v];return crumb('desk','デスクにもどる')+`<div class="mon"><div class="scr2 win"><div class="wbar"><span class="wi">${ICO[w[0]]}</span><b>${w[1]}</b><button class="wx" data-a="go" data-v="pc" aria-label="閉じる">×</button></div><div class="wbody">${html}</div>${taskbar(v)}</div></div><div class="stand"></div>`}
 function status(p){if(p.off)return '休み';if(p.busy)return '別の用事で手一杯';const pj=S.projs.find(x=>x.id===p.task);return pj?esc(pj.title):'手があいています'}
 function pRow(p){
   return `<button class="person" data-a="who" data-id="${p.id}">${av(p)}<div class="inf"><div class="nm">${esc(p.name)} ${rkTag(p)}</div><div class="sub">${ROLE[p.role]}・仕事力${sk(p)}・${status(p)}</div>
@@ -907,7 +964,7 @@ function vHr(){
   const card=(c,btn,info)=>`<div class="card"><div class="person" style="border:0;padding-top:0">${av(c,0,0)}<div class="inf"><div class="nm">${esc(c.name)}（${c.age}歳）</div><div class="sub">${esc(c.site||'')}</div><div class="sub">${info}</div></div><div class="rt">希望月給<b>${c.sal}万</b></div></div>${btn}</div>`;
   const grp=(list,f)=>RK.filter(k=>list.some(c=>c.role===k)).map(k=>`<h3 class="rh"><span class="tag r-${k}">${ROLE[k]}</span><small>在籍 ${cnt(k)}人</small></h3>`+list.filter(c=>c.role===k).map(f).join('')).join('');
   const today=S.apps.filter(c=>c.st==='iv'&&c.ivT===S.t),docs=S.apps.filter(c=>c.st==='doc'),ivs=S.apps.filter(c=>c.st==='iv'&&c.ivT>S.t),fin=S.apps.filter(c=>['pay','offerdoc','wait'].includes(c.st)),joins=S.apps.filter(c=>c.st==='join');
-  let h=crumb('pc','パソコン')+`<h2 style="margin-top:4px">人事</h2><div class="hc">${RK.map(k=>`<span class="tag r-${k}">${ROLE[k]} ${cnt(k)}人</span>`).join('')}</div>`;
+  let h=`<h2 style="margin-top:4px">人事</h2><div class="hc">${RK.map(k=>`<span class="tag r-${k}">${ROLE[k]} ${cnt(k)}人</span>`).join('')}</div>`;
   if(today.length)h+=`<h2>今日の面接</h2>`+grp(today,c=>card(c,`<button class="b2 ${c.met?'':'r'}" style="width:100%" data-a="iv" data-id="${c.id}">${c.met?'面接のつづき':'面接を始める（1時間）'}</button>`,`${c.ivTime}から面接`));
   if(fin.length)h+=`<h2>内定の手続き</h2>`+grp(fin,c=>card(c,c.st==='pay'?`<button class="b2 p" style="width:100%" data-a="iv" data-id="${c.id}">条件を決める</button>`:'',c.st==='offerdoc'?'採用通知書にハンコを押して、発送しましょう':c.st==='wait'?'返事待ち':'面接済み'));
   h+=`<h2>書類選考<small>${docs.length}人</small></h2>`+(docs.length?grp(docs,c=>card(c,`<button class="b2 p" style="width:100%" data-a="cv" data-id="${c.id}">履歴書を見る</button>`,`5日以内に連絡を（あと${c.until-S.t+1}日）`)):'<div class="empty">書類選考待ちの応募者はいません。<br>「求人」アプリで求人を出しましょう。</div>');
@@ -919,7 +976,7 @@ function vHr(){
 function vPost(){
   tmp.pr=tmp.pr||[];tmp.ps=tmp.ps||'hw';const site=SITES.find(x=>x.k===tmp.ps),tot=site.cost*tmp.pr.length;
   const posts=S.posts.map(p=>`<div class="person"><span class="tag r-${p.role}">${ROLE[p.role]}</span><div class="inf"><b>${SITES.find(x=>x.k===p.site).n}</b></div><div class="rt">掲載終了<b>${dstr(p.until)}</b></div></div>`).join('');
-  return crumb('pc','パソコン')+`<h2 style="margin-top:4px">求人を出す</h2>
+  return `<h2 style="margin-top:4px">求人を出す</h2>
   <div class="card"><p class="small" style="margin:0 0 6px">募集する職種（いくつでも）</p><div class="chips">${RK.map(k=>`<button class="chip ${tmp.pr.includes(k)?'on':''}" data-a="prole" data-k="${k}">${ROLE[k]}</button>`).join('')}<button class="chip" data-a="prole" data-k="all">全部えらぶ</button></div>
   <p class="small" style="margin:0 0 6px">求人サイト</p>${SITES.map(x=>`<button class="choice ${tmp.ps===x.k?'on':''}" data-a="psite" data-k="${x.k}">${x.n}<small>${x.d}</small></button>`).join('')}
   <button class="btn" data-a="postok" ${tmp.pr.length&&S.cash>=tot?'':'disabled'}>${tmp.pr.length?`${tmp.pr.map(k=>ROLE[k]).join('・')}を${site.n}に出す（${tot?tot+'万円':'無料'}）`:'職種をえらんでください'}</button></div>
@@ -931,7 +988,7 @@ function vBiz(){
   const its=ks=>ks.filter(k=>S.pl[k]).map(k=>row(PLK[k],S.pl[k],'ind')).join('');
   const ar=AR(),re=r1(S.retained+ni),h=S.hist.slice(-30),mx=Math.max(1,...h.map(x=>Math.abs(x.cash)));
   const rate=S.ptoG?Math.round(S.ptoT/S.ptoG*100):0,rv=S.reviews.slice(-6).reverse();
-  return crumb('pc','パソコン')+payNotice()+`<h2>経営の数字<small>${yr(S.t)}年目</small></h2><div class="kpi"><div>今期の純利益<b class="${ni<0?'minus':''}">${ni.toLocaleString()}万</b></div><div>現金<b class="${S.cash<0?'minus':''}">${r1(S.cash).toLocaleString()}万</b></div><div>知名度<b>${S.rep}</b></div></div>
+  return payNotice()+`<h2>経営の数字<small>${yr(S.t)}年目</small></h2><div class="kpi"><div>今期の純利益<b class="${ni<0?'minus':''}">${ni.toLocaleString()}万</b></div><div>現金<b class="${S.cash<0?'minus':''}">${r1(S.cash).toLocaleString()}万</b></div><div>知名度<b>${S.rep}</b></div></div>
   <h2>取引先からの評価<small>直近10件の平均 ${stars().toFixed(1)}</small></h2><div class="card">${rv.length?rv.map(x=>`<div class="person"><div class="inf"><b>${esc(x.c)}</b><div class="sub">${esc(x.j)}・${dstr(x.t)}</div></div><div class="rt"><b class="star">${starStr(x.s)}</b></div></div>`).join(''):'<div class="mute">まだ評価はありません。</div>'}</div>
   <h2>損益計算書<small>${yr(S.t)}年目・単位：万円</small></h2>
   <div class="card"><table class="tbl">${row('売上高',S.pl.sales||0,'top')}<tr><td colspan="2" class="small">販売費及び一般管理費</td></tr>${its(SGA)}${row('販管費 計',sga,'ind')}${row('営業利益',op,'sum')}${its(NOE)}${row('経常利益',ord,'sum')}${its(EXT)}${row('当期純利益',ni,'sum top')}</table></div>
@@ -953,7 +1010,8 @@ function events(t){
   S.recv.forEach(r=>{if(r.due===t)E.push(['','入金予定：'+r.client+`（${r.amt}万円）`,'money'])});
   S.staff.forEach(p=>{if(p.offDays.includes(t))E.push(['','有給：'+p.name+'さん','off'])});
   S.posts.forEach(p=>{if(p.until===t)E.push(['',`求人掲載終了：${ROLE[p.role]}（${SITES.find(x=>x.k===p.site).n}）`,'post'])});
-  if(dd(t)===1)E.push(['9:00','家賃・利息の支払い','money']);
+  if(dd(t)===1)E.push(['9:00','社用車・利息の支払い','money']);
+  if(dd(t)===30)E.push(['','家賃・水道光熱費の支払い（月末）','money']);
   if(dd(t)===PAYDAY)E.push(['','給料日'+((se(t)===1||se(t)===3)?'・賞与支給日':''),'pay']);
   if(se(t)===3&&dd(t)===30)E.push(['','決算日','kessan']);
   return E.sort((a,b)=>(a[0]||'99').localeCompare(b[0]||'99'));
@@ -963,7 +1021,7 @@ function vCal(){
   const cells=Array.from({length:30},(_,i)=>{const t=base+i+1,E=events(t),dots=[...new Set(E.map(e=>e[2]))].slice(0,4).map(k=>`<i class="ev-${k}"></i>`).join('');
     return `<button class="day ${t===S.t?'today':''} ${t<S.t?'past':''} ${i+1===S.calSel?'sel':''}" data-a="calday" data-n="${i+1}"><span>${i+1}</span><span class="dots">${dots}</span></button>`}).join('');
   const E=events(sel);
-  return crumb('pc','パソコン')+`<div class="calhead"><button class="b2" data-a="calmv" data-n="-1" ${sea<=0?'disabled':''}>‹</button><b>${yr(S.t)}年目 ${SEA[sea]}</b><button class="b2" data-a="calmv" data-n="1" ${sea>=3?'disabled':''}>›</button></div>
+  return `<div class="calhead"><button class="b2" data-a="calmv" data-n="-1" ${sea<=0?'disabled':''}>‹</button><b>${yr(S.t)}年目 ${SEA[sea]}</b><button class="b2" data-a="calmv" data-n="1" ${sea>=3?'disabled':''}>›</button></div>
   <div class="calgrid">${cells}</div>
   <div class="legend"><span><i class="ev-iv"></i>面接</span><span><i class="ev-due"></i>納期</span><span><i class="ev-deal"></i>返答期限</span><span><i class="ev-money"></i>お金</span><span><i class="ev-pay"></i>給料日</span><span><i class="ev-off"></i>有給</span><span><i class="ev-join"></i>入社</span></div>
   <h2>${SEA[sea]} ${S.calSel}日の予定${sel===S.t?'<small>今日</small>':''}</h2><div class="card">${E.length?E.map(e=>`<div class="person"><span class="evt">${e[0]||'終日'}</span><div class="inf"><i class="ev-${e[2]} dot"></i> ${esc(e[1])}</div></div>`).join(''):'<div class="mute">予定はありません。</div>'}</div>`;
@@ -981,7 +1039,7 @@ function vStock(){
     return `<div class="person"><div class="inf"><b>${it.n}</b><div class="sub ${n<it.min?'minus':''}">在庫 ${n}${it.u}（目安 ${it.min}${it.u}以上）${od?`・注文中 ${od}${it.u}`:''}</div><div class="sub">${it.pk}で ${yen(it.price*it.pack)}</div></div><div class="qty"><button data-a="qn" data-k="${k}" data-n="-1">−</button><b>${q}</b><button data-a="qn" data-k="${k}" data-n="1">＋</button></div></div>`}).join('');
   const tot=Object.keys(tmp.q).reduce((a,k)=>a+(tmp.q[k]||0)*STOCK[k].price*STOCK[k].pack,0);
   const eq=[['コピー機',S.broken.copy],['パソコン',S.broken.pc],['エアコン',S.broken.ac]];
-  return crumb('pc','パソコン')+`<h2 style="margin-top:4px">備品の在庫</h2><div class="card">${rows}</div>
+  return `<h2 style="margin-top:4px">備品の在庫</h2><div class="card">${rows}</div>
   <div class="card"><b>注文書</b><p class="small" style="margin:4px 0 8px">数量は「セット」単位です。合計 ${yen(tot)}（届いた日に支払い）</p><div class="row">${g?`<button class="b2 p" data-a="ordga" ${tot?'':'disabled'}>総務の${esc(g.ln)}さんに発注を頼む</button>`:''}<button class="b2" data-a="ordself" ${tot?'':'disabled'}>自分で電話して発注（20分）</button></div></div>
   <h2>設備</h2><div class="card">${eq.map(([n,b])=>`<div class="person"><div class="inf"><b>${n}</b></div><div class="rt"><b class="${b?'minus':'plus'}">${b?'故障中':'正常'}</b></div></div>`).join('')}<div class="person"><div class="inf"><b>社用車</b><div class="sub">営業1人に1台。リースとガソリン代で1台 月5万円</div></div><div class="rt"><b>${S.staff.filter(p=>p.role==='sales').length}台</b></div></div></div>
   <p class="small">コピー用紙やトナーが切れると事務の仕事が半分に、お茶が切れると社員のやる気が少しずつ下がります。封筒と切手がないと書類を発送できません。総務がいると、在庫が減ったときに発注の稟議を出してくれます。</p>`;
@@ -991,14 +1049,14 @@ function vOrg(){
   const bu=S.staff.find(p=>p.pos===2);
   const depts=DEPTS.map(k=>{const m=S.staff.filter(p=>p.role===k);if(!m.length)return '';const ka=m.filter(p=>p.pos===1),rest=m.filter(p=>p.pos!==1&&p.pos!==2);
     return `<div class="item"><div class="dept"><span class="tag r-${k}">${ROLE[k]}部</span>　${m.length}人</div>${ka.map(p=>`<div style="margin:4px 0">${node(p,'<br><small>課長</small>')}</div>`).join('')}<div class="mem">${rest.map(p=>node(p)).join('')}</div></div>`}).join('');
-  return crumb('pc','パソコン')+`<h2 style="margin-top:4px">組織図<small>${esc(S.name)}</small></h2><div class="card org">
+  return `<h2 style="margin-top:4px">組織図<small>${esc(S.name)}</small></h2><div class="card org">
   <span class="node">${av(presP(S.pres.g))}<span><b>${esc(S.pres.name)}</b><br><small>代表取締役社長</small></span></span>
   <div class="lv">${bu?`<div class="item">${node(bu,'<br><small>部長</small>')}<div class="lv">${depts}</div></div>`:depts||'<div class="item mute">社員はまだいません</div>'}</div></div>
   <p class="small">役職は決算のあと、新しい年の始めに決めます。</p>`;
 }
 function vExp(){
   const cur=OFF[S.lv];
-  return crumb('pc','パソコン')+`<h2 style="margin-top:4px">会社の拡張</h2><div class="card"><b>いまのオフィス：${cur.n}</b><p class="small" style="margin:4px 0 0">社員の上限 ${cur.cap}人・家賃 毎月${cur.rent}万円</p></div>
+  return `<h2 style="margin-top:4px">会社の拡張</h2><div class="card"><b>いまのオフィス：${cur.n}</b><p class="small" style="margin:4px 0 0">社員の上限 ${cur.cap}人・家賃 毎月${cur.rent}万円</p></div>
   ${OFF.map((o,i)=>i<=S.lv?'':`<div class="card"><b>${o.n}</b><p class="small" style="margin:4px 0 8px">社員の上限 ${o.cap}人・家賃 毎月${o.rent}万円・移転費用 ${o.cost}万円</p><button class="b2 ${i===S.lv+1?'r':''}" style="width:100%" data-a="move" data-n="${i}" ${i!==S.lv+1||S.cash<o.cost?'disabled':''}>${i===S.lv+1?(S.cash<o.cost?'資金が足りません':'ここへ移転する'):'先に1つ前の段階へ'}</button></div>`).join('')||'<div class="empty">これ以上は拡張できません。立派な会社になりました！</div>'}
   <p class="small">移転すると、雇える人数が増え、オフィスの部屋も広くなります。家賃も上がるので、仕事を十分に取れるようになってから移転しましょう。</p>`;
 }
@@ -1115,16 +1173,27 @@ function rejSheet(){
 
 /* ===== 書類の処理 ===== */
 function nextDoc(){const list=S.docs.filter(d=>S.filter==='all'||d.kind===S.filter);if(list.length){S.docSel=list[0].id;S.view='doc'}else S.view='tray'}
-function stampDoc(ok,label,after){
+function stampDoc(ok,label,after,placed){
   busy=true;buzz();const sl=$('#slot'),faint=ok&&ink<2;
-  if(sl)sl.outerHTML=ok?`<div class="seal2${faint?' faint':''}">${dataSeal(S.t,faint)}</div>`:`<div class="seal rej">${label}</div>`;
-  ink=0;
-  setTimeout(()=>{const el=$('#doc');if(el)el.classList.add('gone')},650);
-  setTimeout(()=>{const m=after();busy=false;nextDoc();save();render();scrollTo(0,0);if(m)toast((faint?'（少しかすれましたが有効です）':'')+m)},1000);
+  if(!placed&&sl)sl.outerHTML=ok?`<div class="seal2${faint?' faint':''}">${dataSeal(S.t,faint)}</div>`:`<div class="seal rej">${label}</div>`;
+  if(ok)ink=0;
+  setTimeout(()=>{const el=$('#doc');if(el)el.classList.add('gone')},750);
+  setTimeout(()=>{const m=after();busy=false;nextDoc();save();render();const el=$('#doc');if(el)el.classList.add('flip');if(m)toast((faint?'（少しかすれましたが有効です）':'')+m)},1100);
 }
+function pressAt(e,paper){
+  if(busy)return;
+  if(!held)return toast('まずハンコを持ってください（下のハンコをタップ）');
+  if(!ink){const k=$('#inkbtn');if(k){k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake')}return toast('ハンコに朱肉をつけてください')}
+  const pr=paper.getBoundingClientRect(),x=e.clientX-pr.left,y=e.clientY-pr.top,sr=$('#slot').getBoundingClientRect(),m=16;
+  const inside=e.clientX>sr.left-m&&e.clientX<sr.right+m&&e.clientY>sr.top-m&&e.clientY<sr.bottom+m,faint=ink<2;
+  const el=document.createElement('div');el.className='seal2 placed'+(faint?' faint':'');el.style.left=(x-44)+'px';el.style.top=(y-44)+'px';el.innerHTML=dataSeal(S.t,faint);paper.appendChild(el);
+  if(!inside){ink=Math.max(0,ink-1);buzz();toast('押す場所が違います。「決裁欄」の枠の中に押してください');setTimeout(()=>el.remove(),1000);updTools();return}
+  const sl=$('#slot');if(sl)sl.textContent='';approve(el);
+}
+function updTools(){const d=$('#idots');if(d)d.innerHTML=[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('');const h=$('#hstep');if(h)h.textContent=stepTxt();const b=$('#hkbtn');if(b){b.classList.toggle('on',held);b.querySelector('span').textContent=held?'持っている':'ハンコ'}const p=$('#doc');if(p)p.classList.toggle('holding',held)}
 const rmDoc=d=>{S.docs=S.docs.filter(x=>x!==d)};
-function approve(){
-  const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;
+function approve(placed){
+  const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;if(!placed){toast('ハンコを持って、朱肉をつけて、決裁欄に押してください');return}
   if(!ink){toast('先に朱肉をつけてください（朱肉をタップ）');const k=$('#inkbtn');if(k){k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake')}return}
   tick(d.kind==='deal'?15:d.kind==='bonus'?30:10);
   stampDoc(true,'',()=>{
@@ -1145,7 +1214,7 @@ function approve(){
     if(d.eff==='rep4'){S.rep+=4;return '知名度が4上がりました'}
     if(d.eff==='raise'&&w){w.sal+=2;w.mood=100;return `${w.name}さん、やる気満々！`}
     return '承認しました';
-  });
+  },placed);
 }
 function backDoc(){
   const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;if(!tick(10))return;closeSheet();
@@ -1212,6 +1281,7 @@ function endDay(){
     L.push({t:`${pj.title}　${pj.done}／${pj.work}`});return true;
   });
   S.recv=S.recv.filter(r=>{if(r.due&&r.due<=S.t){gain(r.amt,`入金：${r.client}`);return false}return true});
+  if(dd(S.t)===30){spend('rent',rent(),`${SEA[se(S.t)]}の家賃（月末払い）`);spend('util',r1(3+S.staff.length*.6),`${SEA[se(S.t)]}の水道光熱費（月末払い）`)}
   if(dd(S.t)===PAYDAY&&S.staff.length){
     let tot=0;S.staff.forEach(p=>{tot+=r1(p.sal*p.mDays/30);p.mDays=0;p.mood=cl(p.mood+5,0,100)});
     spend('salary',tot,'給料の支払い');spend('legal',tot*.15,'社会保険料（会社負担）');
@@ -1277,6 +1347,7 @@ document.addEventListener('click',e=>{
   if(a==='again'){S=null;closeSheet();render();scrollTo(0,0);return}
   if(!S)return;
   if(a==='go'){S.view=b.dataset.v;if(S.view==='cal'){S.calOff=0;S.calSel=dd(S.t)}if(S.view==='post')tmp={};save();render();scrollTo(0,0)}
+  else if(a==='trash'){toast('ゴミ箱は空です')}
   else if(a==='room'){S.view='room';S.room=b.dataset.k;render();scrollTo(0,0)}
   else if(a==='close')closeSheet();
   else if(a==='filt'){S.filter=b.dataset.k;render()}
@@ -1326,7 +1397,9 @@ document.addEventListener('click',e=>{
   else if(a==='calday'){S.calSel=+b.dataset.n;render()}
   else if(a==='end'){if(!busy&&!locked())endConfirm()}
   else if(a==='endok'){if(!busy&&!locked()){closeSheet();endDay()}}
-  else if(a==='ink'){ink=Math.min(3,ink+1);buzz();const d=$('#idots');if(d)d.innerHTML=[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('');const k=$('#inkbtn');if(k){k.classList.remove('dip');void k.offsetWidth;k.classList.add('dip')}}
+  else if(a==='ink'){if(!held)return toast('まずハンコを持ってください');ink=Math.min(3,ink+1);buzz();updTools();const k=$('#hkbtn');if(k){k.classList.remove('dip');void k.offsetWidth;k.classList.add('dip')}}
+  else if(a==='hold'){held=!held;if(!held)ink=0;updTools()}
+  else if(a==='paper'){pressAt(e,b)}
   else if(a==='mail'){const o=S.out.find(x=>x.id===id);if(!o)return;if(!mail(o))return toast('封筒か切手の在庫がありません。備品を注文しましょう');tick(5);save();render();toast(`${o.to}様あてに${OUTL[o.type]}を発送しました`)}
   else if(a==='mailall'){let n=0;S.out.filter(o=>!o.ga).forEach(o=>{if(mail(o)){n++;tick(5)}});save();render();toast(n?`${n}通を発送しました`:'封筒か切手の在庫がありません')}
   else if(a==='mailga'){const o=S.out.find(x=>x.id===id);if(o){o.ga=1;save();render();toast('総務に発送を頼みました')}}
