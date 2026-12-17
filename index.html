@@ -100,7 +100,7 @@ button:disabled{opacity:.4;cursor:default}
 .stats b{font-size:18px;white-space:nowrap}.stats b.neg{color:var(--red)}
 .star{color:#e0a10b;letter-spacing:-1px}
 .nav{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1.5px solid var(--line)}
-.nav .wrap{display:grid;grid-template-columns:1fr 1fr;padding:6px 16px;gap:6px}
+.nav .wrap{display:grid;grid-template-columns:1fr 1fr 44px;padding:6px 16px;gap:6px}
 .nav button{min-height:44px;border-radius:12px;font-weight:700;color:var(--mute);font-size:16px}
 .nav button.on{background:var(--ink);color:var(--card)}
 .nav em{font-style:normal;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px;vertical-align:2px}
@@ -387,7 +387,16 @@ h2{color:var(--ink)}
 .pad2{width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;user-select:none}.pad2 svg{width:76px;height:50px}
 .pad2.shake{animation:shake .4s}
 .hkfloat{position:fixed;z-index:50;width:44px;height:66px;margin:-66px 0 0 -22px;pointer-events:none;filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));transform:rotate(-8deg)}
-.hkfloat svg{width:100%;height:100%}.hkfloat.dab{animation:dab .3s}@keyframes dab{50%{transform:translateY(10px) rotate(0) scale(.95)}}
+.hkfloat svg{width:100%;height:100%}
+.hkfloat .ik{position:absolute;left:8px;right:8px;bottom:-2px;height:9px;border-radius:50%;background:#d8382c;opacity:0;transition:opacity .2s;box-shadow:0 0 6px #e0453a}
+.pad2{position:relative}.pad2.hit svg{animation:padhit .35s}@keyframes padhit{40%{transform:scaleY(.82) scaleX(1.06)}}
+.pad2 .spl{position:absolute;left:50%;top:40%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#d8382c;pointer-events:none;animation:spl .5s ease-out forwards}@keyframes spl{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.padlab{font-size:12px;font-weight:700;color:var(--mute)}
+.inkpop{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px);white-space:nowrap;background:#fff;border:2px solid var(--red);color:var(--red);font-size:13px;padding:3px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}.inkpop.on{opacity:1;transform:translate(-50%,-4px)}.inkpop.ok{background:var(--red);color:#fff}
+.tut{background:#fffaf0;border:2px solid #f0a73a;border-radius:16px;padding:12px 14px;margin:12px 0;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}.tuh{display:flex;align-items:center;gap:8px;font-size:14px}.tuh span{margin-left:auto;font-size:12px;color:var(--mute)}.tut p{margin:8px 0;font-size:15px;line-height:1.6}.tut .row{display:flex;gap:8px;align-items:center}.b2.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;box-shadow:none}
+.tut-hl{animation:tuthl 1.2s infinite!important;outline:3px solid #f0a73a!important;outline-offset:2px;border-radius:12px}@keyframes tuthl{50%{outline-color:rgba(240,167,58,.2);box-shadow:0 0 0 8px rgba(240,167,58,.3)}}
+#nav .qbtn{padding:0;font-weight:800;border:1.5px solid var(--line);color:var(--ink)}.gh{margin:14px 0 4px;font-size:15px}.gl{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
+.hkfloat.dab{animation:dab .3s}@keyframes dab{50%{transform:translateY(10px) rotate(0) scale(.95)}}
 .paper.aim{outline:2px dashed var(--red);outline-offset:4px}
 .seal.placed2{position:absolute;width:84px;height:84px;z-index:3;font-size:24px;border-color:var(--red)!important;color:var(--red)!important}
 .step{margin:2px 0 10px;line-height:1.6}
@@ -858,13 +867,13 @@ function morning(){
 function newGame(pn,name,g,diff,style){
   const D=DIFF[diff];
   S={pres:{name:pn,g},name,diff,style,t:1,min:540,cash:D.cash,rep:10,brand:10,retained:0,lv:0,staff:[],apps:[],posts:[],docs:[],recv:[],slow:1,nid:1,done:0,fail:0,view:'desk',pl:{},pl0:{},hist:[],reviews:[],ptoT:0,ptoG:0,stage:null,news:[],later:[],sched:[],reports:[],broken:{},calOff:0,calSel:1,years:[],dl:[],filter:'all',out:[],sup:[],stock:{env:60,kitte:50,paper:15,toner:4,tea:8},
-    prods:[],po:[],co:[],ap:[],loans:[],eq:[],eqb:{},dev:[],taxDue:0,focus:'none',months:[],y:{},riv:[{n:'文具のアオバ',s:850},{n:'オフィスミナト',s:1100},{n:'北斗ステーショナリー',s:650}]};
+    tut:0,prods:[],po:[],co:[],ap:[],loans:[],eq:[],eqb:{},dev:[],taxDue:0,focus:'none',months:[],y:{},riv:[{n:'文具のアオバ',s:850},{n:'オフィスミナト',s:1100},{n:'北斗ステーショナリー',s:650}]};
   [[0,0,3000],[0,2,1500],[0,3,2500],[0,4,4000]].forEach(([gi,ii,st])=>S.prods.push(mkProd(gi,ii,st)));
   S.capital=r1(S.cash+invVal());
   const mk=(r,ag,rk,t,pos)=>{const p=person(r,ag,rk,t);p.att=Math.max(p.att,3);p.mood=70;p.pto=10;S.ptoG+=10;if(pos){p.pos=pos;p.sal+=ALLOW[pos]}return p};
   S.staff.push(mk('sales',2,1,'majime',2),mk('sales',1,0,'moodmk'),mk('sales',0,0,'futsu'),mk('rd',2,1,'shokunin',2),mk('rd',0,0,'yashin'),mk('mkt',1,0,'sewa'),mk('buy',2,0,'majime'),mk('acc',2,0,'majime'),mk('ga',1,0,'futsu'),mk('log',1,0,'tairyoku'),mk('log',0,0,'occho'));
   S.news.push(`${name}を創業しました！ 社員11人・7部署の商品企画・販売会社です。最初の商品は文房具4種類。書類トレーに法人からの注文が届いています`);
-  morning();save();render();
+  morning();save();render();scrollTo(0,0);
 }
 /* ===== 表示 ===== */
 function render(){
@@ -885,9 +894,45 @@ function render(){
   $('#stats').innerHTML=`<div><small>現金</small><b class="${S.cash<50?'neg':''}">${man(S.cash)}</b></div><div><small>評価</small><b class="star">${starStr(stars())}</b></div><div><small>社員</small><b>${S.staff.length}／${CAP()}人</b></div>`;
   const office=S.view==='office'||S.view==='room';
   const pend=S.docs.length+S.reports.length;
-  $('#nav').innerHTML=`<button class="${office?'':'on'}" data-a="go" data-v="desk">社長室${pend?`<em>${pend}</em>`:''}</button><button class="${office?'on':''}" data-a="go" data-v="office">オフィス</button>`;
+  $('#nav').innerHTML=`<button class="${office?'':'on'}" data-a="go" data-v="desk">社長室${pend?`<em>${pend}</em>`:''}</button><button class="${office?'on':''}" data-a="go" data-v="office">オフィス</button><button class="qbtn" data-a="guide" aria-label="使い方">？</button>`;
   const V={prod:vProd,ord:vOrd,bank:vBank,riv:vRiv,save:vSave,out:vOut,stock:vStock,desk:vDesk,tray:vTray,doc:vDoc,phone:vPhone,pc:vPC,hr:vHr,post:vPost,biz:vBiz,cal:vCal,org:vOrg,exp:vExp,office:vOffice,room:vRoom};
-  $('#panel').innerHTML=WIN[S.view]?pcWin(S.view,V[S.view]()):(V[S.view]||vDesk)();
+  $('#panel').innerHTML=tutHTML()+(WIN[S.view]?pcWin(S.view,V[S.view]()):(V[S.view]||vDesk)());tutHl();
+}
+const TUT=[
+ {t:'社長、創業おめでとうございます！ 総務の{g}です。しばらく、社長のお仕事をご案内しますね。ここは社長室。机の上の物をタップして仕事をします。',btn:'はい'},
+ {t:'さっそく電話が鳴っています（赤い数字は件数です）。左の電話をタップしてください。',hl:'.hs[data-v=phone]',done:()=>S.view==='phone'},
+ {t:'月初の経営会議の報告です。タップして、今月会社として何に力を入れるか選んでください。迷ったら「営業強化」がおすすめです。',hl:'[data-a=rpt]',done:()=>!S.reports.some(r=>r.tid==='meeting')},
+ {t:'次は書類です。上の「社長室」で戻って、右側の書類の山をタップしてください。',hl:'#nav [data-v=desk],.hs[data-v=tray]',done:()=>S.view==='tray'},
+ {t:'書類トレーです。赤い「契約」は営業が取ってきた法人からの注文。いちばん上の契約書を開いてください。',hl:'[data-a=open]',done:()=>S.view==='doc'},
+ {t:'商品・数量・金額・納期・在庫を確かめたら、ハンコです。下の「決裁印」を指で押さえたまま朱肉までスライドしてトントン（2回）→ そのまま書類の「決裁欄」まで運んで指をはなしてください。断るときは「見送印」で同じように押します。',hl:'.hk[data-hk=ok],#slot',done:()=>S.co.length>0||S.view!=='doc'&&!S.docs.some(d=>d.kind==='deal')},
+ {t:'契約成立です！ 契約書の控えは郵送します。上の「社長室」で戻って、右下の発送トレーをタップしてください。',hl:'#nav [data-v=desk],.hs[data-v=out]',done:()=>S.view==='out'},
+ {t:'「封筒に入れて発送」を押しましょう。総務に頼むと、終業時にまとめて送ってくれます。',hl:'[data-a=mail],[data-a=mailga]',done:()=>!S.out.some(o=>o.type==='contract'&&!o.ga)},
+ {t:'次はパソコンです。上の「社長室」で戻って、真ん中のモニターをタップしてください。',hl:'#nav [data-v=desk],.hs.screen',done:()=>S.view==='pc'},
+ {t:'これが社長のパソコン。アイコンをタップするとアプリが開きます。まず「商品在庫.xlsx」を開いてください。',hl:'[data-v=prod]',done:()=>S.view==='prod'},
+ {t:'商品ごとの在庫と売れ行きです。足りなくなりそうなら「発注」。在庫が減ると購買部から発注の稟議も届きます。右上の「×」で閉じてください。',hl:'.wx',done:()=>S.view==='pc'},
+ {t:'社員を増やすときは「求人サイト」です。開いてみてください。',hl:'[data-v=post]',done:()=>S.view==='post'},
+ {t:'募集する部署とサイトを選んで出すと、数日で応募が届きます。届いた履歴書は「人事・採用」で書類選考→面接→採用通知、と進めます。今は人が足りているので、出さなくても大丈夫です。×で閉じてください。',hl:'.wx',done:()=>S.view==='pc'},
+ {t:'ほかにも「受注一覧」「決算書」「銀行（融資）」「カレンダー」などがあります。では、上の「オフィス」を見てみましょう。',hl:'#nav [data-v=office]',done:()=>S.view==='office'||S.view==='room'},
+ {t:'各部署の「忙しさ」です。100%が適正、130%を超えたら人手不足なので求人を。部屋をタップすると社員の様子が見られます。上の「社長室」に戻ってください。',hl:'#nav [data-v=desk]',done:()=>S.view==='desk'},
+ {t:'残りの書類にもハンコを押したら、画面下の「今日の業務を終える」を押してください。1日の結果（日報）が出ます。書類は明日に回してもかまいません。',hl:'[data-a=end]',done:()=>S.t>1},
+ {t:'2日目です！ 毎日の流れは ①お知らせを読む ②電話の報告に対応 ③書類にハンコ ④発送 ⑤業務を終える、です。月末は月次決算、冬30日が決算日。困ったら上の「？」で使い方を見られます。がんばりましょう、社長！',btn:'案内を終わる'}];
+function tutHTML(){
+  if(S.tut==null||S.tut<0)return '';let g=0;while(S.tut<TUT.length&&TUT[S.tut].done&&TUT[S.tut].done()&&g++<20)S.tut++;
+  if(S.tut>=TUT.length){S.tut=-1;return ''}
+  const st=TUT[S.tut],sec=gaStaff()[0]||S.staff[0];
+  return `<div class="tut"><div class="tuh">${sec?av(sec):''}<b>${sec?esc(sec.ln):''}（秘書）</b><span>${S.tut+1}／${TUT.length}</span></div><p>${esc(st.t.replace('{g}',sec?sec.name:''))}</p><div class="row">${st.btn?`<button class="b2 p" data-a="tutnext">${st.btn}</button>`:''}<button class="b2 lnk" data-a="tutskip">案内を飛ばす</button></div></div>`;
+}
+function tutHl(){if(S.tut==null||S.tut<0)return;const st=TUT[S.tut];if(!st||!st.hl)return;st.hl.split(',').forEach(q=>{const el=document.querySelector(q);if(el)el.classList.add('tut-hl')})}
+function guideSheet(){
+  openSheet(`<h3>使い方</h3>
+  <h4 class="gh">1日の流れ</h4><ol class="gl"><li>お知らせを読む（社長室の下）</li><li>電話の報告に対応（対応期限あり）</li><li>書類トレーの書類にハンコ（契約・企画・稟議・申請・請求）</li><li>発送トレーの郵便を発送</li><li>「今日の業務を終える」で日報</li></ol>
+  <h4 class="gh">どこで何をする？</h4><ul class="gl">
+  <li><b>電話</b>：会議・トラブル・取引先からの連絡</li><li><b>書類</b>：ハンコを押して決裁。押さないと何も進みません</li><li><b>発送トレー</b>：契約書の控え・請求書・採用通知の郵送</li><li><b>棚</b>：コピー用紙・封筒・切手などの備品</li><li><b>カレンダー</b>：面接・納期・入金・支払いの予定</li>
+  <li><b>パソコン</b>：商品在庫（発注・価格）、受注一覧、決算書、銀行（融資）、人事・採用（応募者・面接・社員）、求人サイト、ライバル調査、組織図、物件資料（移転）、セーブデータ</li>
+  <li><b>オフィス</b>：部署ごとの忙しさと社員の様子。社員をタップすると昇給や退職勧奨も</li></ul>
+  <h4 class="gh">お金のしくみ</h4><ul class="gl"><li>売上は出荷した日に計上。代金は翌月末（ネット販売は15日後）に入金</li><li>仕入れの代金は翌月末払い。給料は25日、家賃・光熱費・融資の返済は月末</li><li>利益が出ていても現金がなくなると倒産。足りなければパソコンの「銀行」で融資を</li></ul>
+  <h4 class="gh">社員を増やすには</h4><ol class="gl"><li>パソコン「求人サイト」で部署とサイトを選んで求人</li><li>数日で応募 →「人事・採用」で履歴書を見て書類選考</li><li>面接の日時を決め、当日に面接</li><li>採用通知書にハンコ → 発送 → 返事が来たら入社</li></ol>
+  <div class="row"><button class="b2" data-a="tutagain">案内をもう一度見る</button><button class="b2 p" data-a="close">閉じる</button></div>`);
 }
 const crumb=(v,l)=>`<div class="crumb"><button data-a="go" data-v="${v}">‹ ${l}</button></div>`;
 function payEst(){const dl=PAYDAY-dd(S.t);if(dl<0)return null;return{dl,amt:Math.round(S.staff.reduce((a,p)=>a+p.sal*(p.mDays+dl+1)/30,0)*1.15)}}
@@ -1021,7 +1066,7 @@ function vDoc(){
   }
   return crumb('tray','書類トレー')+`<div class="paper" id="doc"><div class="no"><span><span class="cat ${catOf(d)[1]}">${catOf(d)[0]}</span> No.${d.id}</span><span>${dstr(S.t)}</span></div><h3>${esc(d.t)}</h3>${routeRow(d)}${body}
   <div class="sealbox"><div class="lab">${esc(S.pres.name)}<br>決裁印</div><div class="slot" id="slot">決裁欄</div></div></div>
-  <div class="tools fx"><div class="hk" data-hk="ok" aria-label="決裁印">${HANKO}<span>決裁印</span></div>${ngLab(d)?`<div class="hk ng" data-hk="ng" aria-label="${ngLab(d)}印">${HANKO_NG}<span>${ngLab(d)}印</span></div>`:''}<div class="pad2" id="pad">${PAD}<span class="idots" id="idots">${[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}</span></div></div><p class="small step" id="hstep">ハンコを指で持ったまま朱肉までスライドしてトントン（2回でくっきり）→ そのまま書類の「決裁欄」まで運んで、指をはなして押印。${ngLab(d)?`断るときは「${ngLab(d)}印」で同じように押します。`:''}</p>
+  <div class="tools fx"><div class="hk" data-hk="ok" aria-label="決裁印">${HANKO}<span>決裁印</span></div>${ngLab(d)?`<div class="hk ng" data-hk="ng" aria-label="${ngLab(d)}印">${HANKO_NG}<span>${ngLab(d)}印</span></div>`:''}<div class="pad2" id="pad">${PAD}<span class="padlab">朱肉</span><b class="inkpop" id="inkpop"></b></div></div><p class="small step" id="hstep">ハンコを指で押さえたまま朱肉までスライドしてトントン（2回でくっきり）→ そのまま書類の「決裁欄」まで運んで、指をはなすと押印。${ngLab(d)?`断るときは「${ngLab(d)}印」で同じように押します。`:''}</p>
   <div style="height:0"></div><div class="stampbtns" style="margin-bottom:70px">${btn.replace(/<button class="ok"[^]*?<\/button>/,'')}</div>${hint?`<p class="hint">${hint}</p>`:''}`;
 }
 function vPhone(){
@@ -1342,7 +1387,7 @@ function hkDown(e){
 function hkMove(e){
   if(!drag)return;e.preventDefault();drag.f.style.left=e.clientX+'px';drag.f.style.top=e.clientY+'px';
   const p=$('#pad');if(!p)return;const r=p.getBoundingClientRect(),inPad=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-10&&e.clientY<r.bottom+20;
-  if(inPad&&!drag.over){ink=Math.min(3,ink+1);buzz();drag.f.classList.remove('dab');void drag.f.offsetWidth;drag.f.classList.add('dab');updTools()}
+  if(inPad&&!drag.over){ink=Math.min(3,ink+1);buzz();drag.f.classList.remove('dab');void drag.f.offsetWidth;drag.f.classList.add('dab');inkFx(p,drag.f)}
   drag.over=inPad;
   const d=$('#doc');if(d){const dr=d.getBoundingClientRect();d.classList.toggle('aim',e.clientX>dr.left&&e.clientX<dr.right&&e.clientY>dr.top&&e.clientY<dr.bottom)}
 }
@@ -1363,7 +1408,14 @@ function hkUp(e){
   if(kind==='ng'){ink=0;backDoc(el)}else approve(el);
 }
 document.addEventListener('pointerdown',hkDown);
-function updTools(){const d=$('#idots');if(d)d.innerHTML=[0,1,2].map(i=>`<i class="${i<ink?'on':''}"></i>`).join('')}
+function updTools(){const f=document.querySelector('.hkfloat .ik');if(f)f.style.opacity=Math.min(1,ink/2)}
+function inkFx(p,f){
+  p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit');
+  const ik=f.querySelector('.ik')||Object.assign(f.appendChild(document.createElement('i')),{className:'ik'});ik.style.opacity=Math.min(1,ink/2);
+  for(let i=0;i<7;i++){const s=document.createElement('i');s.className='spl';const a=Math.PI*(1.05+i/6*.9),d=22+Math.random()*16;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');p.appendChild(s);setTimeout(()=>s.remove(),500)}
+  const b=$('#inkpop');if(b){b.textContent=ink===1?'ペタッ！ あと1回':ink===2?'くっきり！ 書類へ':'たっぷり！';b.className='inkpop on'+(ink>=2?' ok':'');clearTimeout(inkFx.h);inkFx.h=setTimeout(()=>{b.className='inkpop'},1100)}
+  try{navigator.vibrate&&navigator.vibrate(ink>=2?[25,40,25]:35)}catch(e){}
+}
 const rmDoc=d=>{S.docs=S.docs.filter(x=>x!==d)};
 function approve(placed){
   const d=S.docs.find(x=>x.id===S.docSel);if(!d||busy)return;if(!placed){toast('ハンコを持って、朱肉をつけて、決裁欄に押してください');return}
@@ -1622,6 +1674,10 @@ document.addEventListener('click',e=>{
   else if(a==='toPromo')promoSheet();
   else if(a==='setpos'){const x=S.promo.find(q=>q[0]===id);if(x)x[1]=+b.dataset.n;else S.promo.push([id,+b.dataset.n]);promoSheet()}
   else if(a==='promoOk')newYear();
+  else if(a==='tutnext'){S.tut++;save();render()}
+  else if(a==='tutskip'){S.tut=-1;save();render();toast('案内を終了しました。上の「？」でいつでも使い方を見られます')}
+  else if(a==='tutagain'){S.tut=1;closeSheet();S.view='desk';save();render();scrollTo(0,0)}
+  else if(a==='guide')guideSheet();
   else if(a==='la'){tmp.la=+b.dataset.n;render()}else if(a==='lm'){tmp.lm=+b.dataset.n;render()}
   else if(a==='loan'){const can=loanLimit()-debt();if(tmp.la>can||!tick(20))return;const r=loanRate();takeLoan(tmp.la,r,tmp.lm,`みらい銀行（${tmp.lm/12}年）`);tmp={};save();render();toast('融資が実行されました')}
   else if(a==='payoff'){const l=S.loans.find(x=>x.id===id);if(l&&S.cash>=l.bal&&tick(10)){S.cash=r1(S.cash-l.bal);S.dl.push({t:'借入金の繰上返済',v:-l.bal});S.loans=S.loans.filter(x=>x!==l);save();render();toast('完済しました')}}
